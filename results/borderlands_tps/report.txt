@@ -1,0 +1,39 @@
+Final score: 26
+
+Quest: Welcome to Helios already exists in the location cache.: 14
+test.general.test_reachability.TestBase.test_default_all_state_can_reach_everything: 10
+Quest: Lost Legion Invasion already exists in the location cache.: 8
+Quest: Land Among the Stars already exists in the location cache.: 5
+function-uses-loop-variable: 3
+test.webhost.test_docs.TestDocs.test_has_game_info: 2
+test.webhost.test_docs.TestDocs.test_has_tutorial: 2
+Quest: Tales from Elpis already exists in the location cache.: 2
+ambiguous-variable-name: 1
+bare-except: 1
+redefined-while-unused: 1
+test.general.test_implemented.TestImplemented.test_prefill_items: 1
+test.general.test_locations.TestBase.test_location_creation_steps: 1
+test.general.test_options.TestOptions.test_options_have_doc_string: 1
+test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Borderlands The Pre-Sequel'}.test_two_player_single_game_fills: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "5-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap: Slippery" in "Borderlands The Pre-Sequel" of player "6-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "7-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap: Slippery" in "Borderlands The Pre-Sequel" of player "8-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "9-0". Please make a copy instead.: 1
+Quest: Last Requests already exists in the location cache.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "12-0". Please make a copy instead.: 1
+Quest: Intelligences of the Artificial Persuasion already exists in the location cache.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "18-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap: Slippery" in "Borderlands The Pre-Sequel" of player "22-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "27-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "28-0". Please make a copy instead.: 1
+Quest: Torgue-o! Torgue-o! already exists in the location cache.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "31-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "36-0". Please make a copy instead.: 1
+Quest: Follow Your Heart already exists in the location cache.: 1
+Quest: A New Direction already exists in the location cache.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "42-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "43-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "47-0". Please make a copy instead.: 1
+Duplicate item reference of "Trap Spawn: Opha" in "Borderlands The Pre-Sequel" of player "48-0". Please make a copy instead.: 1
+f-string-missing-placeholders: 0

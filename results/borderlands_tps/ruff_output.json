@@ -1,0 +1,186 @@
+[
+  {
+    "cell": null,
+    "code": "F811",
+    "end_location": {
+      "column": 16,
+      "row": 604
+    },
+    "filename": "/Archipelago/worlds/borderlands_tps/Options.py",
+    "fix": null,
+    "location": {
+      "column": 7,
+      "row": 604
+    },
+    "message": "Redefinition of unused `DeathLink` from line 3: `DeathLink` redefined here",
+    "name": "redefined-while-unused",
+    "noqa_row": 604,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-while-unused"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 21
+    },
+    "filename": "/Archipelago/worlds/borderlands_tps/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 21
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 21,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 86,
+      "row": 164
+    },
+    "filename": "/Archipelago/worlds/borderlands_tps/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 74,
+      "row": 164
+    },
+    "message": "Function definition does not bind loop variable `loc_to_reach`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 164,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 86,
+      "row": 166
+    },
+    "filename": "/Archipelago/worlds/borderlands_tps/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 74,
+      "row": 166
+    },
+    "message": "Function definition does not bind loop variable `loc_to_reach`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 166,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 86,
+      "row": 168
+    },
+    "filename": "/Archipelago/worlds/borderlands_tps/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 74,
+      "row": 168
+    },
+    "message": "Function definition does not bind loop variable `loc_to_reach`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 168,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 107,
+      "row": 183
+    },
+    "filename": "/Archipelago/worlds/borderlands_tps/Rules.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Lvl 1\"",
+          "end_location": {
+            "column": 107,
+            "row": 183
+          },
+          "location": {
+            "column": 99,
+            "row": 183
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 99,
+      "row": 183
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 183,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 83,
+      "row": 187
+    },
+    "filename": "/Archipelago/worlds/borderlands_tps/Rules.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Lvl 31\"",
+          "end_location": {
+            "column": 83,
+            "row": 187
+          },
+          "location": {
+            "column": 74,
+            "row": 187
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 74,
+      "row": 187
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 187,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 84,
+      "row": 452
+    },
+    "filename": "/Archipelago/worlds/borderlands_tps/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 83,
+      "row": 452
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 452,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  }
+]

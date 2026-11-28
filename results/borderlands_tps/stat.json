@@ -1,0 +1,13 @@
+{
+    "game": "Borderlands The Pre-Sequel",
+    "stub": "borderlands_tps",
+    "manifest": {
+        "game": "Borderlands The Pre-Sequel",
+        "authors": [
+            "EdricY",
+            "Adaptor-Face"
+        ],
+        "world_version": "0.5.6",
+        "minimum_ap_version": "0.6.7"
+    }
+}
