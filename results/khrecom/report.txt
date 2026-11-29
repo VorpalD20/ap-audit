@@ -1,0 +1,7 @@
+Final score: 95
+
+undefined-local-with-import-star: 2
+redefined-while-unused: 1
+true-false-comparison: 1
+archipelago.json is missing: 1
+f-string-missing-placeholders: 0

@@ -1,0 +1,145 @@
+[
+  {
+    "cell": null,
+    "code": "F811",
+    "end_location": {
+      "column": 45,
+      "row": 25
+    },
+    "filename": "/Archipelago/worlds/khrecom/Client.py",
+    "fix": null,
+    "location": {
+      "column": 39,
+      "row": 25
+    },
+    "message": "Redefinition of unused `logger` from line 19: `logger` redefined here",
+    "name": "redefined-while-unused",
+    "noqa_row": 26,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-while-unused"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 49,
+      "row": 42
+    },
+    "filename": "/Archipelago/worlds/khrecom/Client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Death Link turned off\"",
+          "end_location": {
+            "column": 49,
+            "row": 42
+          },
+          "location": {
+            "column": 25,
+            "row": 42
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 42
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 42,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 48,
+      "row": 45
+    },
+    "filename": "/Archipelago/worlds/khrecom/Client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Death Link turned on\"",
+          "end_location": {
+            "column": 48,
+            "row": 45
+          },
+          "location": {
+            "column": 25,
+            "row": 45
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 45
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 45,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 31,
+      "row": 172
+    },
+    "filename": "/Archipelago/worlds/khrecom/Client.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "ctx.syncing",
+          "end_location": {
+            "column": 31,
+            "row": 172
+          },
+          "location": {
+            "column": 12,
+            "row": 172
+          }
+        }
+      ],
+      "message": "Replace with `ctx.syncing`"
+    },
+    "location": {
+      "column": 12,
+      "row": 172
+    },
+    "message": "Avoid equality comparisons to `True`; use `ctx.syncing:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 172,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "F403",
+    "end_location": {
+      "column": 23,
+      "row": 3
+    },
+    "filename": "/Archipelago/worlds/khrecom/Presets.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "`from .Options import *` used; unable to detect undefined names",
+    "name": "undefined-local-with-import-star",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star"
+  }
+]
