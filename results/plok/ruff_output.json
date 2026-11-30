@@ -1,0 +1,246 @@
+[
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 61,
+      "row": 409
+    },
+    "filename": "/Archipelago/worlds/plok/Client.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "self.game_clear",
+          "end_location": {
+            "column": 61,
+            "row": 409
+          },
+          "location": {
+            "column": 38,
+            "row": 409
+          }
+        }
+      ],
+      "message": "Replace with `self.game_clear`"
+    },
+    "location": {
+      "column": 38,
+      "row": 409
+    },
+    "message": "Avoid equality comparisons to `True`; use `self.game_clear:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 409,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "F403",
+    "end_location": {
+      "column": 28,
+      "row": 7
+    },
+    "filename": "/Archipelago/worlds/plok/Rom.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 7
+    },
+    "message": "`from .palette_data import *` used; unable to detect undefined names",
+    "name": "undefined-local-with-import-star",
+    "noqa_row": 7,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 45,
+      "row": 679
+    },
+    "filename": "/Archipelago/worlds/plok/Rom.py",
+    "fix": null,
+    "location": {
+      "column": 30,
+      "row": 679
+    },
+    "message": "`palette_offsets` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 679,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 67,
+      "row": 685
+    },
+    "filename": "/Archipelago/worlds/plok/Rom.py",
+    "fix": null,
+    "location": {
+      "column": 57,
+      "row": 685
+    },
+    "message": "`threecolor` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 685,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 66,
+      "row": 687
+    },
+    "filename": "/Archipelago/worlds/plok/Rom.py",
+    "fix": null,
+    "location": {
+      "column": 57,
+      "row": 687
+    },
+    "message": "`fourcolor` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 687,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 66,
+      "row": 689
+    },
+    "filename": "/Archipelago/worlds/plok/Rom.py",
+    "fix": null,
+    "location": {
+      "column": 57,
+      "row": 689
+    },
+    "message": "`fivecolor` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 689,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 65,
+      "row": 691
+    },
+    "filename": "/Archipelago/worlds/plok/Rom.py",
+    "fix": null,
+    "location": {
+      "column": 57,
+      "row": 691
+    },
+    "message": "`sixcolor` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 691,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 67,
+      "row": 693
+    },
+    "filename": "/Archipelago/worlds/plok/Rom.py",
+    "fix": null,
+    "location": {
+      "column": 57,
+      "row": 693
+    },
+    "message": "`sevencolor` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 693,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F403",
+    "end_location": {
+      "column": 21,
+      "row": 20
+    },
+    "filename": "/Archipelago/worlds/plok/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 20
+    },
+    "message": "`from .Rules import *` used; unable to detect undefined names",
+    "name": "undefined-local-with-import-star",
+    "noqa_row": 20,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 41,
+      "row": 64
+    },
+    "filename": "/Archipelago/worlds/plok/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 31,
+      "row": 64
+    },
+    "message": "`MultiWorld` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 64,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 40,
+      "row": 181
+    },
+    "filename": "/Archipelago/worlds/plok/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 181
+    },
+    "message": "`get_region_rules` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 181,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 44,
+      "row": 187
+    },
+    "filename": "/Archipelago/worlds/plok/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 26,
+      "row": 187
+    },
+    "message": "`get_location_rules` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 187,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  }
+]
