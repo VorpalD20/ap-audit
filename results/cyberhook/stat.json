@@ -1,0 +1,14 @@
+{
+    "game": "Cyber Hook",
+    "stub": "cyberhook",
+    "manifest": {
+        "game": "Cyber Hook",
+        "minimum_ap_version": "0.6.7",
+        "world_version": "0.1.0",
+        "authors": [
+            "PieOrPi"
+        ],
+        "compatible_version": 7,
+        "version": 7
+    }
+}
