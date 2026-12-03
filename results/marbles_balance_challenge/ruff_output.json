@@ -1,0 +1,59 @@
+[
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 17,
+      "row": 471
+    },
+    "filename": "/Archipelago/worlds/marbles_balance_challenge/client/client.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 470
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 470,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 17,
+      "row": 570
+    },
+    "filename": "/Archipelago/worlds/marbles_balance_challenge/client/client.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 569
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 569,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 17,
+      "row": 777
+    },
+    "filename": "/Archipelago/worlds/marbles_balance_challenge/client/client.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 776
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 776,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  }
+]

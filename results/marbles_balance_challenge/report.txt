@@ -1,0 +1,3 @@
+Final score: 100
+
+try-except-pass: 0
