@@ -1,0 +1,59 @@
+[
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 77,
+      "row": 185
+    },
+    "filename": "/Archipelago/worlds/mmbn6/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 69,
+      "row": 185
+    },
+    "message": "Function definition does not bind loop variable `entrance`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 185,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 34,
+      "row": 43
+    },
+    "filename": "/Archipelago/worlds/mmbn6/lz10.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 43
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 43,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 32,
+      "row": 47
+    },
+    "filename": "/Archipelago/worlds/mmbn6/lz10.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 47
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 47,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  }
+]

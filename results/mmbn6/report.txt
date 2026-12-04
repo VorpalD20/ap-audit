@@ -1,0 +1,4 @@
+Final score: 97
+
+type-comparison: 2
+function-uses-loop-variable: 1

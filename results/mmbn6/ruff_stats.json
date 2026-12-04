@@ -1,0 +1,16 @@
+[
+  {
+    "code": "E721",
+    "name": "type-comparison",
+    "count": 2,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "B023",
+    "name": "function-uses-loop-variable",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]

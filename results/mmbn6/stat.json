@@ -1,0 +1,9 @@
+{
+    "game": "MegaMan Battle Network 6",
+    "stub": "mmbn6",
+    "manifest": {
+        "compatible_version": 7,
+        "version": 7,
+        "game": "MegaMan Battle Network 6"
+    }
+}
