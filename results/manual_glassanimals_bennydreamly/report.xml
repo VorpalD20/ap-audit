@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="935" time="7.207" timestamp="2026-12-04T08:14:48.853436+00:00" hostname="693615e1ea5e"><testcase classname="test.general.test_entrances.TestBase" name="test_all_state_before_connect_entrances" time="0.010" /><testcase classname="test.general.test_entrances.TestBase" name="test_entrance_connection_steps" time="0.002" /><testcase classname="test.general.test_groups.TestNameGroups" name="test_item_name_groups_not_empty" time="0.001" /><testcase classname="test.general.test_groups.TestNameGroups" name="test_location_name_groups_not_empty" time="0.001" /><testcase classname="test.general.test_ids.TestIDs" name="test_duplicate_item_ids" time="0.001" /><testcase classname="test.general.test_ids.TestIDs" name="test_duplicate_location_ids" time="0.000" /><testcase classname="test.general.test_ids.TestIDs" name="test_postgen_datapackage" time="0.057" /><testcase classname="test.general.test_ids.TestIDs" name="test_range_items" time="0.000" /><testcase classname="test.general.test_ids.TestIDs" name="test_range_locations" time="0.000" /><testcase classname="test.general.test_ids.TestIDs" name="test_reserved_items" time="0.000" /><testcase classname="test.general.test_ids.TestIDs" name="test_reserved_locations" time="0.001" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_completion_condition" time="0.002" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_entrance_parents" time="0.001" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_explicit_indirect_conditions_spheres" time="0.060" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_no_failed_world_loads" time="0.000" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_no_items_or_locations_or_regions_submitted_in_init" time="0.001" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_prefill_items" time="0.002" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_slot_data" time="0.048" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_stage_methods" time="0.001" /><testcase classname="test.general.test_items.TestBase" name="test_create_item" time="0.023" /><testcase classname="test.general.test_items.TestBase" name="test_item_count_equal_locations" time="0.001" /><testcase classname="test.general.test_items.TestBase" name="test_item_links" time="0.166" /><testcase classname="test.general.test_items.TestBase" name="test_item_name_group_conflict" time="0.054"><failure message="AssertionError: 'Dreamland' unexpectedly found in {'Dreamland (Album)': 1, 'I Love You So F***ing Much': 2, 'How to Be a Human Being': 3, 'Zaba': 4, 'Show Pony': 5, 'whatthehellishappening?': 6, 'Creatures in Heaven': 7, 'Wonderful Nothing': 8, 'A Tear in Space (Airlock)': 9, &quot;I Can't Make You Fall In Love Again&quot;: 10, 'How I Learned To Love The Bomb': 11, 'On the Run': 12, 'Lost in the Ocean': 13, 'White Roses': 14, 'Dreamland': 15, 'Tangerine': 16, '((Home Movie： 1994))': 17, 'Hot Sugar': 18, '...&#10;[truncated; full report in element text]">self = &lt;test.general.test_items.TestBase testMethod=test_item_name_group_conflict&gt;
+
+    def test_item_name_group_conflict(self):
+        """Test that all item name groups aren't also item names."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest(game_name, game_name=game_name):
+                for group_name in world_type.item_name_groups:
+                    with self.subTest(group_name, group_name=group_name):
+&gt;                       self.assertNotIn(group_name, world_type.item_name_to_id)
+E                       AssertionError: 'Dreamland' unexpectedly found in {'Dreamland (Album)': 1, 'I Love You So F***ing Much': 2, 'How to Be a Human Being': 3, 'Zaba': 4, 'Show Pony': 5, 'whatthehellishappening?': 6, 'Creatures in Heaven': 7, 'Wonderful Nothing': 8, 'A Tear in Space (Airlock)': 9, "I Can't Make You Fall In Love Again": 10, 'How I Learned To Love The Bomb': 11, 'On the Run': 12, 'Lost in the Ocean': 13, 'White Roses': 14, 'Dreamland': 15, 'Tangerine': 16, '((Home Movie： 1994))': 17, 'Hot Sugar': 18, '((Home Movie： BTX))': 19, 'Space Ghost Coast to Coast': 20, 'Tokyo Drifting': 21, 'Melon and the Coconut': 22, 'Your Love (Déjà Vu)': 23, 'Waterfalls Coming Out Of Your Mouth': 24, "It's All So Incredibly Loud": 25, '((Home Movie： Rockets))': 26, 'Domestic Bliss': 27, 'Heat Waves': 28, '((Home Movie： Shoes On))': 29, 'Helium': 30, 'Life Itself': 31, 'Youth': 32, 'Season 2 Episode 3': 33, 'Pork Soda': 34, "Mama's Gun": 35, 'Cane Shuga': 36, '[Premade Sandwiches]': 37, 'The Other Side of Paradise': 38, 'Take a Slice': 39, 'Poplar St': 40, 'Agnes': 41, 'Flip': 42, 'Black Mambo': 43, 'Pools': 44, 'Gooey': 45, 'Walla Walla': 46, 'Intruxx': 47, 'Hazey': 48, 'Toes': 49, 'Wyrd': 50, 'Cocoa Hooves': 51, 'JDNT': 52, 'Bayley Bucks': 53}
+
+test/general/test_items.py:73: AssertionError</failure><failure message="AssertionError: 'I Love You So F***ing Much' unexpectedly found in {'Dreamland (Album)': 1, 'I Love You So F***ing Much': 2, 'How to Be a Human Being': 3, 'Zaba': 4, 'Show Pony': 5, 'whatthehellishappening?': 6, 'Creatures in Heaven': 7, 'Wonderful Nothing': 8, 'A Tear in Space (Airlock)': 9, &quot;I Can't Make You Fall In Love Again&quot;: 10, 'How I Learned To Love The Bomb': 11, 'On the Run': 12, 'Lost in the Ocean': 13, 'White Roses': 14, 'Dreamland': 15, 'Tangerine': 16, '((Home Movie： 1994))': 17, '...&#10;[truncated; full report in element text]">self = &lt;test.general.test_items.TestBase testMethod=test_item_name_group_conflict&gt;
+
+    def test_item_name_group_conflict(self):
+        """Test that all item name groups aren't also item names."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest(game_name, game_name=game_name):
+                for group_name in world_type.item_name_groups:
+                    with self.subTest(group_name, group_name=group_name):
+&gt;                       self.assertNotIn(group_name, world_type.item_name_to_id)
+E                       AssertionError: 'I Love You So F***ing Much' unexpectedly found in {'Dreamland (Album)': 1, 'I Love You So F***ing Much': 2, 'How to Be a Human Being': 3, 'Zaba': 4, 'Show Pony': 5, 'whatthehellishappening?': 6, 'Creatures in Heaven': 7, 'Wonderful Nothing': 8, 'A Tear in Space (Airlock)': 9, "I Can't Make You Fall In Love Again": 10, 'How I Learned To Love The Bomb': 11, 'On the Run': 12, 'Lost in the Ocean': 13, 'White Roses': 14, 'Dreamland': 15, 'Tangerine': 16, '((Home Movie： 1994))': 17, 'Hot Sugar': 18, '((Home Movie： BTX))': 19, 'Space Ghost Coast to Coast': 20, 'Tokyo Drifting': 21, 'Melon and the Coconut': 22, 'Your Love (Déjà Vu)': 23, 'Waterfalls Coming Out Of Your Mouth': 24, "It's All So Incredibly Loud": 25, '((Home Movie： Rockets))': 26, 'Domestic Bliss': 27, 'Heat Waves': 28, '((Home Movie： Shoes On))': 29, 'Helium': 30, 'Life Itself': 31, 'Youth': 32, 'Season 2 Episode 3': 33, 'Pork Soda': 34, "Mama's Gun": 35, 'Cane Shuga': 36, '[Premade Sandwiches]': 37, 'The Other Side of Paradise': 38, 'Take a Slice': 39, 'Poplar St': 40, 'Agnes': 41, 'Flip': 42, 'Black Mambo': 43, 'Pools': 44, 'Gooey': 45, 'Walla Walla': 46, 'Intruxx': 47, 'Hazey': 48, 'Toes': 49, 'Wyrd': 50, 'Cocoa Hooves': 51, 'JDNT': 52, 'Bayley Bucks': 53}
+
+test/general/test_items.py:73: AssertionError</failure><failure message="AssertionError: 'How to Be a Human Being' unexpectedly found in {'Dreamland (Album)': 1, 'I Love You So F***ing Much': 2, 'How to Be a Human Being': 3, 'Zaba': 4, 'Show Pony': 5, 'whatthehellishappening?': 6, 'Creatures in Heaven': 7, 'Wonderful Nothing': 8, 'A Tear in Space (Airlock)': 9, &quot;I Can't Make You Fall In Love Again&quot;: 10, 'How I Learned To Love The Bomb': 11, 'On the Run': 12, 'Lost in the Ocean': 13, 'White Roses': 14, 'Dreamland': 15, 'Tangerine': 16, '((Home Movie： 1994))': 17, 'Hot...&#10;[truncated; full report in element text]">self = &lt;test.general.test_items.TestBase testMethod=test_item_name_group_conflict&gt;
+
+    def test_item_name_group_conflict(self):
+        """Test that all item name groups aren't also item names."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest(game_name, game_name=game_name):
+                for group_name in world_type.item_name_groups:
+                    with self.subTest(group_name, group_name=group_name):
+&gt;                       self.assertNotIn(group_name, world_type.item_name_to_id)
+E                       AssertionError: 'How to Be a Human Being' unexpectedly found in {'Dreamland (Album)': 1, 'I Love You So F***ing Much': 2, 'How to Be a Human Being': 3, 'Zaba': 4, 'Show Pony': 5, 'whatthehellishappening?': 6, 'Creatures in Heaven': 7, 'Wonderful Nothing': 8, 'A Tear in Space (Airlock)': 9, "I Can't Make You Fall In Love Again": 10, 'How I Learned To Love The Bomb': 11, 'On the Run': 12, 'Lost in the Ocean': 13, 'White Roses': 14, 'Dreamland': 15, 'Tangerine': 16, '((Home Movie： 1994))': 17, 'Hot Sugar': 18, '((Home Movie： BTX))': 19, 'Space Ghost Coast to Coast': 20, 'Tokyo Drifting': 21, 'Melon and the Coconut': 22, 'Your Love (Déjà Vu)': 23, 'Waterfalls Coming Out Of Your Mouth': 24, "It's All So Incredibly Loud": 25, '((Home Movie： Rockets))': 26, 'Domestic Bliss': 27, 'Heat Waves': 28, '((Home Movie： Shoes On))': 29, 'Helium': 30, 'Life Itself': 31, 'Youth': 32, 'Season 2 Episode 3': 33, 'Pork Soda': 34, "Mama's Gun": 35, 'Cane Shuga': 36, '[Premade Sandwiches]': 37, 'The Other Side of Paradise': 38, 'Take a Slice': 39, 'Poplar St': 40, 'Agnes': 41, 'Flip': 42, 'Black Mambo': 43, 'Pools': 44, 'Gooey': 45, 'Walla Walla': 46, 'Intruxx': 47, 'Hazey': 48, 'Toes': 49, 'Wyrd': 50, 'Cocoa Hooves': 51, 'JDNT': 52, 'Bayley Bucks': 53}
+
+test/general/test_items.py:73: AssertionError</failure><failure message="AssertionError: 'Zaba' unexpectedly found in {'Dreamland (Album)': 1, 'I Love You So F***ing Much': 2, 'How to Be a Human Being': 3, 'Zaba': 4, 'Show Pony': 5, 'whatthehellishappening?': 6, 'Creatures in Heaven': 7, 'Wonderful Nothing': 8, 'A Tear in Space (Airlock)': 9, &quot;I Can't Make You Fall In Love Again&quot;: 10, 'How I Learned To Love The Bomb': 11, 'On the Run': 12, 'Lost in the Ocean': 13, 'White Roses': 14, 'Dreamland': 15, 'Tangerine': 16, '((Home Movie： 1994))': 17, 'Hot Sugar': 18, '((Hom...&#10;[truncated; full report in element text]">self = &lt;test.general.test_items.TestBase testMethod=test_item_name_group_conflict&gt;
+
+    def test_item_name_group_conflict(self):
+        """Test that all item name groups aren't also item names."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest(game_name, game_name=game_name):
+                for group_name in world_type.item_name_groups:
+                    with self.subTest(group_name, group_name=group_name):
+&gt;                       self.assertNotIn(group_name, world_type.item_name_to_id)
+E                       AssertionError: 'Zaba' unexpectedly found in {'Dreamland (Album)': 1, 'I Love You So F***ing Much': 2, 'How to Be a Human Being': 3, 'Zaba': 4, 'Show Pony': 5, 'whatthehellishappening?': 6, 'Creatures in Heaven': 7, 'Wonderful Nothing': 8, 'A Tear in Space (Airlock)': 9, "I Can't Make You Fall In Love Again": 10, 'How I Learned To Love The Bomb': 11, 'On the Run': 12, 'Lost in the Ocean': 13, 'White Roses': 14, 'Dreamland': 15, 'Tangerine': 16, '((Home Movie： 1994))': 17, 'Hot Sugar': 18, '((Home Movie： BTX))': 19, 'Space Ghost Coast to Coast': 20, 'Tokyo Drifting': 21, 'Melon and the Coconut': 22, 'Your Love (Déjà Vu)': 23, 'Waterfalls Coming Out Of Your Mouth': 24, "It's All So Incredibly Loud": 25, '((Home Movie： Rockets))': 26, 'Domestic Bliss': 27, 'Heat Waves': 28, '((Home Movie： Shoes On))': 29, 'Helium': 30, 'Life Itself': 31, 'Youth': 32, 'Season 2 Episode 3': 33, 'Pork Soda': 34, "Mama's Gun": 35, 'Cane Shuga': 36, '[Premade Sandwiches]': 37, 'The Other Side of Paradise': 38, 'Take a Slice': 39, 'Poplar St': 40, 'Agnes': 41, 'Flip': 42, 'Black Mambo': 43, 'Pools': 44, 'Gooey': 45, 'Walla Walla': 46, 'Intruxx': 47, 'Hazey': 48, 'Toes': 49, 'Wyrd': 50, 'Cocoa Hooves': 51, 'JDNT': 52, 'Bayley Bucks': 53}
+
+test/general/test_items.py:73: AssertionError</failure></testcase><testcase classname="test.general.test_items.TestBase" name="test_item_name_group_has_valid_item" time="0.001" /><testcase classname="test.general.test_items.TestBase" name="test_itempool_not_modified" time="0.002" /><testcase classname="test.general.test_items.TestBase" name="test_items_in_datapackage" time="0.001" /><testcase classname="test.general.test_items.TestBase" name="test_locality_not_modified" time="0.002" /><testcase classname="test.general.test_locations.TestBase" name="test_create_duplicate_locations" time="0.001" /><testcase classname="test.general.test_locations.TestBase" name="test_location_creation_steps" time="0.001" /><testcase classname="test.general.test_locations.TestBase" name="test_location_group" time="0.007"><failure message="AssertionError: 'Dreamland' unexpectedly found in {'Show Pony': 1, 'whatthehellishappening?': 2, 'Creatures in Heaven': 3, 'Wonderful Nothing': 4, 'A Tear in Space (Airlock)': 5, &quot;I Can't Make You Fall In Love Again&quot;: 6, 'How I Learned To Love The Bomb': 7, 'White Roses': 8, 'On the Run': 9, 'Lost in the Ocean': 10, 'Dreamland': 11, 'Tangerine': 12, '((Home Movie： 1994))': 13, 'Hot Sugar': 14, '((Home Movie： BTX))': 15, 'Space Ghost Coast to Coast': 16, 'Tokyo Drifting': 17, 'Melon and the Cocon...&#10;[truncated; full report in element text]">self = &lt;test.general.test_locations.TestBase testMethod=test_location_group&gt;
+
+    def test_location_group(self):
+        """Test that all location name groups contain valid locations and don't share names."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest(game_name, game_name=game_name):
+                for group_name, locations in world_type.location_name_groups.items():
+                    with self.subTest(group_name, group_name=group_name):
+                        for location in locations:
+                            self.assertIn(location, world_type.location_name_to_id)
+&gt;                       self.assertNotIn(group_name, world_type.location_name_to_id)
+E                       AssertionError: 'Dreamland' unexpectedly found in {'Show Pony': 1, 'whatthehellishappening?': 2, 'Creatures in Heaven': 3, 'Wonderful Nothing': 4, 'A Tear in Space (Airlock)': 5, "I Can't Make You Fall In Love Again": 6, 'How I Learned To Love The Bomb': 7, 'White Roses': 8, 'On the Run': 9, 'Lost in the Ocean': 10, 'Dreamland': 11, 'Tangerine': 12, '((Home Movie： 1994))': 13, 'Hot Sugar': 14, '((Home Movie： BTX))': 15, 'Space Ghost Coast to Coast': 16, 'Tokyo Drifting': 17, 'Melon and the Coconut': 18, 'Your Love (Déjà Vu)': 19, 'Waterfalls Coming Out Of Your Mouth': 20, "It's All So Incredibly Loud": 21, '((Home Movie： Rockets))': 22, 'Domestic Bliss': 23, 'Heat Waves': 24, '((Home Movie： Shoes On))': 25, 'Helium': 26, 'Life Itself': 27, 'Youth': 28, 'Season 2 Episode 3': 29, 'Pork Soda': 30, "Mama's Gun": 31, 'Cane Shuga': 32, '[Premade Sandwiches]': 33, 'The Other Side of Paradise': 34, 'Take a Slice': 35, 'Poplar St': 36, 'Agnes': 37, 'Flip': 38, 'Black Mambo': 39, 'Pools': 40, 'Gooey': 41, 'Walla Walla': 42, 'Intruxx': 43, 'Hazey': 44, 'Toes': 45, 'Wyrd': 46, 'Cocoa Hooves': 47, 'JDNT': 48, 'Bonus Location 1': 49, 'Bonus Location 2': 50, 'Bonus Location 3': 51, 'Bonus Location 4': 52, 'Victory': 53}
+
+test/general/test_locations.py:79: AssertionError</failure><failure message="AssertionError: 'Victory' unexpectedly found in {'Show Pony': 1, 'whatthehellishappening?': 2, 'Creatures in Heaven': 3, 'Wonderful Nothing': 4, 'A Tear in Space (Airlock)': 5, &quot;I Can't Make You Fall In Love Again&quot;: 6, 'How I Learned To Love The Bomb': 7, 'White Roses': 8, 'On the Run': 9, 'Lost in the Ocean': 10, 'Dreamland': 11, 'Tangerine': 12, '((Home Movie： 1994))': 13, 'Hot Sugar': 14, '((Home Movie： BTX))': 15, 'Space Ghost Coast to Coast': 16, 'Tokyo Drifting': 17, 'Melon and the Coconut...&#10;[truncated; full report in element text]">self = &lt;test.general.test_locations.TestBase testMethod=test_location_group&gt;
+
+    def test_location_group(self):
+        """Test that all location name groups contain valid locations and don't share names."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest(game_name, game_name=game_name):
+                for group_name, locations in world_type.location_name_groups.items():
+                    with self.subTest(group_name, group_name=group_name):
+                        for location in locations:
+                            self.assertIn(location, world_type.location_name_to_id)
+&gt;                       self.assertNotIn(group_name, world_type.location_name_to_id)
+E                       AssertionError: 'Victory' unexpectedly found in {'Show Pony': 1, 'whatthehellishappening?': 2, 'Creatures in Heaven': 3, 'Wonderful Nothing': 4, 'A Tear in Space (Airlock)': 5, "I Can't Make You Fall In Love Again": 6, 'How I Learned To Love The Bomb': 7, 'White Roses': 8, 'On the Run': 9, 'Lost in the Ocean': 10, 'Dreamland': 11, 'Tangerine': 12, '((Home Movie： 1994))': 13, 'Hot Sugar': 14, '((Home Movie： BTX))': 15, 'Space Ghost Coast to Coast': 16, 'Tokyo Drifting': 17, 'Melon and the Coconut': 18, 'Your Love (Déjà Vu)': 19, 'Waterfalls Coming Out Of Your Mouth': 20, "It's All So Incredibly Loud": 21, '((Home Movie： Rockets))': 22, 'Domestic Bliss': 23, 'Heat Waves': 24, '((Home Movie： Shoes On))': 25, 'Helium': 26, 'Life Itself': 27, 'Youth': 28, 'Season 2 Episode 3': 29, 'Pork Soda': 30, "Mama's Gun": 31, 'Cane Shuga': 32, '[Premade Sandwiches]': 33, 'The Other Side of Paradise': 34, 'Take a Slice': 35, 'Poplar St': 36, 'Agnes': 37, 'Flip': 38, 'Black Mambo': 39, 'Pools': 40, 'Gooey': 41, 'Walla Walla': 42, 'Intruxx': 43, 'Hazey': 44, 'Toes': 45, 'Wyrd': 46, 'Cocoa Hooves': 47, 'JDNT': 48, 'Bonus Location 1': 49, 'Bonus Location 2': 50, 'Bonus Location 3': 51, 'Bonus Location 4': 52, 'Victory': 53}
+
+test/general/test_locations.py:79: AssertionError</failure></testcase><testcase classname="test.general.test_locations.TestBase" name="test_locations_in_datapackage" time="0.001" /><testcase classname="test.general.test_memory.TestWorldMemory" name="test_leak" time="0.051" /><testcase classname="test.general.test_names.TestNames" name="test_item_names_format" time="0.001" /><testcase classname="test.general.test_names.TestNames" name="test_location_name_format" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_duplicate_options" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_item_links_name_groups" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_item_links_resolve" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_option_defaults" time="0.002" /><testcase classname="test.general.test_options.TestOptions" name="test_option_set_keys_random" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_options_are_not_set_by_world" time="0.000" /><testcase classname="test.general.test_options.TestOptions" name="test_options_have_doc_string" time="0.002" /><testcase classname="test.general.test_options.TestOptions" name="test_pickle_dumps_default" time="0.003" /><testcase classname="test.general.test_options.TestOptions" name="test_pickle_dumps_plando" time="0.001" /><testcase classname="test.general.test_packages.TestPackages" name="test_packages_have_init" time="0.066" /><testcase classname="test.general.test_patches.TestPatches" name="test_patch_name_matches_game" time="0.001" /><testcase classname="test.general.test_reachability.TestBase" name="test_default_all_state_can_reach_everything" time="0.011"><failure message="AssertionError: False is not true">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+                state = multiworld.get_all_state()
+                for location in multiworld.get_locations():
+                    with self.subTest("Location should be reached", location=location.name):
+                        self.assertTrue(location.can_reach(state), f"{location.name} unreachable")
+    
+                for region in multiworld.get_regions():
+                    if region.name in unreachable_regions:
+                        with self.subTest("Region should be unreachable", region=region.name):
+                            self.assertFalse(region.can_reach(state))
+                    else:
+                        with self.subTest("Region should be reached", region=region.name):
+&gt;                           self.assertTrue(region.can_reach(state))
+E                           AssertionError: False is not true
+
+test/general/test_reachability.py:64: AssertionError</failure><failure message="AssertionError: False is not true">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+                state = multiworld.get_all_state()
+                for location in multiworld.get_locations():
+                    with self.subTest("Location should be reached", location=location.name):
+                        self.assertTrue(location.can_reach(state), f"{location.name} unreachable")
+    
+                for region in multiworld.get_regions():
+                    if region.name in unreachable_regions:
+                        with self.subTest("Region should be unreachable", region=region.name):
+                            self.assertFalse(region.can_reach(state))
+                    else:
+                        with self.subTest("Region should be reached", region=region.name):
+&gt;                           self.assertTrue(region.can_reach(state))
+E                           AssertionError: False is not true
+
+test/general/test_reachability.py:64: AssertionError</failure></testcase><testcase classname="test.general.test_reachability.TestBase" name="test_default_empty_state_can_reach_something" time="0.002" /><testcase classname="test.general.test_requirements.TestBase" name="test_requirements_file_ends_on_newline" time="0.003" /><testcase classname="test.general.test_settings.TestSettings" name="test_settings_can_update" time="0.004" /><testcase classname="test.general.test_state.TestBase" name="test_all_state_is_available" time="0.003" /><testcase classname="test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Manual_GlassAnimals_bennydreamly'}" name="test_two_player_single_game_fills" time="0.093" /><testcase classname="test.webhost.test_descriptions.TestWebDescriptions" name="test_item_descriptions_have_valid_names" time="0.001" /><testcase classname="test.webhost.test_descriptions.TestWebDescriptions" name="test_location_descriptions_have_valid_names" time="0.000" /><testcase classname="test.webhost.test_docs.TestDocs" name="test_has_game_info" time="0.005"><failure message="AssertionError: False is not true : Manual_GlassAnimals_bennydreamly missing game info file for &quot;en&quot; language.">self = &lt;test.webhost.test_docs.TestDocs testMethod=test_has_game_info&gt;
+
+    def test_has_game_info(self):
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            if not world_type.hidden:
+                safe_name = secure_filename(game_name)
+                target_path = Utils.local_path("WebHostLib", "static", "generated", "docs", safe_name)
+                for game_info_lang in world_type.web.game_info_languages:
+                    with self.subTest(game_name):
+&gt;                       self.assertTrue(
+                            os.path.isfile(Utils.local_path(target_path, f'{game_info_lang}_{safe_name}.md')),
+                            f'{game_name} missing game info file for "{game_info_lang}" language.'
+                        )
+E                       AssertionError: False is not true : Manual_GlassAnimals_bennydreamly missing game info file for "en" language.
+
+test/webhost/test_docs.py:40: AssertionError</failure></testcase><testcase classname="test.webhost.test_docs.TestDocs" name="test_has_tutorial" time="0.001" /><testcase classname="test.webhost.test_file_generation.TestFileGeneration" name="test_options" time="0.060" /><testcase classname="test.webhost.test_option_presets.TestOptionPresets" name="test_option_preset_values_are_explicitly_defined" time="0.001" /><testcase classname="test.webhost.test_option_presets.TestOptionPresets" name="test_option_presets_have_valid_options" time="0.000" /></testsuite></testsuites>

@@ -1,0 +1,1 @@
+{"stats": {"total": 50, "success": 0, "failure": 29, "timeout": 1, "ignored": 20}, "errors": {"manual_glassanimals_bennydreamly": {"None": [4, 6, 3, 14, 0, 19, 16, 20, 11, 25, 17, 24, 22, 15, 23, 18, 34, 29, 36, 27, 39, 31, 26, 43, 40, 37, 47, 42, 48], "<class 'TimeoutError'>": [13]}}}

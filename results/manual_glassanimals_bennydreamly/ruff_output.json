@@ -1,0 +1,582 @@
+[
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 61,
+      "row": 35
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Data.py",
+    "fix": null,
+    "location": {
+      "column": 29,
+      "row": 35
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 35,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 99,
+      "row": 72
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Data.py",
+    "fix": null,
+    "location": {
+      "column": 98,
+      "row": 72
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 72,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 238,
+      "row": 197
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/DataValidation.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 197
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 197,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 158,
+      "row": 199
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/DataValidation.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 199
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 199,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 27,
+      "row": 221
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/DataValidation.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 221
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 221,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 42,
+      "row": 372
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/DataValidation.py",
+    "fix": null,
+    "location": {
+      "column": 41,
+      "row": 372
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 372,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E703",
+    "end_location": {
+      "column": 71,
+      "row": 520
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/DataValidation.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 71,
+            "row": 520
+          },
+          "location": {
+            "column": 70,
+            "row": 520
+          }
+        }
+      ],
+      "message": "Remove unnecessary semicolon"
+    },
+    "location": {
+      "column": 70,
+      "row": 520
+    },
+    "message": "Statement ends with an unnecessary semicolon",
+    "name": "useless-semicolon",
+    "noqa_row": 520,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/useless-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E703",
+    "end_location": {
+      "column": 56,
+      "row": 592
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/DataValidation.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 56,
+            "row": 592
+          },
+          "location": {
+            "column": 55,
+            "row": 592
+          }
+        }
+      ],
+      "message": "Remove unnecessary semicolon"
+    },
+    "location": {
+      "column": 55,
+      "row": 592
+    },
+    "message": "Statement ends with an unnecessary semicolon",
+    "name": "useless-semicolon",
+    "noqa_row": 592,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/useless-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 89,
+      "row": 11
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Game.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 11
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 11,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 21
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Helpers.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 21
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 21,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 31
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Helpers.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 31
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 31,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 32,
+      "row": 825
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/ManualClient.py",
+    "fix": null,
+    "location": {
+      "column": 31,
+      "row": 825
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 825,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 31,
+      "row": 1138
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/ManualClient.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "ctx.syncing",
+          "end_location": {
+            "column": 31,
+            "row": 1138
+          },
+          "location": {
+            "column": 12,
+            "row": 1138
+          }
+        }
+      ],
+      "message": "Replace with `ctx.syncing`"
+    },
+    "location": {
+      "column": 12,
+      "row": 1138
+    },
+    "message": "Avoid equality comparisons to `True`; use `ctx.syncing:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 1138,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "S113",
+    "end_location": {
+      "column": 33,
+      "row": 1224
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/ManualClient.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 1224
+    },
+    "message": "Probable use of `requests` call without timeout",
+    "name": "request-without-timeout",
+    "noqa_row": 1224,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/request-without-timeout"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 100,
+      "row": 132
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Options.py",
+    "fix": null,
+    "location": {
+      "column": 99,
+      "row": 132
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 132,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 66,
+      "row": 182
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Options.py",
+    "fix": null,
+    "location": {
+      "column": 65,
+      "row": 182
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 182,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "B020",
+    "end_location": {
+      "column": 23,
+      "row": 219
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Options.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 219
+    },
+    "message": "Loop control variable `starting_items` overrides iterable it iterates",
+    "name": "loop-variable-overrides-iterator",
+    "noqa_row": 219,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/loop-variable-overrides-iterator"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 81,
+      "row": 71
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 71
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 71,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 81,
+      "row": 97
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 97
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 97,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 80,
+      "row": 148
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 29,
+      "row": 145
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 148,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 49,
+      "row": 288
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 48,
+      "row": 288
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 288,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 34,
+      "row": 383
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 16,
+      "row": 383
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 383,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 276,
+      "row": 391
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 391
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 391,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 47,
+      "row": 597
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 595
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 597,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 47,
+      "row": 602
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 600
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 602,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 128,
+      "row": 165
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 29,
+      "row": 165
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 165,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 41,
+      "row": 339
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 40,
+      "row": 339
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 339,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 45,
+      "row": 355
+    },
+    "filename": "/Archipelago/worlds/manual_glassanimals_bennydreamly/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 44,
+      "row": 355
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 355,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  }
+]
