@@ -79,6 +79,10 @@
   "last_checked": "2026-11-13T20:21:56.397470",
   "last_version": "0.2.20021210"
  },
+ "cv_ooe": {
+  "last_checked": "2026-12-05T21:09:48.207916",
+  "last_version": "2.1.0"
+ },
  "cyberhook": {
   "last_checked": "2026-12-01T03:36:32.066183",
   "last_version": "0.1.0"

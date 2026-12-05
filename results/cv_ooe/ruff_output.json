@@ -1,0 +1,72 @@
+[
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 156,
+      "row": 36
+    },
+    "filename": "/Archipelago/worlds/cv_ooe/Client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Loaded ROM appears to be unmodified. Please load a Castlevania: Order of Ecclesia Archipelago ROM.\"",
+          "end_location": {
+            "column": 156,
+            "row": 36
+          },
+          "location": {
+            "column": 55,
+            "row": 36
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 55,
+      "row": 36
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 36,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 34,
+      "row": 107
+    },
+    "filename": "/Archipelago/worlds/cv_ooe/modules/in_game_hints.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\".\"",
+          "end_location": {
+            "column": 34,
+            "row": 107
+          },
+          "location": {
+            "column": 30,
+            "row": 107
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 30,
+      "row": 107
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 107,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  }
+]
