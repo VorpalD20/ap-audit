@@ -1,0 +1,1 @@
+{"stats": {"total": 50, "success": 0, "failure": 0, "timeout": 25, "ignored": 25}, "errors": {"osrsm": {"<class 'TimeoutError'>": [8, 1, 2, 4, 5, 11, 14, 15, 19, 23, 24, 26, 28, 29, 31, 32, 33, 36, 37, 41, 42, 45, 46, 47, 49]}}}
