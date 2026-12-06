@@ -1,0 +1,16 @@
+[
+  {
+    "code": "F405",
+    "name": "undefined-local-with-import-star-usage",
+    "count": 72,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "F403",
+    "name": "undefined-local-with-import-star",
+    "count": 4,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]

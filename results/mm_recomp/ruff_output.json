@@ -1,0 +1,1446 @@
+[
+  {
+    "cell": null,
+    "code": "F403",
+    "end_location": {
+      "column": 25,
+      "row": 1
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "`from .Constants import *` used; unable to detect undefined names",
+    "name": "undefined-local-with-import-star",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 85,
+      "row": 474
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 474
+    },
+    "message": "`SHOP_ID_TRADING_POST_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 474,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 85,
+      "row": 476
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 476
+    },
+    "message": "`SHOP_ID_TRADING_POST_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 476,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 85,
+      "row": 478
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 478
+    },
+    "message": "`SHOP_ID_TRADING_POST_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 478,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 85,
+      "row": 480
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 480
+    },
+    "message": "`SHOP_ID_TRADING_POST_4` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 480,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 85,
+      "row": 482
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 482
+    },
+    "message": "`SHOP_ID_TRADING_POST_5` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 482,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 85,
+      "row": 484
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 484
+    },
+    "message": "`SHOP_ID_TRADING_POST_6` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 484,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 85,
+      "row": 486
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 486
+    },
+    "message": "`SHOP_ID_TRADING_POST_7` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 486,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 85,
+      "row": 488
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 488
+    },
+    "message": "`SHOP_ID_TRADING_POST_8` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 488,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 91,
+      "row": 490
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 490
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 490,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 91,
+      "row": 492
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 492
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 492,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 91,
+      "row": 494
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 494
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 494,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 91,
+      "row": 496
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 496
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_4` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 496,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 91,
+      "row": 498
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 498
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_5` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 498,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 91,
+      "row": 500
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 500
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_6` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 500,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 91,
+      "row": 502
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 502
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_7` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 502,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 91,
+      "row": 504
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 504
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_8` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 504,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 82,
+      "row": 506
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 506
+    },
+    "message": "`SHOP_ID_BOMB_SHOP_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 506,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 82,
+      "row": 508
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 508
+    },
+    "message": "`SHOP_ID_BOMB_SHOP_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 508,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 82,
+      "row": 510
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 510
+    },
+    "message": "`SHOP_ID_BOMB_SHOP_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 510,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 80,
+      "row": 516
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 516
+    },
+    "message": "`SHOP_ID_BOMB_SHOP_3_UPGRADE` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 516,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 80,
+      "row": 553
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 553
+    },
+    "message": "`SHOP_ID_CURIOSITY_SHOP_MASK` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 553,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 94,
+      "row": 557
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 557
+    },
+    "message": "`SHOP_ID_CURIOSITY_SHOP_BOMB_BAG` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 557,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 75,
+      "row": 757
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 757
+    },
+    "message": "`SHOP_ID_WITCH_POTION_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 757,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 85,
+      "row": 760
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 760
+    },
+    "message": "`SHOP_ID_WITCH_POTION_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 760,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 85,
+      "row": 762
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 63,
+      "row": 762
+    },
+    "message": "`SHOP_ID_WITCH_POTION_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 762,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 73,
+      "row": 1223
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 1223
+    },
+    "message": "`SHOP_ID_GORON_SHOP_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 1223,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 73,
+      "row": 1228
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 1228
+    },
+    "message": "`SHOP_ID_GORON_SHOP_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 1228,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 73,
+      "row": 1233
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 1233
+    },
+    "message": "`SHOP_ID_GORON_SHOP_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 1233,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 80,
+      "row": 1238
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 1238
+    },
+    "message": "`SHOP_ID_GORON_SHOP_SPRING_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 1238,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 80,
+      "row": 1244
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 1244
+    },
+    "message": "`SHOP_ID_GORON_SHOP_SPRING_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 1244,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 80,
+      "row": 1250
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 1250
+    },
+    "message": "`SHOP_ID_GORON_SHOP_SPRING_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 1250,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 72,
+      "row": 1846
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 1846
+    },
+    "message": "`SHOP_ID_ZORA_SHOP_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 1846,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 72,
+      "row": 1851
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 1851
+    },
+    "message": "`SHOP_ID_ZORA_SHOP_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 1851,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 72,
+      "row": 1856
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/NormalRules.py",
+    "fix": null,
+    "location": {
+      "column": 53,
+      "row": 1856
+    },
+    "message": "`SHOP_ID_ZORA_SHOP_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 1856,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F403",
+    "end_location": {
+      "column": 25,
+      "row": 1
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "`from .Constants import *` used; unable to detect undefined names",
+    "name": "undefined-local-with-import-star",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 24,
+      "row": 146
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 146
+    },
+    "message": "`prices_ints` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 146,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 141,
+      "row": 158
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 119,
+      "row": 158
+    },
+    "message": "`SHOP_ID_WITCH_POTION_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 158,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 77,
+      "row": 223
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 223
+    },
+    "message": "`SHOP_ID_TRADING_POST_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 223,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 77,
+      "row": 225
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 225
+    },
+    "message": "`SHOP_ID_TRADING_POST_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 225,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 77,
+      "row": 227
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 227
+    },
+    "message": "`SHOP_ID_TRADING_POST_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 227,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 77,
+      "row": 229
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 229
+    },
+    "message": "`SHOP_ID_TRADING_POST_4` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 229,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 77,
+      "row": 231
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 231
+    },
+    "message": "`SHOP_ID_TRADING_POST_5` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 231,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 77,
+      "row": 233
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 233
+    },
+    "message": "`SHOP_ID_TRADING_POST_6` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 233,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 77,
+      "row": 235
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 235
+    },
+    "message": "`SHOP_ID_TRADING_POST_7` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 235,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 77,
+      "row": 237
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 237
+    },
+    "message": "`SHOP_ID_TRADING_POST_8` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 237,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 83,
+      "row": 239
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 239
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 239,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 83,
+      "row": 241
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 241
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 241,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 83,
+      "row": 243
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 243
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 243,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 83,
+      "row": 245
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 245
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_4` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 245,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 83,
+      "row": 247
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 247
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_5` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 247,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 83,
+      "row": 249
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 249
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_6` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 249,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 83,
+      "row": 251
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 251
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_7` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 251,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 83,
+      "row": 253
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 253
+    },
+    "message": "`SHOP_ID_TRADING_POST_NIGHT_8` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 253,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 74,
+      "row": 255
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 255
+    },
+    "message": "`SHOP_ID_BOMB_SHOP_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 255,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 74,
+      "row": 257
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 257
+    },
+    "message": "`SHOP_ID_BOMB_SHOP_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 257,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 74,
+      "row": 259
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 259
+    },
+    "message": "`SHOP_ID_BOMB_SHOP_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 259,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 156,
+      "row": 263
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 129,
+      "row": 263
+    },
+    "message": "`SHOP_ID_BOMB_SHOP_3_UPGRADE` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 263,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 82,
+      "row": 273
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 273
+    },
+    "message": "`SHOP_ID_CURIOSITY_SHOP_MASK` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 273,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 86,
+      "row": 275
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 275
+    },
+    "message": "`SHOP_ID_CURIOSITY_SHOP_BOMB_BAG` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 275,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 77,
+      "row": 428
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 428
+    },
+    "message": "`SHOP_ID_WITCH_POTION_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 428,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 77,
+      "row": 430
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 55,
+      "row": 430
+    },
+    "message": "`SHOP_ID_WITCH_POTION_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 430,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 111,
+      "row": 605
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 91,
+      "row": 605
+    },
+    "message": "`SHOP_ID_GORON_SHOP_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 605,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 111,
+      "row": 607
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 91,
+      "row": 607
+    },
+    "message": "`SHOP_ID_GORON_SHOP_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 607,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 111,
+      "row": 609
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 91,
+      "row": 609
+    },
+    "message": "`SHOP_ID_GORON_SHOP_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 609,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 118,
+      "row": 611
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 91,
+      "row": 611
+    },
+    "message": "`SHOP_ID_GORON_SHOP_SPRING_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 611,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 118,
+      "row": 613
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 91,
+      "row": 613
+    },
+    "message": "`SHOP_ID_GORON_SHOP_SPRING_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 613,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 118,
+      "row": 615
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 91,
+      "row": 615
+    },
+    "message": "`SHOP_ID_GORON_SHOP_SPRING_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 615,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 109,
+      "row": 840
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 90,
+      "row": 840
+    },
+    "message": "`SHOP_ID_ZORA_SHOP_1` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 840,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 109,
+      "row": 842
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 90,
+      "row": 842
+    },
+    "message": "`SHOP_ID_ZORA_SHOP_2` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 842,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 109,
+      "row": 844
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 90,
+      "row": 844
+    },
+    "message": "`SHOP_ID_ZORA_SHOP_3` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 844,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F403",
+    "end_location": {
+      "column": 21,
+      "row": 11
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 11
+    },
+    "message": "`from .Rules import *` used; unable to detect undefined names",
+    "name": "undefined-local-with-import-star",
+    "noqa_row": 11,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star"
+  },
+  {
+    "cell": null,
+    "code": "F403",
+    "end_location": {
+      "column": 27,
+      "row": 12
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 12
+    },
+    "message": "`from .NormalRules import *` used; unable to detect undefined names",
+    "name": "undefined-local-with-import-star",
+    "noqa_row": 12,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 44,
+      "row": 366
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 366
+    },
+    "message": "`get_region_rules` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 366,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 48,
+      "row": 367
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 30,
+      "row": 367
+    },
+    "message": "`get_location_rules` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 367,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 57,
+      "row": 387
+    },
+    "filename": "/Archipelago/worlds/mm_recomp/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 38,
+      "row": 387
+    },
+    "message": "`shop_location_to_id` may be undefined, or defined from star imports",
+    "name": "undefined-local-with-import-star-usage",
+    "noqa_row": 387,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-local-with-import-star-usage"
+  }
+]

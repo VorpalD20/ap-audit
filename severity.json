@@ -97,7 +97,8 @@
   "[7-0] Too many random unlocked slots. Lock more slots, or reduce random_unlocked_slots": -1,
   "[8-0] Too many random unlocked slots. Lock more slots, or reduce random_unlocked_slots": -1,
   "[9-0] Too many random unlocked slots. Lock more slots, or reduce random_unlocked_slots": -1,
-  "hud_color must be original or a six-digit RGB color": -1
+  "hud_color must be original or a six-digit RGB color": -1,
+  "list index out of range": -1
  },
  "manifest": {
   "archipelago.json is missing": -1,
@@ -183,6 +184,7 @@
   "test.general.test_locations.TestBase.test_locations_in_datapackage": -1,
   "test.general.test_memory.TestWorldMemory.test_leak": -1,
   "test.general.test_options.TestOptions.test_option_defaults": -1,
+  "test.general.test_options.TestOptions.test_options_are_not_set_by_world": -1,
   "test.general.test_options.TestOptions.test_options_have_doc_string": -1,
   "test.general.test_options.TestOptions.test_pickle_dumps_default": 10,
   "test.general.test_packages.TestPackages.test_packages_have_init": -1,

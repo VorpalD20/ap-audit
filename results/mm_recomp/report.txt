@@ -1,0 +1,7 @@
+Final score: 30
+
+list index out of range: 50
+undefined-local-with-import-star-usage: 10
+undefined-local-with-import-star: 8
+test.general.test_options.TestOptions.test_options_are_not_set_by_world: 1
+archipelago.json is missing: 1

@@ -231,6 +231,10 @@
   "last_checked": "2026-11-04T15:49:13.729846",
   "last_version": "0.7.0"
  },
+ "mm_recomp": {
+  "last_checked": "2026-12-06T08:35:51.136961",
+  "last_version": "0.9.5.post2"
+ },
  "mmbn6": {
   "last_checked": "2026-12-04T21:23:37.716811",
   "last_version": "0.2.1"
