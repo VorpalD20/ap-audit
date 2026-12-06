@@ -1,0 +1,5 @@
+Final score: 46
+
+ruff_stats.json failed to load: 50
+<class 'TimeoutError'>: 3
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
