@@ -1,0 +1,3 @@
+Final score: 100
+
+unused-annotation: 0

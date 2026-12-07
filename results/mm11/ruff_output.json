@@ -1,0 +1,21 @@
+[
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 17,
+      "row": 118
+    },
+    "filename": "/Archipelago/worlds/mm11/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 118
+    },
+    "message": "Local variable `location` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 118,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  }
+]
