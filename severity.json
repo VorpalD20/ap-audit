@@ -132,6 +132,7 @@
   "multiple-statements-on-one-line-semicolon": -1,
   "mutable-argument-default": 5,
   "none-comparison": -1,
+  "not-is-test": -1,
   "raise-literal": -1,
   "raise-without-from-inside-except": -1,
   "re-sub-positional-args": -1,

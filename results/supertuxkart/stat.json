@@ -1,0 +1,14 @@
+{
+    "game": "Super Tux Kart",
+    "stub": "supertuxkart",
+    "manifest": {
+        "game": "Super Tux Kart",
+        "minimum_ap_version": "0.6.7",
+        "world_version": "0.9.0",
+        "authors": [
+            "Batknight21"
+        ],
+        "compatible_version": 7,
+        "version": 7
+    }
+}

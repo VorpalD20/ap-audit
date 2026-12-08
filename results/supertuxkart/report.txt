@@ -1,0 +1,6 @@
+Final score: 94
+
+test.webhost.test_docs.TestDocs.test_has_game_info: 2
+test.webhost.test_docs.TestDocs.test_has_tutorial: 2
+not-is-test: 1
+test.general.test_implemented.TestImplemented.test_completion_condition: 1

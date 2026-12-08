@@ -1,0 +1,37 @@
+[
+  {
+    "cell": null,
+    "code": "E714",
+    "end_location": {
+      "column": 25,
+      "row": 60
+    },
+    "filename": "/Archipelago/worlds/supertuxkart/items.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "track is not None",
+          "end_location": {
+            "column": 25,
+            "row": 60
+          },
+          "location": {
+            "column": 8,
+            "row": 60
+          }
+        }
+      ],
+      "message": "Convert to `is not`"
+    },
+    "location": {
+      "column": 12,
+      "row": 60
+    },
+    "message": "Test for object identity should be `is not`",
+    "name": "not-is-test",
+    "noqa_row": 60,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/not-is-test"
+  }
+]
