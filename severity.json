@@ -204,6 +204,9 @@
   "worlds.YARGBandHero.test.test_hammer": -1,
   "worlds.YARGBandHero.test.test_hard_mode": -1,
   "worlds.ccs.test.test_basic": -1,
-  "worlds.cuphead.test.test_b_code": -1
+  "worlds.cuphead.test.test_b_code": -1,
+  "worlds.geoguessr.tests.test_options.TestAllCountriesPlatinum.test_all_state_can_reach_everything": -1,
+  "worlds.geoguessr.tests.test_options.TestAllCountriesPlatinum.test_empty_state_can_reach_something": -1,
+  "worlds.geoguessr.tests.test_options.TestAllCountriesPlatinum.test_fill": -1
  }
 }

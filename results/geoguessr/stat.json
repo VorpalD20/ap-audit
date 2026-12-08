@@ -1,0 +1,15 @@
+{
+    "game": "Geoguessr",
+    "stub": "geoguessr",
+    "manifest": {
+        "game": "Geoguessr",
+        "minimum_ap_version": "0.6.7",
+        "world_version": "0.2.2",
+        "authors": [
+            "Evandar",
+            "LeRemiii"
+        ],
+        "compatible_version": 7,
+        "version": 7
+    }
+}

@@ -1,0 +1,6 @@
+Final score: 47
+
+ruff_stats.json failed to load: 50
+worlds.geoguessr.tests.test_options.TestAllCountriesPlatinum.test_all_state_can_reach_everything: 1
+worlds.geoguessr.tests.test_options.TestAllCountriesPlatinum.test_empty_state_can_reach_something: 1
+worlds.geoguessr.tests.test_options.TestAllCountriesPlatinum.test_fill: 1
