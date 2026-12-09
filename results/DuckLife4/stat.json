@@ -1,0 +1,14 @@
+{
+    "game": "Duck Life 4",
+    "stub": "DuckLife4",
+    "manifest": {
+        "game": "Duck Life 4",
+        "world_version": "1.0.0",
+        "minimum_ap_version": "0.6.3",
+        "authors": [
+            "Spencer2585"
+        ],
+        "compatible_version": 7,
+        "version": 7
+    }
+}
