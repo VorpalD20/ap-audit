@@ -1,0 +1,5 @@
+Final score: 48
+
+ruff_stats.json failed to load: 50
+test.webhost.test_option_presets.TestOptionPresets.test_option_preset_values_are_explicitly_defined: 1
+test.webhost.test_option_presets.TestOptionPresets.test_option_presets_have_valid_options: 1
