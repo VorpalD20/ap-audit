@@ -1,0 +1,40 @@
+[
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 25,
+      "row": 808
+    },
+    "filename": "/Archipelago/worlds/msr/client.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 808
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 808,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 17,
+      "row": 132
+    },
+    "filename": "/Archipelago/worlds/msr/patch.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 131
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 131,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  }
+]

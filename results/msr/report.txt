@@ -1,0 +1,8 @@
+Final score: 43
+
+No module named 'open_samus_returns_rando': 50
+worlds.msr.lib.jsonschema.tests.test_exceptions: 2
+worlds.msr.lib.jsonschema.tests.test_jsonschema_test_suite: 2
+worlds.msr.lib.referencing.tests.test_referencing_suite: 2
+subprocess-without-shell-equals-true: 1
+try-except-pass: 0

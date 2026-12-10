@@ -35,6 +35,7 @@
   "Invalid map exchange string format. It's supposed to be wrapped in >>>these<<< things. got: '\u00c8|0\u0433\u00c6\u00c4\u00c51zLA :P\uae00}z@::(\ud83c\udfb2NaT,^\u0432c|\u00c8O\\\\\ud83d\udd25Hp7U\\\\]8,81 |\\\\lO#&.\u672cu$\u0431\u00c4H>\ud83c\udfae\u0392q}\u00c3m]x,\u0394|\ud835\udd8aIm$(xg'": -1,
   "Invalid map exchange string format. It's supposed to be wrapped in >>>these<<< things. got: '\u0431n\ud835\udd91]vB(n\"AcW1\\n4Xt\ud835\udd73Z\u0432\u4e2dnKTQu\ud83c\udfb2A;kQ\ud55c%5)0\ud835\udd94qM)u\\\\\ud835\udd8a/r\u00c6m\ud83c\udfaf(\ud55ct\u00c7g0H6a2c@\u672cnGIC#ULzo6C\ud55c.\ud835\udd91DL\u65e5,d3mcd^P#m6F\u8a9eo\u65e5\u00ca\u00c4,k\\\\Hw\\nK<z4$\\\\A\\t{HWB\u00c0\u0432.b]a#R1\u00c2*Im2\u672c'": -1,
   "Logic techniques must be known and may not be both enabled and disabled": -1,
+  "No module named 'open_samus_returns_rando'": -1,
   "None of the available entrances are valid targets for the available exits.": -1,
   "Quest: A New Direction already exists in the location cache.": -1,
   "Quest: Follow Your Heart already exists in the location cache.": -1,
