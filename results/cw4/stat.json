@@ -1,0 +1,14 @@
+{
+    "game": "Creeper World 4",
+    "stub": "cw4",
+    "manifest": {
+        "game": "Creeper World 4",
+        "minimum_ap_version": "0.6.7",
+        "world_version": "0.2.3",
+        "authors": [
+            "droha"
+        ],
+        "compatible_version": 7,
+        "version": 7
+    }
+}
