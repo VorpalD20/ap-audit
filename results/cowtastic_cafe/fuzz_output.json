@@ -1,0 +1,1 @@
+{"stats": {"total": 50, "success": 42, "failure": 3, "timeout": 0, "ignored": 5}, "errors": {"cowtastic_cafe": {"FillError": [12, 22, 37]}}}

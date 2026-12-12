@@ -1,0 +1,12 @@
+{
+    "game": "Cowtastic Cafe",
+    "stub": "cowtastic_cafe",
+    "manifest": {
+        "game": "Cowtastic Cafe",
+        "minimum_ap_version": "0.6.0",
+        "world_version": "1.0.2",
+        "authors": [
+            "Broney"
+        ]
+    }
+}

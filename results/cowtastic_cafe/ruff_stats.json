@@ -1,0 +1,9 @@
+[
+  {
+    "code": "E702",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "count": 11,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]

@@ -1,0 +1,6 @@
+Final score: 90
+
+multiple-statements-on-one-line-semicolon: 5
+FillError: 3
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
+test.webhost.test_docs.TestDocs.test_has_tutorial: 1

@@ -1,0 +1,211 @@
+[
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 20,
+      "row": 130
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 19,
+      "row": 130
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 130,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 20,
+      "row": 132
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 19,
+      "row": 132
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 132,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 20,
+      "row": 134
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 19,
+      "row": 134
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 134,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 37,
+      "row": 164
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 36,
+      "row": 164
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 164,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 38,
+      "row": 166
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 166
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 166,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 46,
+      "row": 183
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 45,
+      "row": 183
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 183,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 46,
+      "row": 184
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 45,
+      "row": 184
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 184,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 46,
+      "row": 185
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 45,
+      "row": 185
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 185,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 46,
+      "row": 186
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 45,
+      "row": 186
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 186,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 46,
+      "row": 187
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 45,
+      "row": 187
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 187,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  },
+  {
+    "cell": null,
+    "code": "E702",
+    "end_location": {
+      "column": 44,
+      "row": 201
+    },
+    "filename": "/Archipelago/worlds/cowtastic_cafe/items.py",
+    "fix": null,
+    "location": {
+      "column": 43,
+      "row": 201
+    },
+    "message": "Multiple statements on one line (semicolon)",
+    "name": "multiple-statements-on-one-line-semicolon",
+    "noqa_row": 201,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-statements-on-one-line-semicolon"
+  }
+]
