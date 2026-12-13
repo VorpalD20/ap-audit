@@ -1,0 +1,7 @@
+Final score: 42
+
+ruff_stats.json failed to load: 50
+test.general.test_items.TestBase.test_itempool_not_modified: 5
+test.general.test_items.TestBase.test_item_links: 1
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
+test.webhost.test_docs.TestDocs.test_has_tutorial: 1
