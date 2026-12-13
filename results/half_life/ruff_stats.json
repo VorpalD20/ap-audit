@@ -1,0 +1,16 @@
+[
+  {
+    "code": "B023",
+    "name": "function-uses-loop-variable",
+    "count": 3,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "S110",
+    "name": "try-except-pass",
+    "count": 2,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]

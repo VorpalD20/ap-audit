@@ -1,0 +1,5 @@
+Final score: 57
+
+manifest version is higher than latest defined version: 40
+function-uses-loop-variable: 3
+try-except-pass: 0

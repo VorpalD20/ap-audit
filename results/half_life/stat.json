@@ -1,0 +1,14 @@
+{
+    "game": "Half-Life",
+    "stub": "half_life",
+    "manifest": {
+        "game": "Half-Life",
+        "world_version": "0.3.0",
+        "minimum_ap_version": "0.6.7",
+        "authors": [
+            "hl1-anniversary-ap"
+        ],
+        "version": 8,
+        "compatible_version": 5
+    }
+}

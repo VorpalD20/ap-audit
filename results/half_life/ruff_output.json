@@ -1,0 +1,97 @@
+[
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 13,
+      "row": 109
+    },
+    "filename": "/Archipelago/worlds/half_life/client/settings.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 108
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 108,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 13,
+      "row": 131
+    },
+    "filename": "/Archipelago/worlds/half_life/client/settings.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 129
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 129,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 32,
+      "row": 310
+    },
+    "filename": "/Archipelago/worlds/half_life/mod/content.py",
+    "fix": null,
+    "location": {
+      "column": 30,
+      "row": 310
+    },
+    "message": "Function definition does not bind loop variable `sd`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 310,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 45,
+      "row": 310
+    },
+    "filename": "/Archipelago/worlds/half_life/mod/content.py",
+    "fix": null,
+    "location": {
+      "column": 43,
+      "row": 310
+    },
+    "message": "Function definition does not bind loop variable `hd`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 310,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 55,
+      "row": 325
+    },
+    "filename": "/Archipelago/worlds/half_life/mod/content.py",
+    "fix": null,
+    "location": {
+      "column": 49,
+      "row": 325
+    },
+    "message": "Function definition does not bind loop variable `others`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 325,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  }
+]
