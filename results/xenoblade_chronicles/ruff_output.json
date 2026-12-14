@@ -1,0 +1,355 @@
+[
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 37,
+      "row": 14
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/commands.py",
+    "fix": null,
+    "location": {
+      "column": 11,
+      "row": 14
+    },
+    "message": "Undefined name `XenobladeChroniclesContext`",
+    "name": "undefined-name",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 112,
+      "row": 33
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/commands.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\" 1. In Dolphin, right-click the game and select `Start with Riivolution Patches...`.\"",
+          "end_location": {
+            "column": 112,
+            "row": 33
+          },
+          "location": {
+            "column": 25,
+            "row": 33
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 33
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 33,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 102,
+      "row": 34
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/commands.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\" 2. Select `Open Riivolution XML...` to view Dolphin's Riivolution folder.\"",
+          "end_location": {
+            "column": 102,
+            "row": 34
+          },
+          "location": {
+            "column": 25,
+            "row": 34
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 34
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 34,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 94,
+      "row": 35
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/commands.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\" 3. Copy the folder path to use in `/xc patch <riivolution_path>`.\"",
+          "end_location": {
+            "column": 94,
+            "row": 35
+          },
+          "location": {
+            "column": 25,
+            "row": 35
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 35
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 35,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 95,
+      "row": 40
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/commands.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Patch installed, restart the game with Riivolution Patches enabled:\"",
+          "end_location": {
+            "column": 95,
+            "row": 40
+          },
+          "location": {
+            "column": 25,
+            "row": 40
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 40
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 40,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 112,
+      "row": 41
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/commands.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\" 1. In Dolphin, right-click the game and select `Start with Riivolution Patches...`.\"",
+          "end_location": {
+            "column": 112,
+            "row": 41
+          },
+          "location": {
+            "column": 25,
+            "row": 41
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 41
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 41,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 117,
+      "row": 42
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/commands.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\" 2. Verify that the `Xenoblade Chronicles Archipelago.xml` patch is listed and `Enabled`.\"",
+          "end_location": {
+            "column": 117,
+            "row": 42
+          },
+          "location": {
+            "column": 25,
+            "row": 42
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 42
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 42,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 127,
+      "row": 43
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/commands.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\" 3. Select `Start`, or `Save as Preset...` to save a Game Mod preset that can be launched directly.\"",
+          "end_location": {
+            "column": 127,
+            "row": 43
+          },
+          "location": {
+            "column": 25,
+            "row": 43
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 43
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 43,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 67,
+      "row": 97
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/commands.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Sent give_item call to game for processing.\"",
+          "end_location": {
+            "column": 67,
+            "row": 97
+          },
+          "location": {
+            "column": 21,
+            "row": 97
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 21,
+      "row": 97
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 97,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 69,
+      "row": 101
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/commands.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Sent give_xpapsp call to game for processing.\"",
+          "end_location": {
+            "column": 69,
+            "row": 101
+          },
+          "location": {
+            "column": 21,
+            "row": 101
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 21,
+      "row": 101
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 101,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 56,
+      "row": 15
+    },
+    "filename": "/Archipelago/worlds/xenoblade_chronicles/client/dolphin.py",
+    "fix": null,
+    "location": {
+      "column": 30,
+      "row": 15
+    },
+    "message": "Undefined name `XenobladeChroniclesContext`",
+    "name": "undefined-name",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  }
+]

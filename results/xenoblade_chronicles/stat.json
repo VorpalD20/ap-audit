@@ -1,0 +1,14 @@
+{
+    "game": "Xenoblade Chronicles",
+    "stub": "xenoblade_chronicles",
+    "manifest": {
+        "game": "Xenoblade Chronicles",
+        "authors": [
+            "WillBAnders"
+        ],
+        "world_version": "0.1.1",
+        "minimum_ap_version": "0.6.8",
+        "compatible_version": 7,
+        "version": 7
+    }
+}

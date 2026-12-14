@@ -1,0 +1,4 @@
+Final score: 90
+
+undefined-name: 10
+f-string-missing-placeholders: 0
