@@ -1,0 +1,8 @@
+Final score: 82
+
+type-comparison: 5
+true-false-comparison: 5
+worlds.YARGRockBand2.test.test_easy_mode: 2
+worlds.YARGRockBand2.test.test_extra_starting_chest: 2
+worlds.YARGRockBand2.test.test_hammer: 2
+worlds.YARGRockBand2.test.test_hard_mode: 2
