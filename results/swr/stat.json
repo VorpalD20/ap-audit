@@ -1,0 +1,9 @@
+{
+    "game": "Star Wars Episode I Racer",
+    "stub": "swr",
+    "manifest": {
+        "compatible_version": 7,
+        "version": 7,
+        "game": "Star Wars Episode I Racer"
+    }
+}

@@ -1,0 +1,8 @@
+Final score: 74
+
+undefined-local-with-import-star-usage: 10
+undefined-local-with-import-star: 10
+none-comparison: 3
+true-false-comparison: 1
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
+test.webhost.test_docs.TestDocs.test_has_tutorial: 1
