@@ -1,0 +1,126 @@
+[
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 19,
+      "row": 37
+    },
+    "filename": "/Archipelago/worlds/ftl/data.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 37
+    },
+    "message": "Possible hardcoded password assigned to: \"KIND_PASS\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 37,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "B009",
+    "end_location": {
+      "column": 43,
+      "row": 1309
+    },
+    "filename": "/Archipelago/worlds/ftl/options.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "option.system",
+          "end_location": {
+            "column": 43,
+            "row": 1309
+          },
+          "location": {
+            "column": 18,
+            "row": 1309
+          }
+        }
+      ],
+      "message": "Replace `getattr` with attribute access"
+    },
+    "location": {
+      "column": 18,
+      "row": 1309
+    },
+    "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+    "name": "get-attr-with-constant",
+    "noqa_row": 1309,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/get-attr-with-constant"
+  },
+  {
+    "cell": null,
+    "code": "B009",
+    "end_location": {
+      "column": 48,
+      "row": 1367
+    },
+    "filename": "/Archipelago/worlds/ftl/options.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "options.start_ship",
+          "end_location": {
+            "column": 48,
+            "row": 1367
+          },
+          "location": {
+            "column": 18,
+            "row": 1367
+          }
+        }
+      ],
+      "message": "Replace `getattr` with attribute access"
+    },
+    "location": {
+      "column": 18,
+      "row": 1367
+    },
+    "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+    "name": "get-attr-with-constant",
+    "noqa_row": 1367,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/get-attr-with-constant"
+  },
+  {
+    "cell": null,
+    "code": "B010",
+    "end_location": {
+      "column": 51,
+      "row": 46
+    },
+    "filename": "/Archipelago/worlds/ftl/pricing.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "multiworld._ftl_spheres = cache",
+          "end_location": {
+            "column": 51,
+            "row": 46
+          },
+          "location": {
+            "column": 9,
+            "row": 46
+          }
+        }
+      ],
+      "message": "Replace `setattr` with assignment"
+    },
+    "location": {
+      "column": 9,
+      "row": 46
+    },
+    "message": "Do not call `setattr` with a constant attribute value. It is not any safer than normal property access.",
+    "name": "set-attr-with-constant",
+    "noqa_row": 46,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/set-attr-with-constant"
+  }
+]

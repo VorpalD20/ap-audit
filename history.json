@@ -131,6 +131,10 @@
   "last_checked": "2026-11-08T06:57:30.038406",
   "last_version": "2.3.1.post2"
  },
+ "ftl": {
+  "last_checked": "2026-12-18T06:17:52.511795",
+  "last_version": "0.6.0"
+ },
  "funi_raccoon": {
   "last_checked": "2026-12-06T21:07:06.543150",
   "last_version": "1.8.2"

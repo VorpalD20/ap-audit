@@ -1,0 +1,14 @@
+{
+    "game": "FTL: Faster Than Light",
+    "stub": "ftl",
+    "manifest": {
+        "game": "FTL: Faster Than Light",
+        "world_version": "0.6.0",
+        "minimum_ap_version": "0.6.7",
+        "authors": [
+            "TheLiloji"
+        ],
+        "version": 7,
+        "compatible_version": 7
+    }
+}

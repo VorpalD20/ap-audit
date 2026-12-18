@@ -139,6 +139,7 @@
   "re-sub-positional-args": -1,
   "redefined-while-unused": -1,
   "request-without-timeout": -1,
+  "set-attr-with-constant": -1,
   "start-process-with-no-shell": -1,
   "start-process-with-partial-path": -1,
   "strip-with-multi-characters": -1,

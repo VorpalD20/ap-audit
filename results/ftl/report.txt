@@ -1,0 +1,5 @@
+Final score: 97
+
+get-attr-with-constant: 2
+set-attr-with-constant: 1
+hardcoded-password-string: 0
