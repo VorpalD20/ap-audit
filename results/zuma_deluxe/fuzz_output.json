@@ -1,0 +1,1 @@
+{"stats": {"total": 50, "success": 10, "failure": 40, "timeout": 0, "ignored": 0}, "errors": {"zuma_deluxe": {"FillError": [3, 11, 2, 6, 4, 23, 27, 39, 30, 13, 31], "argument of type 'NoneType' is not iterable": [10, 14, 18, 17, 15, 21, 25, 26, 32, 29, 38, 43, 42, 44, 47, 48], "'Space (Coin Points)'": [8, 9, 16, 22, 24, 28, 33, 37, 40, 41, 46, 49, 45]}}}

@@ -1,0 +1,10 @@
+Final score: 44
+
+argument of type 'NoneType' is not iterable: 16
+'Space (Coin Points)': 13
+FillError: 11
+undefined-local-with-import-star-usage: 10
+undefined-local-with-import-star: 6
+try-except-pass: 0
+f-string-missing-placeholders: 0
+unused-annotation: 0

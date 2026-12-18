@@ -1,0 +1,14 @@
+{
+    "game": "Zuma Deluxe",
+    "stub": "zuma_deluxe",
+    "manifest": {
+        "game": "Zuma Deluxe",
+        "authors": [
+            "Movido51"
+        ],
+        "world_version": "0.2.0",
+        "minimum_ap_version": "0.6.7",
+        "compatible_version": 7,
+        "version": 7
+    }
+}

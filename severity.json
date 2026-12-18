@@ -6,6 +6,7 @@
   "\"Invalid logic format for location/region {'name': 'Lake: Lake Kingdom Timer Challenge 1', 'category': ['Lake Kingdom', 'Lake Peace', 'Into the Lake', 'Ground Pound'], 'region': 'Lake Kingdom', 'requires': '((|Triple Jump| or (|Ground Pound| and |Ground Pound Jump|) or |Backward Somersault| or |Side Somersault|) and |Wall Jump|) or |Swim|) and (|Ground Pound|)', 'id': 14481032603}.\"": -1,
   "\"Invalid logic format for location/region {'name': 'World Peace', 'category': ['Moon Kingdom', 'Bowser', 'Banzai Bill', 'Parabones Skip', 'Sand Peace', 'Lake Peace', 'Wooded Peace', 'Metro Peace', 'Snow Peace', 'Seaside Peace', 'Snow/Seaside Peace', 'Luncheon Peace', 'Into the Lake'], 'region': 'Moon Kingdom', 'victory': True, 'requires': '((|Triple Jump| or (|Ground Pound| and |Ground Pound Jump|) or |Backward Somersault| or |Side Somersault|) and |Wall Jump|) or |Swim|) and (|Ground Pound|)', 'id': 14481033068}.\"": -1,
   "'Invalid logic format for location/region {\\'name\\': \"Lake: Let\\'s Go Swimming, Captain Toad!\", \\'category\\': [\\'Lake Kingdom\\', \\'Cheep Cheep or Ground Pound\\', \\'Into the Lake\\'], \\'region\\': \\'Lake Kingdom\\', \\'requires\\': \\'(|Triple Jump| or (|Ground Pound| and |Ground Pound Jump|) or |Backward Somersault| or |Side Somersault|) and |Wall Jump|) or |Swim|\\', \\'id\\': 14481032611}.'": -1,
+  "'Space (Coin Points)'": -1,
   "'World Peace'": -1,
   "'pop from an empty set'": -1,
   "<class 'TimeoutError'>": -1,
@@ -98,6 +99,7 @@
   "[7-0] Too many random unlocked slots. Lock more slots, or reduce random_unlocked_slots": -1,
   "[8-0] Too many random unlocked slots. Lock more slots, or reduce random_unlocked_slots": -1,
   "[9-0] Too many random unlocked slots. Lock more slots, or reduce random_unlocked_slots": -1,
+  "argument of type 'NoneType' is not iterable": -1,
   "hud_color must be original or a six-digit RGB color": -1,
   "list index out of range": -1
  },
