@@ -1,0 +1,23 @@
+[
+  {
+    "code": "E721",
+    "name": "type-comparison",
+    "count": 2,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "F541",
+    "name": "f-string-missing-placeholders",
+    "count": 1,
+    "fixable": true,
+    "fixable_count": 1
+  },
+  {
+    "code": "E401",
+    "name": "multiple-imports-on-one-line",
+    "count": 1,
+    "fixable": true,
+    "fixable_count": 1
+  }
+]

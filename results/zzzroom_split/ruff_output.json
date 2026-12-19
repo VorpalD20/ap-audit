@@ -1,0 +1,110 @@
+[
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 39,
+      "row": 299
+    },
+    "filename": "/Archipelago/worlds/zzzroom_split/__init__.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "'Beginning output...'",
+          "end_location": {
+            "column": 39,
+            "row": 299
+          },
+          "location": {
+            "column": 17,
+            "row": 299
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 17,
+      "row": 299
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 299,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 114,
+      "row": 357
+    },
+    "filename": "/Archipelago/worlds/zzzroom_split/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 92,
+      "row": 357
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 357,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 53,
+      "row": 380
+    },
+    "filename": "/Archipelago/worlds/zzzroom_split/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 380
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 380,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E401",
+    "end_location": {
+      "column": 37,
+      "row": 17
+    },
+    "filename": "/Archipelago/worlds/zzzroom_split/keyboard.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    import sys\n    import termios\n    import select\n    import tty",
+          "end_location": {
+            "column": 37,
+            "row": 17
+          },
+          "location": {
+            "column": 1,
+            "row": 17
+          }
+        }
+      ],
+      "message": "Split imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 17
+    },
+    "message": "Multiple imports on one line",
+    "name": "multiple-imports-on-one-line",
+    "noqa_row": 17,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-imports-on-one-line"
+  }
+]

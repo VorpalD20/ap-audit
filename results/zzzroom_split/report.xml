@@ -1,0 +1,1620 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="38" skipped="0" tests="635" time="9.883" timestamp="2026-12-19T05:56:57.004818+00:00" hostname="b449a11840e6"><testcase classname="test.general.test_entrances.TestBase" name="test_all_state_before_connect_entrances" time="0.170"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_entrances.TestBase testMethod=test_all_state_before_connect_entrances&gt;
+
+    def test_all_state_before_connect_entrances(self):
+        """Before connect_entrances, Entrance objects may be unconnected.
+        Thus, we test that get_all_state is performed with allow_partial_entrances if used before or during
+        connect_entrances."""
+    
+        gen_steps = ("generate_early", "create_regions", "create_items", "set_rules", "connect_entrances")
+    
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game_name=game_name):
+                multiworld = setup_solo_multiworld(world_type, ())
+    
+                original_get_all_state = multiworld.get_all_state
+    
+                def patched_get_all_state(use_cache: bool | None = None, allow_partial_entrances: bool = False,
+                                          **kwargs): #TODO: Remove use_cache once get_all_state() fully deprecates it
+                    self.assertTrue(allow_partial_entrances, (
+                        "Before the connect_entrances step finishes, other worlds might still have partial entrances. "
+                        "As such, any call to get_all_state must use allow_partial_entrances = True."
+                    ))
+    
+                    return original_get_all_state(allow_partial_entrances, **kwargs)
+    
+                multiworld.get_all_state = patched_get_all_state
+    
+                for step in gen_steps:
+                    with self.subTest("Step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_entrances.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a771bd0&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349a771310&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure><failure message="KeyError: 1">self = &lt;test.general.test_entrances.TestBase testMethod=test_all_state_before_connect_entrances&gt;
+
+    def test_all_state_before_connect_entrances(self):
+        """Before connect_entrances, Entrance objects may be unconnected.
+        Thus, we test that get_all_state is performed with allow_partial_entrances if used before or during
+        connect_entrances."""
+    
+        gen_steps = ("generate_early", "create_regions", "create_items", "set_rules", "connect_entrances")
+    
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game_name=game_name):
+                multiworld = setup_solo_multiworld(world_type, ())
+    
+                original_get_all_state = multiworld.get_all_state
+    
+                def patched_get_all_state(use_cache: bool | None = None, allow_partial_entrances: bool = False,
+                                          **kwargs): #TODO: Remove use_cache once get_all_state() fully deprecates it
+                    self.assertTrue(allow_partial_entrances, (
+                        "Before the connect_entrances step finishes, other worlds might still have partial entrances. "
+                        "As such, any call to get_all_state must use allow_partial_entrances = True."
+                    ))
+    
+                    return original_get_all_state(allow_partial_entrances, **kwargs)
+    
+                multiworld.get_all_state = patched_get_all_state
+    
+                for step in gen_steps:
+                    with self.subTest("Step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_entrances.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f349a909160&gt;
+method_name = 'set_rules', args = ()
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+
+worlds/AutoWorld.py:206: KeyError</failure><failure message="KeyError: 1">self = &lt;test.general.test_entrances.TestBase testMethod=test_all_state_before_connect_entrances&gt;
+
+    def test_all_state_before_connect_entrances(self):
+        """Before connect_entrances, Entrance objects may be unconnected.
+        Thus, we test that get_all_state is performed with allow_partial_entrances if used before or during
+        connect_entrances."""
+    
+        gen_steps = ("generate_early", "create_regions", "create_items", "set_rules", "connect_entrances")
+    
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game_name=game_name):
+                multiworld = setup_solo_multiworld(world_type, ())
+    
+                original_get_all_state = multiworld.get_all_state
+    
+                def patched_get_all_state(use_cache: bool | None = None, allow_partial_entrances: bool = False,
+                                          **kwargs): #TODO: Remove use_cache once get_all_state() fully deprecates it
+                    self.assertTrue(allow_partial_entrances, (
+                        "Before the connect_entrances step finishes, other worlds might still have partial entrances. "
+                        "As such, any call to get_all_state must use allow_partial_entrances = True."
+                    ))
+    
+                    return original_get_all_state(allow_partial_entrances, **kwargs)
+    
+                multiworld.get_all_state = patched_get_all_state
+    
+                for step in gen_steps:
+                    with self.subTest("Step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_entrances.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f349a909160&gt;
+method_name = 'connect_entrances', args = ()
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+
+worlds/AutoWorld.py:206: KeyError</failure></testcase><testcase classname="test.general.test_entrances.TestBase" name="test_entrance_connection_steps" time="0.089"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_entrances.TestBase testMethod=test_entrance_connection_steps&gt;
+
+    def test_entrance_connection_steps(self):
+        """Tests that Entrances are connected and not changed after connect_entrances."""
+        def get_entrance_name_to_source_and_target_dict(world: World):
+            return [
+                (entrance.name, entrance.parent_region, entrance.connected_region)
+                for entrance in world.get_entrances()
+            ]
+    
+        gen_steps = ("generate_early", "create_regions", "create_items", "set_rules", "connect_entrances")
+        additional_steps = ("generate_basic", "pre_fill")
+    
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game_name=game_name):
+&gt;               multiworld = setup_solo_multiworld(world_type, gen_steps)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_entrances.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a78d250&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349a773890&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_groups.TestNameGroups" name="test_item_name_groups_not_empty" time="0.001" /><testcase classname="test.general.test_groups.TestNameGroups" name="test_location_name_groups_not_empty" time="0.000" /><testcase classname="test.general.test_ids.TestIDs" name="test_duplicate_item_ids" time="0.001" /><testcase classname="test.general.test_ids.TestIDs" name="test_duplicate_location_ids" time="0.001" /><testcase classname="test.general.test_ids.TestIDs" name="test_postgen_datapackage" time="0.090"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_ids.TestIDs testMethod=test_postgen_datapackage&gt;
+
+    def test_postgen_datapackage(self):
+        """Generates a solo multiworld and checks that the datapackage is still valid"""
+        for gamename, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest(game=gamename):
+&gt;               multiworld = setup_solo_multiworld(world_type)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_ids.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a8f9750&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349a772ad0&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_ids.TestIDs" name="test_range_items" time="0.001" /><testcase classname="test.general.test_ids.TestIDs" name="test_range_locations" time="0.001" /><testcase classname="test.general.test_ids.TestIDs" name="test_reserved_items" time="0.000" /><testcase classname="test.general.test_ids.TestIDs" name="test_reserved_locations" time="0.001" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_completion_condition" time="0.088"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_implemented.TestImplemented testMethod=test_completion_condition&gt;
+
+    def test_completion_condition(self):
+        """Ensure a completion condition is set that has requirements."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            if not world_type.hidden:
+                with self.subTest(game_name):
+&gt;                   multiworld = setup_solo_multiworld(world_type)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_implemented.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a8ec500&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22d590&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_implemented.TestImplemented" name="test_entrance_parents" time="0.091"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_implemented.TestImplemented testMethod=test_entrance_parents&gt;
+
+    def test_entrance_parents(self):
+        """Tests that the parents of created Entrances match the exiting Region."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            if not world_type.hidden:
+                with self.subTest(game_name):
+&gt;                   multiworld = setup_solo_multiworld(world_type)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_implemented.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349bac6340&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22d1d0&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_implemented.TestImplemented" name="test_explicit_indirect_conditions_spheres" time="0.001"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_implemented.TestImplemented testMethod=test_explicit_indirect_conditions_spheres&gt;
+
+    def test_explicit_indirect_conditions_spheres(self):
+        """Tests that worlds using explicit indirect conditions produce identical spheres as when using implicit
+        indirect conditions"""
+        # Because the iteration order of blocked_connections in CollectionState.update_reachable_regions() is
+        # nondeterministic, this test may sometimes pass with the same seed even when there are missing indirect
+        # conditions.
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+&gt;           multiworld = setup_solo_multiworld(world_type)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_implemented.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a47fb70&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22d6d0&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_implemented.TestImplemented" name="test_no_failed_world_loads" time="0.000" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_no_items_or_locations_or_regions_submitted_in_init" time="0.001" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_prefill_items" time="0.086"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_implemented.TestImplemented testMethod=test_prefill_items&gt;
+
+    def test_prefill_items(self):
+        """Test that every world can reach every location from allstate before pre_fill."""
+        for gamename, world_type in AutoWorldRegister.testable_worlds.items():
+            if gamename not in ("Archipelago", "Final Fantasy", "Test Game"):
+                with self.subTest(gamename):
+&gt;                   multiworld = setup_solo_multiworld(world_type, ("generate_early", "create_regions", "create_items",
+                                                                    "set_rules", "connect_entrances", "generate_basic"))
+
+test/general/test_implemented.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a462990&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22c690&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_implemented.TestImplemented" name="test_slot_data" time="0.001"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_implemented.TestImplemented testMethod=test_slot_data&gt;
+
+    def test_slot_data(self):
+        """Tests that if a world creates slot data, it's json serializable."""
+        # has an await for generate_output which isn't being called
+        excluded_games = ("Ocarina of Time",)
+        worlds_to_test = {game: world
+                          for game, world in AutoWorldRegister.testable_worlds.items() if game not in excluded_games}
+        for game_name, world_type in worlds_to_test.items():
+&gt;           multiworld = setup_solo_multiworld(world_type)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_implemented.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a460690&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22d950&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_implemented.TestImplemented" name="test_stage_methods" time="0.001" /><testcase classname="test.general.test_items.TestBase" name="test_create_item" time="0.002"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_items.TestBase testMethod=test_create_item&gt;
+
+    def test_create_item(self):
+        """Test that a world can successfully create all items in its datapackage"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+&gt;           multiworld = setup_solo_multiworld(world_type, steps=("generate_early", "create_regions", "create_items"))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_items.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a462e90&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22d6d0&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_items.TestBase" name="test_item_count_equal_locations" time="0.092"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_items.TestBase testMethod=test_item_count_equal_locations&gt;
+
+    def test_item_count_equal_locations(self):
+        """Test that by the pre_fill step under default settings, each game submits items == locations"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+&gt;               multiworld = setup_solo_multiworld(world_type)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_items.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a515310&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22c550&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_items.TestBase" name="test_item_links" time="0.181"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_items.TestBase testMethod=test_item_links&gt;
+
+    def test_item_links(self) -&gt; None:
+        """
+        Tests item link creation by creating a multiworld of 2 worlds for every game and linking their items together.
+        """
+        def setup_link_multiworld(world: Type[World], link_replace: bool) -&gt; None:
+            multiworld = MultiWorld(2)
+            multiworld.game = {1: world.game, 2: world.game}
+            multiworld.player_name = {1: "Linker 1", 2: "Linker 2"}
+            multiworld.set_seed()
+            item_link_group = [{
+                "name": "ItemLinkTest",
+                "item_pool": ["Everything"],
+                "link_replacement": link_replace,
+                "replacement_item": None,
+            }]
+            args = Namespace()
+            for name, option in world.options_dataclass.type_hints.items():
+                setattr(args, name, {1: option.from_any(option.default), 2: option.from_any(option.default)})
+            setattr(args, "item_links",
+                    {1: ItemLinks.from_any(item_link_group), 2: ItemLinks.from_any(item_link_group)})
+            multiworld.set_options(args)
+            multiworld.set_item_links()
+            # groups get added to state during its constructor so this has to be after item links are set
+            multiworld.state = CollectionState(multiworld)
+            gen_steps = ("generate_early", "create_regions", "create_items", "set_rules", "connect_entrances", "generate_basic")
+            for step in gen_steps:
+                call_all(multiworld, step)
+            # link the items together and attempt to fill
+            multiworld.link_items()
+            multiworld._all_state = None
+            call_all(multiworld, "pre_fill")
+            distribute_items_restrictive(multiworld)
+            call_all(multiworld, "post_fill")
+            call_all(multiworld, "finalize_multiworld")
+            self.assertTrue(multiworld.can_beat_game(CollectionState(multiworld)), f"seed = {multiworld.seed}")
+    
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Can generate with link replacement", game=game_name):
+&gt;               setup_link_multiworld(world_type, True)
+
+test/general/test_items.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/test_items.py:121: in setup_link_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a517890&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22d6d0&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_items.TestBase testMethod=test_item_links&gt;
+
+    def test_item_links(self) -&gt; None:
+        """
+        Tests item link creation by creating a multiworld of 2 worlds for every game and linking their items together.
+        """
+        def setup_link_multiworld(world: Type[World], link_replace: bool) -&gt; None:
+            multiworld = MultiWorld(2)
+            multiworld.game = {1: world.game, 2: world.game}
+            multiworld.player_name = {1: "Linker 1", 2: "Linker 2"}
+            multiworld.set_seed()
+            item_link_group = [{
+                "name": "ItemLinkTest",
+                "item_pool": ["Everything"],
+                "link_replacement": link_replace,
+                "replacement_item": None,
+            }]
+            args = Namespace()
+            for name, option in world.options_dataclass.type_hints.items():
+                setattr(args, name, {1: option.from_any(option.default), 2: option.from_any(option.default)})
+            setattr(args, "item_links",
+                    {1: ItemLinks.from_any(item_link_group), 2: ItemLinks.from_any(item_link_group)})
+            multiworld.set_options(args)
+            multiworld.set_item_links()
+            # groups get added to state during its constructor so this has to be after item links are set
+            multiworld.state = CollectionState(multiworld)
+            gen_steps = ("generate_early", "create_regions", "create_items", "set_rules", "connect_entrances", "generate_basic")
+            for step in gen_steps:
+                call_all(multiworld, step)
+            # link the items together and attempt to fill
+            multiworld.link_items()
+            multiworld._all_state = None
+            call_all(multiworld, "pre_fill")
+            distribute_items_restrictive(multiworld)
+            call_all(multiworld, "post_fill")
+            call_all(multiworld, "finalize_multiworld")
+            self.assertTrue(multiworld.can_beat_game(CollectionState(multiworld)), f"seed = {multiworld.seed}")
+    
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Can generate with link replacement", game=game_name):
+                setup_link_multiworld(world_type, True)
+            with self.subTest("Can generate without link replacement", game=game_name):
+&gt;               setup_link_multiworld(world_type, False)
+
+test/general/test_items.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/test_items.py:121: in setup_link_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a5165d0&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22e5d0&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_items.TestBase" name="test_item_name_group_conflict" time="0.001" /><testcase classname="test.general.test_items.TestBase" name="test_item_name_group_has_valid_item" time="0.001" /><testcase classname="test.general.test_items.TestBase" name="test_itempool_not_modified" time="0.091"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_items.TestBase testMethod=test_itempool_not_modified&gt;
+
+    def test_itempool_not_modified(self):
+        """Test that worlds don't modify the itempool after `create_items`"""
+        gen_steps = ("generate_early", "create_regions", "create_items")
+        additional_steps = ("set_rules", "connect_entrances", "generate_basic", "pre_fill")
+        excluded_games = ("SMZ3",)
+        worlds_to_test = {game: world
+                          for game, world in AutoWorldRegister.testable_worlds.items() if game not in excluded_games}
+        for game_name, world_type in worlds_to_test.items():
+            with self.subTest("Game", game=game_name):
+&gt;               multiworld = setup_solo_multiworld(world_type, gen_steps)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_items.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a517cf0&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22e490&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_items.TestBase" name="test_items_in_datapackage" time="0.088"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_items.TestBase testMethod=test_items_in_datapackage&gt;
+
+    def test_items_in_datapackage(self):
+        """Test that any created items in the itempool are in the datapackage"""
+        archipelago = AutoWorldRegister.world_types["Archipelago"]
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+&gt;               multiworld = setup_solo_multiworld(world_type)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_items.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a4634d0&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22e850&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_items.TestBase" name="test_locality_not_modified" time="0.142"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_items.TestBase testMethod=test_locality_not_modified&gt;
+
+    def test_locality_not_modified(self):
+        """Test that worlds don't modify the locality of items after duplicates are resolved"""
+        gen_steps = ("generate_early",)
+        additional_steps = ("create_regions", "create_items", "set_rules", "connect_entrances", "generate_basic", "pre_fill")
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type, gen_steps)
+                local_items = multiworld.worlds[1].options.local_items.value.copy()
+                non_local_items = multiworld.worlds[1].options.non_local_items.value.copy()
+                for step in additional_steps:
+                    with self.subTest("step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_items.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a54c870&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22dd10&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure><failure message="KeyError: 1">self = &lt;test.general.test_items.TestBase testMethod=test_locality_not_modified&gt;
+
+    def test_locality_not_modified(self):
+        """Test that worlds don't modify the locality of items after duplicates are resolved"""
+        gen_steps = ("generate_early",)
+        additional_steps = ("create_regions", "create_items", "set_rules", "connect_entrances", "generate_basic", "pre_fill")
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type, gen_steps)
+                local_items = multiworld.worlds[1].options.local_items.value.copy()
+                non_local_items = multiworld.worlds[1].options.non_local_items.value.copy()
+                for step in additional_steps:
+                    with self.subTest("step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_items.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f349b22ed50&gt;
+method_name = 'set_rules', args = ()
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+
+worlds/AutoWorld.py:206: KeyError</failure><failure message="KeyError: 1">self = &lt;test.general.test_items.TestBase testMethod=test_locality_not_modified&gt;
+
+    def test_locality_not_modified(self):
+        """Test that worlds don't modify the locality of items after duplicates are resolved"""
+        gen_steps = ("generate_early",)
+        additional_steps = ("create_regions", "create_items", "set_rules", "connect_entrances", "generate_basic", "pre_fill")
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type, gen_steps)
+                local_items = multiworld.worlds[1].options.local_items.value.copy()
+                non_local_items = multiworld.worlds[1].options.non_local_items.value.copy()
+                for step in additional_steps:
+                    with self.subTest("step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_items.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f349b22ed50&gt;
+method_name = 'connect_entrances', args = ()
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+
+worlds/AutoWorld.py:206: KeyError</failure><failure message="KeyError: 1">self = &lt;test.general.test_items.TestBase testMethod=test_locality_not_modified&gt;
+
+    def test_locality_not_modified(self):
+        """Test that worlds don't modify the locality of items after duplicates are resolved"""
+        gen_steps = ("generate_early",)
+        additional_steps = ("create_regions", "create_items", "set_rules", "connect_entrances", "generate_basic", "pre_fill")
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type, gen_steps)
+                local_items = multiworld.worlds[1].options.local_items.value.copy()
+                non_local_items = multiworld.worlds[1].options.non_local_items.value.copy()
+                for step in additional_steps:
+                    with self.subTest("step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_items.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f349b22ed50&gt;
+method_name = 'generate_basic', args = ()
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+
+worlds/AutoWorld.py:206: KeyError</failure><failure message="KeyError: 1">self = &lt;test.general.test_items.TestBase testMethod=test_locality_not_modified&gt;
+
+    def test_locality_not_modified(self):
+        """Test that worlds don't modify the locality of items after duplicates are resolved"""
+        gen_steps = ("generate_early",)
+        additional_steps = ("create_regions", "create_items", "set_rules", "connect_entrances", "generate_basic", "pre_fill")
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type, gen_steps)
+                local_items = multiworld.worlds[1].options.local_items.value.copy()
+                non_local_items = multiworld.worlds[1].options.non_local_items.value.copy()
+                for step in additional_steps:
+                    with self.subTest("step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_items.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f349b22ed50&gt;
+method_name = 'pre_fill', args = ()
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+
+worlds/AutoWorld.py:206: KeyError</failure></testcase><testcase classname="test.general.test_locations.TestBase" name="test_create_duplicate_locations" time="0.002"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_locations.TestBase testMethod=test_create_duplicate_locations&gt;
+
+    def test_create_duplicate_locations(self):
+        """Tests that no two Locations share a name or ID."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+&gt;           multiworld = setup_solo_multiworld(world_type)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_locations.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a54dd10&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22e990&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_locations.TestBase" name="test_location_creation_steps" time="0.089"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_locations.TestBase testMethod=test_location_creation_steps&gt;
+
+    def test_location_creation_steps(self):
+        """Tests that Regions and Locations aren't created after `create_items`."""
+        gen_steps = ("generate_early", "create_regions", "create_items")
+        excluded_games = ("Ocarina of Time", "Pokemon Red and Blue")
+        worlds_to_test = {game: world
+                          for game, world in AutoWorldRegister.testable_worlds.items() if game not in excluded_games}
+        for game_name, world_type in worlds_to_test.items():
+            with self.subTest("Game", game_name=game_name):
+&gt;               multiworld = setup_solo_multiworld(world_type, gen_steps)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_locations.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a517570&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22d590&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_locations.TestBase" name="test_location_group" time="0.001" /><testcase classname="test.general.test_locations.TestBase" name="test_locations_in_datapackage" time="0.088"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_locations.TestBase testMethod=test_locations_in_datapackage&gt;
+
+    def test_locations_in_datapackage(self):
+        """Tests that created locations not filled before fill starts exist in the datapackage."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game_name=game_name):
+&gt;               multiworld = setup_solo_multiworld(world_type)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_locations.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a54ec10&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22e710&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_memory.TestWorldMemory" name="test_leak" time="0.250"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_memory.TestWorldMemory testMethod=test_leak&gt;
+
+    def test_leak(self) -&gt; None:
+        """Tests that worlds don't leak references to MultiWorld or themselves with default options."""
+        import gc
+        import weakref
+        refs: dict[str, weakref.ReferenceType[MultiWorld]] = {}
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game creation", game_name=game_name):
+&gt;               weak = weakref.ref(setup_solo_multiworld(world_type))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_memory.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a4e8190&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b22e490&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_names.TestNames" name="test_item_names_format" time="0.001" /><testcase classname="test.general.test_names.TestNames" name="test_location_name_format" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_duplicate_options" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_item_links_name_groups" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_item_links_resolve" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_option_defaults" time="0.002" /><testcase classname="test.general.test_options.TestOptions" name="test_option_set_keys_random" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_options_are_not_set_by_world" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_options_have_doc_string" time="0.002" /><testcase classname="test.general.test_options.TestOptions" name="test_pickle_dumps_default" time="0.062"><failure message="_pickle.PicklingError: global 'worlds.zzzroom_split.RoomCountOption' is forbidden">obj = RoomCountOption(2)
+
+    def restricted_dumps(obj: Any) -&gt; bytes:
+        """Helper function analogous to pickle.dumps()."""
+        s = pickle.dumps(obj)
+        # Assert that the string can be successfully loaded by restricted_loads
+        try:
+&gt;           restricted_loads(s)
+
+Utils.py:497: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Utils.py:489: in restricted_loads
+    return RestrictedUnpickler(io.BytesIO(s)).load()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Utils.RestrictedUnpickler object at 0x7f34a51c02f0&gt;
+module = 'worlds.zzzroom_split', name = 'RoomCountOption'
+
+    def find_class(self, module: str, name: str) -&gt; type:
+        if module == "builtins" and name in safe_builtins:
+            return getattr(builtins, name)
+        # used by OptionCounter
+        # necessary because the actual Options class instances are pickled when transfered to WebHost generation pool
+        if module == "collections" and name == "Counter":
+            return collections.Counter
+        # used by MultiServer -&gt; savegame/multidata
+        if module == "NetUtils" and name in {"NetworkItem", "ClientStatus", "Hint",
+                                             "SlotType", "NetworkSlot", "HintStatus"}:
+            return getattr(self.net_utils_module, name)
+        # Options and Plando are unpickled by WebHost -&gt; Generate
+        # pep 8 specifies that modules should have "all-lowercase names" (options, not Options)
+        if module.lower().endswith("options"):
+            if module == "Options":
+                mod = self.options_module
+            else:
+                mod = importlib.import_module(module)
+            obj = getattr(mod, name)
+            if issubclass(obj, (self.options_module.Option, self.options_module.PlandoConnection,
+                                self.options_module.PlandoItem, self.options_module.PlandoText)):
+                return obj
+        # Forbid everything else.
+&gt;       raise pickle.UnpicklingError(f"global '{module}.{name}' is forbidden")
+E       _pickle.UnpicklingError: global 'worlds.zzzroom_split.RoomCountOption' is forbidden
+
+Utils.py:484: UnpicklingError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test.general.test_options.TestOptions testMethod=test_pickle_dumps_default&gt;
+
+    def test_pickle_dumps_default(self):
+        """Test that default option values can be pickled into database for WebHost generation"""
+        for gamename, world_type in AutoWorldRegister.testable_worlds.items():
+            if not world_type.hidden:
+                for option_key, option in world_type.options_dataclass.type_hints.items():
+                    with self.subTest(game=gamename, option=option_key):
+&gt;                       restricted_dumps(option.from_any(option.default))
+
+test/general/test_options.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = RoomCountOption(2)
+
+    def restricted_dumps(obj: Any) -&gt; bytes:
+        """Helper function analogous to pickle.dumps()."""
+        s = pickle.dumps(obj)
+        # Assert that the string can be successfully loaded by restricted_loads
+        try:
+            restricted_loads(s)
+        except pickle.UnpicklingError as e:
+&gt;           raise pickle.PicklingError(e) from e
+E           _pickle.PicklingError: global 'worlds.zzzroom_split.RoomCountOption' is forbidden
+
+Utils.py:499: PicklingError</failure><failure message="_pickle.PicklingError: global 'worlds.zzzroom_split.TimeLimitOption' is forbidden">obj = TimeLimitOption(600)
+
+    def restricted_dumps(obj: Any) -&gt; bytes:
+        """Helper function analogous to pickle.dumps()."""
+        s = pickle.dumps(obj)
+        # Assert that the string can be successfully loaded by restricted_loads
+        try:
+&gt;           restricted_loads(s)
+
+Utils.py:497: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Utils.py:489: in restricted_loads
+    return RestrictedUnpickler(io.BytesIO(s)).load()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;Utils.RestrictedUnpickler object at 0x7f34a51c02f0&gt;
+module = 'worlds.zzzroom_split', name = 'TimeLimitOption'
+
+    def find_class(self, module: str, name: str) -&gt; type:
+        if module == "builtins" and name in safe_builtins:
+            return getattr(builtins, name)
+        # used by OptionCounter
+        # necessary because the actual Options class instances are pickled when transfered to WebHost generation pool
+        if module == "collections" and name == "Counter":
+            return collections.Counter
+        # used by MultiServer -&gt; savegame/multidata
+        if module == "NetUtils" and name in {"NetworkItem", "ClientStatus", "Hint",
+                                             "SlotType", "NetworkSlot", "HintStatus"}:
+            return getattr(self.net_utils_module, name)
+        # Options and Plando are unpickled by WebHost -&gt; Generate
+        # pep 8 specifies that modules should have "all-lowercase names" (options, not Options)
+        if module.lower().endswith("options"):
+            if module == "Options":
+                mod = self.options_module
+            else:
+                mod = importlib.import_module(module)
+            obj = getattr(mod, name)
+            if issubclass(obj, (self.options_module.Option, self.options_module.PlandoConnection,
+                                self.options_module.PlandoItem, self.options_module.PlandoText)):
+                return obj
+        # Forbid everything else.
+&gt;       raise pickle.UnpicklingError(f"global '{module}.{name}' is forbidden")
+E       _pickle.UnpicklingError: global 'worlds.zzzroom_split.TimeLimitOption' is forbidden
+
+Utils.py:484: UnpicklingError
+
+The above exception was the direct cause of the following exception:
+
+self = &lt;test.general.test_options.TestOptions testMethod=test_pickle_dumps_default&gt;
+
+    def test_pickle_dumps_default(self):
+        """Test that default option values can be pickled into database for WebHost generation"""
+        for gamename, world_type in AutoWorldRegister.testable_worlds.items():
+            if not world_type.hidden:
+                for option_key, option in world_type.options_dataclass.type_hints.items():
+                    with self.subTest(game=gamename, option=option_key):
+&gt;                       restricted_dumps(option.from_any(option.default))
+
+test/general/test_options.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+obj = TimeLimitOption(600)
+
+    def restricted_dumps(obj: Any) -&gt; bytes:
+        """Helper function analogous to pickle.dumps()."""
+        s = pickle.dumps(obj)
+        # Assert that the string can be successfully loaded by restricted_loads
+        try:
+            restricted_loads(s)
+        except pickle.UnpicklingError as e:
+&gt;           raise pickle.PicklingError(e) from e
+E           _pickle.PicklingError: global 'worlds.zzzroom_split.TimeLimitOption' is forbidden
+
+Utils.py:499: PicklingError</failure></testcase><testcase classname="test.general.test_options.TestOptions" name="test_pickle_dumps_plando" time="0.002" /><testcase classname="test.general.test_packages.TestPackages" name="test_packages_have_init" time="0.068" /><testcase classname="test.general.test_patches.TestPatches" name="test_patch_name_matches_game" time="0.001" /><testcase classname="test.general.test_reachability.TestBase" name="test_default_all_state_can_reach_everything" time="0.091"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+&gt;               multiworld = setup_solo_multiworld(world_type)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_reachability.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a54e710&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b31c690&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_reachability.TestBase" name="test_default_empty_state_can_reach_something" time="0.091"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_empty_state_can_reach_something&gt;
+
+    def test_default_empty_state_can_reach_something(self):
+        """Ensure empty state can reach at least one location with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+&gt;               multiworld = setup_solo_multiworld(world_type)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test/general/test_reachability.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/__init__.py:31: in setup_solo_multiworld
+    return setup_multiworld(world_type, steps, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test/general/__init__.py:68: in setup_multiworld
+    call_all(multiworld, step)
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a5165d0&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b31c7d0&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure></testcase><testcase classname="test.general.test_requirements.TestBase" name="test_requirements_file_ends_on_newline" time="0.003" /><testcase classname="test.general.test_settings.TestSettings" name="test_settings_can_update" time="0.001" /><testcase classname="test.general.test_state.TestBase" name="test_all_state_is_available" time="0.129"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.general.test_state.TestBase testMethod=test_all_state_is_available&gt;
+
+    def test_all_state_is_available(self):
+        """Ensure all_state can be created at certain steps."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type, self.gen_steps)
+                for step in self.test_steps:
+                    with self.subTest("Step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_state.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+worlds/AutoWorld.py:216: in call_all
+    call_stage(multiworld, method_name, *args)
+worlds/AutoWorld.py:224: in call_stage
+    _timed_call(stage_callable, multiworld, *args)
+worlds/AutoWorld.py:171: in _timed_call
+    ret = method(*args)
+          ^^^^^^^^^^^^^
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a54c2d0&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b31d090&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure><failure message="KeyError: 1">self = &lt;test.general.test_state.TestBase testMethod=test_all_state_is_available&gt;
+
+    def test_all_state_is_available(self):
+        """Ensure all_state can be created at certain steps."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type, self.gen_steps)
+                for step in self.test_steps:
+                    with self.subTest("Step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_state.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f349b2e8e10&gt;
+method_name = 'set_rules', args = ()
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+
+worlds/AutoWorld.py:206: KeyError</failure><failure message="KeyError: 1">self = &lt;test.general.test_state.TestBase testMethod=test_all_state_is_available&gt;
+
+    def test_all_state_is_available(self):
+        """Ensure all_state can be created at certain steps."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type, self.gen_steps)
+                for step in self.test_steps:
+                    with self.subTest("Step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_state.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f349b2e8e10&gt;
+method_name = 'connect_entrances', args = ()
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+
+worlds/AutoWorld.py:206: KeyError</failure><failure message="KeyError: 1">self = &lt;test.general.test_state.TestBase testMethod=test_all_state_is_available&gt;
+
+    def test_all_state_is_available(self):
+        """Ensure all_state can be created at certain steps."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type, self.gen_steps)
+                for step in self.test_steps:
+                    with self.subTest("Step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_state.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f349b2e8e10&gt;
+method_name = 'generate_basic', args = ()
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+
+worlds/AutoWorld.py:206: KeyError</failure><failure message="KeyError: 1">self = &lt;test.general.test_state.TestBase testMethod=test_all_state_is_available&gt;
+
+    def test_all_state_is_available(self):
+        """Ensure all_state can be created at certain steps."""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type, self.gen_steps)
+                for step in self.test_steps:
+                    with self.subTest("Step", step=step):
+&gt;                       call_all(multiworld, step)
+
+test/general/test_state.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f349b2e8e10&gt;
+method_name = 'pre_fill', args = ()
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 1
+
+worlds/AutoWorld.py:206: KeyError</failure></testcase><testcase classname="test.general.test_world_manifest.TestWorldManifest{game='Room Splitter'}" name="test_game" time="0.001" /><testcase classname="test.general.test_world_manifest.TestWorldManifest{game='Room Splitter'}" name="test_world_version" time="0.000" /><testcase classname="test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Room Splitter'}" name="test_two_player_single_game_fills" time="0.121"><failure message="AssertionError: CollectionState created without worlds initialized in parent">self = &lt;test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Room Splitter'} testMethod=test_two_player_single_game_fills&gt;
+steps = ('generate_early', 'create_regions', 'create_items', 'set_rules', 'connect_entrances', 'generate_basic', ...)
+
+    def assertSteps(self, steps: Tuple[str, ...]) -&gt; None:
+        """Calls each step individually, continuing if a step for a specific world step fails."""
+        world_types = {world.__class__ for world in self.multiworld.worlds.values()}
+        for step in steps:
+            for player, world in self.multiworld.worlds.items():
+                with self.subTest(game=world.game, step=step):
+                    call_single(self.multiworld, step, player)
+            for world_type in sorted(world_types, key=lambda world: world.__name__):
+                with self.subTest(game=world_type.game, step=f"stage_{step}"):
+                    stage_callable = getattr(world_type, f"stage_{step}", None)
+                    if stage_callable:
+&gt;                       stage_callable(self.multiworld)
+
+test/multiworld/test_multiworlds.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+worlds/zzzroom_split/__init__.py:180: in stage_create_items
+    resume_multiworld(args,new_mw, gen_number)
+worlds/zzzroom_split/__init__.py:269: in resume_multiworld
+    resolve_early_locations_for_planned(multiworld)
+Fill.py:1792: in resolve_early_locations_for_planned
+    swept_state = multiworld.state.copy()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+BaseClasses.py:821: in copy
+    ret = CollectionState(self.multiworld)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;BaseClasses.CollectionState object at 0x7f349a54e0d0&gt;
+parent = &lt;BaseClasses.MultiWorld object at 0x7f349b2e8f50&gt;
+allow_partial_entrances = False
+
+    def __init__(self, parent: MultiWorld, allow_partial_entrances: bool = False):
+&gt;       assert parent.worlds, "CollectionState created without worlds initialized in parent"
+               ^^^^^^^^^^^^^
+E       AssertionError: CollectionState created without worlds initialized in parent
+
+BaseClasses.py:733: AssertionError</failure><failure message="KeyError: 2">self = &lt;test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Room Splitter'} testMethod=test_two_player_single_game_fills&gt;
+
+    def test_two_player_single_game_fills(self) -&gt; None:
+        """Tests that a multiworld of two players for each registered game world can generate."""
+        world_type = AutoWorldRegister.testable_worlds[self.game]
+        self.multiworld = setup_multiworld([world_type, world_type], ())
+        for world in self.multiworld.worlds.values():
+            world.options.accessibility.value = Accessibility.option_full
+        self.assertSteps(gen_steps)
+        with self.subTest("filling multiworld", games=world_type.game, seed=self.multiworld.seed):
+&gt;           distribute_items_restrictive(self.multiworld)
+
+test/multiworld/test_multiworlds.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Fill.py:1256: in distribute_items_restrictive
+    call_all(multiworld, "fill_hook", progitempool, usefulitempool, filleritempool, fill_locations)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f34a39b9bd0&gt;
+method_name = 'fill_hook', args = ([], [], [], [])
+
+    def call_all(multiworld: "MultiWorld", method_name: str, *args: Any) -&gt; None:
+        world_types: Set[AutoWorldRegister] = set()
+        for player in multiworld.player_ids:
+            prev_item_count = len(multiworld.itempool)
+&gt;           world_types.add(multiworld.worlds[player].__class__)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+E           KeyError: 2
+
+worlds/AutoWorld.py:206: KeyError</failure></testcase><testcase classname="test.webhost.test_descriptions.TestWebDescriptions" name="test_item_descriptions_have_valid_names" time="0.001" /><testcase classname="test.webhost.test_descriptions.TestWebDescriptions" name="test_location_descriptions_have_valid_names" time="0.000" /><testcase classname="test.webhost.test_docs.TestDocs" name="test_has_game_info" time="0.006"><failure message="AssertionError: False is not true : Room Splitter missing game info file for &quot;en&quot; language.">self = &lt;test.webhost.test_docs.TestDocs testMethod=test_has_game_info&gt;
+
+    def test_has_game_info(self):
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            if not world_type.hidden:
+                safe_name = secure_filename(game_name)
+                target_path = Utils.local_path("WebHostLib", "static", "generated", "docs", safe_name)
+                for game_info_lang in world_type.web.game_info_languages:
+                    with self.subTest(game_name):
+&gt;                       self.assertTrue(
+                            os.path.isfile(Utils.local_path(target_path, f'{game_info_lang}_{safe_name}.md')),
+                            f'{game_name} missing game info file for "{game_info_lang}" language.'
+                        )
+E                       AssertionError: False is not true : Room Splitter missing game info file for "en" language.
+
+test/webhost/test_docs.py:40: AssertionError</failure></testcase><testcase classname="test.webhost.test_docs.TestDocs" name="test_has_tutorial" time="0.003"><failure message="AttributeError: 'WebWorld' object has no attribute 'tutorials'">self = &lt;test.webhost.test_docs.TestDocs testMethod=test_has_tutorial&gt;
+
+    def test_has_tutorial(self):
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            if not world_type.hidden:
+                with self.subTest(game_name):
+&gt;                   tutorials = world_type.web.tutorials
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AttributeError: 'WebWorld' object has no attribute 'tutorials'
+
+test/webhost/test_docs.py:22: AttributeError</failure></testcase><testcase classname="test.webhost.test_file_generation.TestFileGeneration" name="test_options" time="0.066" /><testcase classname="test.webhost.test_option_presets.TestOptionPresets" name="test_option_preset_values_are_explicitly_defined" time="0.001" /><testcase classname="test.webhost.test_option_presets.TestOptionPresets" name="test_option_presets_have_valid_options" time="0.000" /></testsuite></testsuites>
