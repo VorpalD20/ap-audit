@@ -1,0 +1,12 @@
+{
+    "game": "Space Warlord Baby Trading Simulator",
+    "stub": "sw_baby_trading_sim",
+    "manifest": {
+        "game": "Space Warlord Baby Trading Simulator",
+        "minimum_ap_version": "0.6.7",
+        "world_version": "0.0.1",
+        "authors": [
+            "ColgateSupreme"
+        ]
+    }
+}
