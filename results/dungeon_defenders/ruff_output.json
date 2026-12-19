@@ -1,0 +1,78 @@
+[
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 50,
+      "row": 194
+    },
+    "filename": "/Archipelago/worlds/dungeon_defenders/Client.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 194
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 194,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 50,
+      "row": 200
+    },
+    "filename": "/Archipelago/worlds/dungeon_defenders/Client.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 200
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 200,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "S607",
+    "end_location": {
+      "column": 39,
+      "row": 373
+    },
+    "filename": "/Archipelago/worlds/dungeon_defenders/Client.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 373
+    },
+    "message": "Starting a process with a partial executable path",
+    "name": "start-process-with-partial-path",
+    "noqa_row": 373,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/start-process-with-partial-path"
+  },
+  {
+    "cell": null,
+    "code": "S607",
+    "end_location": {
+      "column": 74,
+      "row": 378
+    },
+    "filename": "/Archipelago/worlds/dungeon_defenders/Client.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 378
+    },
+    "message": "Starting a process with a partial executable path",
+    "name": "start-process-with-partial-path",
+    "noqa_row": 378,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/start-process-with-partial-path"
+  }
+]

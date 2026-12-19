@@ -1,0 +1,31 @@
+Final score: 10
+
+manifest version is higher than latest defined version: 40
+Choose hero_skin_items OR hero_skins_unlocked, not both.: 9
+Enable challenge_checks to use the challenges completion goal.: 4
+Encountered 1 error(s) in player files. See logs for full tracebacks.: 4
+Enable campaign checks at or below starting_difficulty when difficulty_unlocks is true; otherwise the seed starts without a reachable difficulty unlock.: 4
+Map unlocks require campaign checks on Easy, Medium, or Hard. Select at least one of these difficulties.: 3
+start-process-with-partial-path: 2
+subprocess-without-shell-equals-true: 2
+Choose 2 to 17 different active heroes.: 2
+test.general.test_items.TestBase.test_item_links: 1
+test.general.test_options.TestOptions.test_options_have_doc_string: 1
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
+test.webhost.test_docs.TestDocs.test_has_tutorial: 1
+test.webhost.test_file_generation.TestFileGeneration.test_options: 1
+These settings need 130 unlock items, but only 115 eligible checks are available (115 total; 0 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+These settings need 233 unlock items, but only 156 eligible checks are available (156 total; 0 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+These settings need 137 unlock items, but only 121 eligible checks are available (121 total; 0 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+These settings need 55 unlock items, but only 48 eligible checks are available (50 total; 2 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+These settings need 102 unlock items, but only 89 eligible checks are available (89 total; 0 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+These settings need 63 unlock items, but only 60 eligible checks are available (60 total; 0 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+Boss Rush needs more boss maps than are enabled. Lower boss_rush_required or enable more bonus maps.: 1
+These settings need 138 unlock items, but only 128 eligible checks are available (128 total; 0 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+These settings need 172 unlock items, but only 70 eligible checks are available (72 total; 2 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+These settings need 130 unlock items, but only 90 eligible checks are available (96 total; 6 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+These settings need 100 unlock items, but only 70 eligible checks are available (73 total; 3 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+These settings need 242 unlock items, but only 48 eligible checks are available (51 total; 3 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+These settings need 68 unlock items, but only 62 eligible checks are available (62 total; 0 reserved for filler). Enable more campaign difficulties, survival/challenge checks, or choose fewer heroes/unlock items.: 1
+FillError: 1
+<class 'TimeoutError'>: 1

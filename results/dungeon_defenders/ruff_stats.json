@@ -1,0 +1,16 @@
+[
+  {
+    "code": "S607",
+    "name": "start-process-with-partial-path",
+    "count": 2,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "S603",
+    "name": "subprocess-without-shell-equals-true",
+    "count": 2,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]
