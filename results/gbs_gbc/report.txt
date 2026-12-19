@@ -1,0 +1,8 @@
+Final score: 95
+
+true-false-comparison: 1
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
+test.webhost.test_docs.TestDocs.test_has_tutorial: 1
+test.webhost.test_option_presets.TestOptionPresets.test_option_preset_values_are_explicitly_defined: 1
+test.webhost.test_option_presets.TestOptionPresets.test_option_presets_have_valid_options: 1
+f-string-missing-placeholders: 0

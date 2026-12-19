@@ -1,0 +1,72 @@
+[
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 65,
+      "row": 243
+    },
+    "filename": "/Archipelago/worlds/gbs_gbc/__init__.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"\\nI don't understand any of this\"",
+          "end_location": {
+            "column": 65,
+            "row": 243
+          },
+          "location": {
+            "column": 30,
+            "row": 243
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 30,
+      "row": 243
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 243,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 91,
+      "row": 432
+    },
+    "filename": "/Archipelago/worlds/gbs_gbc/client.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "ctx.slot_data.get(\"death_link\")",
+          "end_location": {
+            "column": 91,
+            "row": 432
+          },
+          "location": {
+            "column": 52,
+            "row": 432
+          }
+        }
+      ],
+      "message": "Replace with `ctx.slot_data.get(\"death_link\")`"
+    },
+    "location": {
+      "column": 52,
+      "row": 432
+    },
+    "message": "Avoid equality comparisons to `True`; use `ctx.slot_data.get(\"death_link\"):` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 432,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  }
+]

@@ -1,0 +1,14 @@
+{
+    "game": "GB Studio - GameBoy Color Template Game",
+    "stub": "gbs_gbc",
+    "manifest": {
+        "game": "GB Studio - GameBoy Color Template Game",
+        "minimum_ap_version": "0.6.7",
+        "world_version": "1.1.0",
+        "authors": [
+            "Grenhunterr"
+        ],
+        "compatible_version": 7,
+        "version": 7
+    }
+}
