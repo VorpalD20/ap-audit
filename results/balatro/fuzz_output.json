@@ -1,0 +1,1 @@
+{"stats": {"total": 50, "success": 14, "failure": 7, "timeout": 0, "ignored": 29}, "errors": {"balatro": {"list index out of range": [30, 37], "FillError": [22, 12, 21, 31, 48]}}}

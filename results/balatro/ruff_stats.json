@@ -1,0 +1,9 @@
+[
+  {
+    "code": "E711",
+    "name": "none-comparison",
+    "count": 5,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]

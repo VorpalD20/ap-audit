@@ -1,0 +1,7 @@
+Final score: 86
+
+none-comparison: 5
+FillError: 5
+list index out of range: 2
+test.general.test_items.TestBase.test_item_name_group_conflict: 1
+test.webhost.test_docs.TestDocs.test_has_game_info: 1

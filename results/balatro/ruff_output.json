@@ -1,0 +1,177 @@
+[
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 69,
+      "row": 135
+    },
+    "filename": "/Archipelago/worlds/balatro/__init__.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "self.joker_bundles[index % number_of_bundles] is None",
+          "end_location": {
+            "column": 69,
+            "row": 135
+          },
+          "location": {
+            "column": 16,
+            "row": 135
+          }
+        }
+      ],
+      "message": "Replace with `cond is None`"
+    },
+    "location": {
+      "column": 65,
+      "row": 135
+    },
+    "message": "Comparison to `None` should be `cond is None`",
+    "name": "none-comparison",
+    "noqa_row": 135,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 43,
+      "row": 143
+    },
+    "filename": "/Archipelago/worlds/balatro/__init__.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "result[counter] is None",
+          "end_location": {
+            "column": 43,
+            "row": 143
+          },
+          "location": {
+            "column": 20,
+            "row": 143
+          }
+        }
+      ],
+      "message": "Replace with `cond is None`"
+    },
+    "location": {
+      "column": 39,
+      "row": 143
+    },
+    "message": "Comparison to `None` should be `cond is None`",
+    "name": "none-comparison",
+    "noqa_row": 143,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 79,
+      "row": 471
+    },
+    "filename": "/Archipelago/worlds/balatro/__init__.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "ante is None",
+          "end_location": {
+            "column": 79,
+            "row": 471
+          },
+          "location": {
+            "column": 67,
+            "row": 471
+          }
+        }
+      ],
+      "message": "Replace with `cond is None`"
+    },
+    "location": {
+      "column": 75,
+      "row": 471
+    },
+    "message": "Comparison to `None` should be `cond is None`",
+    "name": "none-comparison",
+    "noqa_row": 471,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 123,
+      "row": 471
+    },
+    "filename": "/Archipelago/worlds/balatro/__init__.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "stake is None",
+          "end_location": {
+            "column": 123,
+            "row": 471
+          },
+          "location": {
+            "column": 110,
+            "row": 471
+          }
+        }
+      ],
+      "message": "Replace with `cond is None`"
+    },
+    "location": {
+      "column": 119,
+      "row": 471
+    },
+    "message": "Comparison to `None` should be `cond is None`",
+    "name": "none-comparison",
+    "noqa_row": 471,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 185,
+      "row": 471
+    },
+    "filename": "/Archipelago/worlds/balatro/__init__.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "deck is None",
+          "end_location": {
+            "column": 185,
+            "row": 471
+          },
+          "location": {
+            "column": 173,
+            "row": 471
+          }
+        }
+      ],
+      "message": "Replace with `cond is None`"
+    },
+    "location": {
+      "column": 181,
+      "row": 471
+    },
+    "message": "Comparison to `None` should be `cond is None`",
+    "name": "none-comparison",
+    "noqa_row": 471,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  }
+]
