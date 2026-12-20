@@ -1,0 +1,908 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="18" skipped="0" tests="1009" time="6.908" timestamp="2026-12-20T13:04:42.903060+00:00" hostname="d5ff7ba97564"><testcase classname="test.general.test_entrances.TestBase" name="test_all_state_before_connect_entrances" time="0.008" /><testcase classname="test.general.test_entrances.TestBase" name="test_entrance_connection_steps" time="0.001" /><testcase classname="test.general.test_groups.TestNameGroups" name="test_item_name_groups_not_empty" time="0.001" /><testcase classname="test.general.test_groups.TestNameGroups" name="test_location_name_groups_not_empty" time="0.000" /><testcase classname="test.general.test_ids.TestIDs" name="test_duplicate_item_ids" time="0.001" /><testcase classname="test.general.test_ids.TestIDs" name="test_duplicate_location_ids" time="0.000" /><testcase classname="test.general.test_ids.TestIDs" name="test_postgen_datapackage" time="0.060"><failure message="Fill.FillError: No more spots to place 6 items. Remaining locations are invalid.&#10;Unplaced items:&#10;Spawnkiller (Player 1), Progressive Cam Radar (Player 1), Progressive Retina Burner (Player 1), Progressive Overcharge (Player 1), Progressive Mini Multiplier (Player 1), Animdude Cartridge (Player 1)&#10;Unfilled locations:&#10;Salvage LolzHax, Salvage Lolbit, Salvage Ballora, Salvage Funtime Foxy, Hi-Score on Circus Sorter&#10;Already placed 34:&#10;[+3 more lines; full report in element text]">self = &lt;test.general.test_ids.TestIDs testMethod=test_postgen_datapackage&gt;
+
+    def test_postgen_datapackage(self):
+        """Generates a solo multiworld and checks that the datapackage is still valid"""
+        for gamename, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest(game=gamename):
+                multiworld = setup_solo_multiworld(world_type)
+&gt;               distribute_items_restrictive(multiworld)
+
+test/general/test_ids.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Fill.py:1376: in distribute_items_restrictive
+    remaining_fill(multiworld, defaultlocations, restitempool,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f68d88ed810&gt;
+locations = [Salvage LolzHax, Salvage Lolbit, Salvage Ballora, Salvage Funtime Foxy, Hi-Score on Circus Sorter]
+itempool = [], name = 'Remaining', move_unplaceable_to_start_inventory = False
+check_location_can_fill = False
+
+    def remaining_fill(multiworld: MultiWorld,
+                       locations: list[Location],
+                       itempool: list[Item],
+                       name: str = "Remaining",
+                       move_unplaceable_to_start_inventory: bool = False,
+                       check_location_can_fill: bool = False) -&gt; None:
+        unplaced_items: list[Item] = []
+        placements: list[Location] = []
+        swapped_items: Counter[tuple[int, str]] = Counter()
+        total = min(len(itempool), len(locations))
+        placed = 0
+    
+        # Optimisation: Decide whether to do full location.can_fill check (respect excluded), or only check the item rule
+        if check_location_can_fill:
+            state = CollectionState(multiworld)
+    
+            def location_can_fill_item(location_to_fill: Location, item_to_fill: Item) -&gt; bool:
+                return location_to_fill.can_fill(state, item_to_fill, check_access=False)
+        else:
+            def location_can_fill_item(location_to_fill: Location, item_to_fill: Item) -&gt; bool:
+                return location_to_fill.item_rule(item_to_fill)
+    
+        while locations and itempool:
+            item_to_place = itempool.pop()
+            spot_to_fill: Location | None = None
+    
+            # going through locations in the same order as the provided `locations` argument
+            for i, location in enumerate(locations):
+                if location_can_fill_item(location, item_to_place):
+                    # popping by index is faster than removing by content,
+                    spot_to_fill = locations.pop(i)
+                    # skipping a scan for the element
+                    break
+    
+            else:
+                # we filled all reachable spots.
+                # try swapping this item with previously placed items
+    
+                for (i, location) in enumerate(placements):
+                    placed_item = location.item
+                    # Unplaceable items can sometimes be swapped infinitely. Limit the
+                    # number of times we will swap an individual item to prevent this
+    
+                    if swapped_items[placed_item.player,
+                                     placed_item.name] &gt; 1:
+                        continue
+    
+                    location.item = None
+                    placed_item.location = None
+                    if location_can_fill_item(location, item_to_place):
+                        # Add this item to the existing placement, and
+                        # add the old item to the back of the queue
+                        spot_to_fill = placements.pop(i)
+    
+                        swapped_items[placed_item.player,
+                                      placed_item.name] += 1
+    
+                        itempool.append(placed_item)
+    
+                        break
+    
+                    # Item can't be placed here, restore original item
+                    location.item = placed_item
+                    placed_item.location = location
+    
+                if spot_to_fill is None:
+                    # Can't place this item, move on to the next
+                    unplaced_items.append(item_to_place)
+                    continue
+    
+            multiworld.push_item(spot_to_fill, item_to_place, False)
+            placements.append(spot_to_fill)
+            placed += 1
+            if not placed % 1000:
+                _log_fill_progress(name, placed, total)
+    
+        if total &gt; 1000:
+            _log_fill_progress(name, placed, total)
+    
+        if unplaced_items and locations:
+            # There are leftover unplaceable items and locations that won't accept them
+            if move_unplaceable_to_start_inventory:
+                last_batch: list[Item] = []
+                for item in unplaced_items:
+                    logging.debug(f"Moved {item} to start_inventory to prevent fill failure.")
+                    multiworld.push_precollected(item)
+                    last_batch.append(multiworld.worlds[item.player].create_filler())
+                remaining_fill(multiworld, locations, last_batch, name + " Start Inventory Retry")
+                itempool.extend(last_batch)
+                # remaining_fill removes the items from the batch when they're placed.
+                # This will only add to the pool the new fillers that were not placed, hopefully none.
+                return
+            else:
+&gt;               raise FillError(f"No more spots to place {len(unplaced_items)} items. Remaining locations are invalid.\n"
+                                f"Unplaced items:\n"
+                                f"{', '.join(str(item) for item in unplaced_items)}\n"
+                                f"Unfilled locations:\n"
+                                f"{', '.join(str(location) for location in locations)}\n"
+                                f"Already placed {len(placements)}:\n"
+                                f"{', '.join(str(place) for place in placements)}", multiworld=multiworld)
+E               Fill.FillError: No more spots to place 6 items. Remaining locations are invalid.
+E               Unplaced items:
+E               Spawnkiller (Player 1), Progressive Cam Radar (Player 1), Progressive Retina Burner (Player 1), Progressive Overcharge (Player 1), Progressive Mini Multiplier (Player 1), Animdude Cartridge (Player 1)
+E               Unfilled locations:
+E               Salvage LolzHax, Salvage Lolbit, Salvage Ballora, Salvage Funtime Foxy, Hi-Score on Circus Sorter
+E               Already placed 34:
+E               Salvage Plushtrap, Purchase AP Item #20, Salvage Sparky, Complete BB's Quiz, Purchase AP Item #39, Purchase AP Item #22, Purchase AP Item #15, Purchase AP Item #12, Purchase AP Item #11, Salvage Animdude, Salvage Helpy, Purchase AP Item #19, Salvage Golden Freddy, Salvage Music Man, Salvage Mangle, Salvage Chipper, Salvage Malhare, Purchase AP Item #6, Purchase AP Item #37, Hi-Score on Chomping with Chica, Salvage Dreadbear, Hi-Score on Hare's Pairs, Purchase AP Item #7, Salvage Endoskeleton, Purchase AP Item #4, Purchase AP Item #26, Salvage Toy Chica, Salvage Withered Bonnie, Purchase AP Item #32, Purchase AP Item #31, Purchase AP Item #2, Salvage Toy Freddy, Salvage Circus Baby, Salvage Funtime Freddy
+E               All Placements:
+E               [(Salvage Withered Freddy, Endoskeleton), (Salvage Withered Bonnie, Progressive Power AC), (Salvage Withered Chica, Lolbit), (Salvage Withered Foxy, The Phantoms), (Salvage Golden Freddy, Progressive Headstart), (Salvage Endoskeleton, Progressive Overcharge), (Salvage Springtrap, Nightmare Fredbear), (Purchase AP Item #1, Candy), (Purchase AP Item #2, Progressive Retina Burner), (Purchase AP Item #3, Golden Freddy), (Purchase AP Item #4, Progressive Overcharge), (Purchase AP Item #5, Withered Foxy), (Purchase AP Item #6, Progressive Superfan), (Purchase AP Item #7, Progressive Early Investment), (Purchase AP Item #8, Parts &amp; Services Key), (Purchase AP Item #9, Withered Freddy), (Purchase AP Item #10, Withered Bonnie), (Purchase AP Item #11, Progressive Mask Upgrade), (Purchase AP Item #42, Rodney), (Pickup Item in Parts and Services, Toy Bonnie), (Hi-Score on Chomping with Chica, Progressive Bear Change), (Salvage Toy Freddy, Mangle Cartridge), (Salvage Toy Bonnie, Funtime Freddy), (Salvage Toy Chica, Progressive Overstock), (Salvage Mangle, Progressive Bear Change), (Salvage JJ, Dreadbear), (Salvage RWQFSFASXC, Music Man), (Salvage Lefty, Progressive Backdoor Trading), (Purchase AP Item #12, Progressive Mask Upgrade), (Purchase AP Item #13, Lefty), (Purchase AP Item #14, Helpy), (Purchase AP Item #15, Progressive Headstart), (Purchase AP Item #16, Gift Box), (Purchase AP Item #17, Shadow Freddy), (Purchase AP Item #18, Gift Box), (Purchase AP Item #19, Progressive Power AC), (Purchase AP Item #20, Progressive Early Investment), (Purchase AP Item #21, Mangle), (Complete BB's Quiz, Progressive Early Investment), (Hi-Score on Puppet Patrol, Nightmare BB), (Salvage The Phantoms, Animdude), (Salvage Helpy, Progressive Employee Discount), (Salvage Shadow Freddy, RWQFSFASXC), (Salvage Mr. Hippo, Toy Chica), (Salvage Music Man, Progressive Felix's Loan), (Salvage Malhare, Progressive Mini Multiplier), (Salvage Scrap Baby, Gift Box), (Purchase AP Item #22, Progressive Felix's Loan), (Purchase AP Item #23, Progressive Backdoor Trading), (Purchase AP Item #24, Molten Freddy), (Purchase AP Item #25, Funtime Foxy), (Purchase AP Item #26, Progressive Mini Multiplier), (Purchase AP Item #27, Coffee), (Purchase AP Item #28, Popgoes), (Purchase AP Item #29, JJ), (Purchase AP Item #30, Springtrap), (Purchase AP Item #31, Progressive Cam Radar), (Hi-Score on Hare's Pairs, Progressive Early Investment), (Salvage Plushtrap, Progressive Headstart), (Salvage Nightmare Fredbear, Plushtrap), (Salvage Nightmare BB, Malhare), (Salvage Nightmarionne, Progressive Backdoor Trading), (Salvage Dreadbear, Progressive Fuzzy Dice), (Salvage Twisted Wolf, Scrap Baby), (Salvage Molten Freddy, Circus Baby), (Purchase AP Item #32, Cupcake Cartridge), (Purchase AP Item #33, Twisted Wolf), (Purchase AP Item #34, Nightmarionne), (Purchase AP Item #35, LolzHax), (Purchase AP Item #36, Mr. Hippo), (Purchase AP Item #37, Progressive Overstock), (Purchase AP Item #38, Chipper), (Purchase AP Item #39, Progressive Employee Discount), (Purchase AP Item #40, Toy Freddy), (Purchase AP Item #41, Hatchet), (Hi-Score on Pirate Plunder, Gift Box), (Complete Slacker Ending, Victory), (Salvage Circus Baby, $25), (Salvage Funtime Freddy, $25), (Salvage Coffee, Ballora), (Salvage Animdude, Progressive Superfan), (Salvage Chipper, Progressive Fuzzy Dice), (Salvage Sparky, Progressive Felix's Loan), (Salvage Candy, Gift Box), (Salvage Popgoes, Sparky), (Salvage Rodney, Withered Chica)]
+
+Fill.py:1079: FillError</failure></testcase><testcase classname="test.general.test_ids.TestIDs" name="test_range_items" time="0.001" /><testcase classname="test.general.test_ids.TestIDs" name="test_range_locations" time="0.000" /><testcase classname="test.general.test_ids.TestIDs" name="test_reserved_items" time="0.000" /><testcase classname="test.general.test_ids.TestIDs" name="test_reserved_locations" time="0.000" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_completion_condition" time="0.001" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_entrance_parents" time="0.001" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_explicit_indirect_conditions_spheres" time="0.035"><failure message="Fill.FillError: No more spots to place 6 items. Remaining locations are invalid.&#10;Unplaced items:&#10;Animdude Cartridge (Player 1), Progressive Bear Change (Player 1), Progressive Superfan (Player 1), Mangle Cartridge (Player 1), Progressive Early Investment (Player 1), Progressive Felix's Loan (Player 1)&#10;Unfilled locations:&#10;Salvage LolzHax, Salvage Lolbit, Salvage Ballora, Hi-Score on Circus Sorter, Salvage Circus Baby&#10;Already placed 34:&#10;[+3 more lines; full report in element text]">self = &lt;test.general.test_implemented.TestImplemented testMethod=test_explicit_indirect_conditions_spheres&gt;
+
+    def test_explicit_indirect_conditions_spheres(self):
+        """Tests that worlds using explicit indirect conditions produce identical spheres as when using implicit
+        indirect conditions"""
+        # Because the iteration order of blocked_connections in CollectionState.update_reachable_regions() is
+        # nondeterministic, this test may sometimes pass with the same seed even when there are missing indirect
+        # conditions.
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            multiworld = setup_solo_multiworld(world_type)
+            world = multiworld.get_game_worlds(game_name)[0]
+            if not world.explicit_indirect_conditions:
+                # The world does not use explicit indirect conditions, so it can be skipped.
+                continue
+            # The world may override explicit_indirect_conditions as a property that cannot be set, so try modifying it.
+            try:
+                world.explicit_indirect_conditions = False
+                world.explicit_indirect_conditions = True
+            except Exception:
+                # Could not modify the attribute, so skip this world.
+                with self.subTest(game=game_name, skipped="world.explicit_indirect_conditions could not be set"):
+                    continue
+            with self.subTest(game=game_name, seed=multiworld.seed):
+&gt;               distribute_items_restrictive(multiworld)
+
+test/general/test_implemented.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Fill.py:1376: in distribute_items_restrictive
+    remaining_fill(multiworld, defaultlocations, restitempool,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f68d88ee210&gt;
+locations = [Salvage LolzHax, Salvage Lolbit, Salvage Ballora, Hi-Score on Circus Sorter, Salvage Circus Baby]
+itempool = [], name = 'Remaining', move_unplaceable_to_start_inventory = False
+check_location_can_fill = False
+
+    def remaining_fill(multiworld: MultiWorld,
+                       locations: list[Location],
+                       itempool: list[Item],
+                       name: str = "Remaining",
+                       move_unplaceable_to_start_inventory: bool = False,
+                       check_location_can_fill: bool = False) -&gt; None:
+        unplaced_items: list[Item] = []
+        placements: list[Location] = []
+        swapped_items: Counter[tuple[int, str]] = Counter()
+        total = min(len(itempool), len(locations))
+        placed = 0
+    
+        # Optimisation: Decide whether to do full location.can_fill check (respect excluded), or only check the item rule
+        if check_location_can_fill:
+            state = CollectionState(multiworld)
+    
+            def location_can_fill_item(location_to_fill: Location, item_to_fill: Item) -&gt; bool:
+                return location_to_fill.can_fill(state, item_to_fill, check_access=False)
+        else:
+            def location_can_fill_item(location_to_fill: Location, item_to_fill: Item) -&gt; bool:
+                return location_to_fill.item_rule(item_to_fill)
+    
+        while locations and itempool:
+            item_to_place = itempool.pop()
+            spot_to_fill: Location | None = None
+    
+            # going through locations in the same order as the provided `locations` argument
+            for i, location in enumerate(locations):
+                if location_can_fill_item(location, item_to_place):
+                    # popping by index is faster than removing by content,
+                    spot_to_fill = locations.pop(i)
+                    # skipping a scan for the element
+                    break
+    
+            else:
+                # we filled all reachable spots.
+                # try swapping this item with previously placed items
+    
+                for (i, location) in enumerate(placements):
+                    placed_item = location.item
+                    # Unplaceable items can sometimes be swapped infinitely. Limit the
+                    # number of times we will swap an individual item to prevent this
+    
+                    if swapped_items[placed_item.player,
+                                     placed_item.name] &gt; 1:
+                        continue
+    
+                    location.item = None
+                    placed_item.location = None
+                    if location_can_fill_item(location, item_to_place):
+                        # Add this item to the existing placement, and
+                        # add the old item to the back of the queue
+                        spot_to_fill = placements.pop(i)
+    
+                        swapped_items[placed_item.player,
+                                      placed_item.name] += 1
+    
+                        itempool.append(placed_item)
+    
+                        break
+    
+                    # Item can't be placed here, restore original item
+                    location.item = placed_item
+                    placed_item.location = location
+    
+                if spot_to_fill is None:
+                    # Can't place this item, move on to the next
+                    unplaced_items.append(item_to_place)
+                    continue
+    
+            multiworld.push_item(spot_to_fill, item_to_place, False)
+            placements.append(spot_to_fill)
+            placed += 1
+            if not placed % 1000:
+                _log_fill_progress(name, placed, total)
+    
+        if total &gt; 1000:
+            _log_fill_progress(name, placed, total)
+    
+        if unplaced_items and locations:
+            # There are leftover unplaceable items and locations that won't accept them
+            if move_unplaceable_to_start_inventory:
+                last_batch: list[Item] = []
+                for item in unplaced_items:
+                    logging.debug(f"Moved {item} to start_inventory to prevent fill failure.")
+                    multiworld.push_precollected(item)
+                    last_batch.append(multiworld.worlds[item.player].create_filler())
+                remaining_fill(multiworld, locations, last_batch, name + " Start Inventory Retry")
+                itempool.extend(last_batch)
+                # remaining_fill removes the items from the batch when they're placed.
+                # This will only add to the pool the new fillers that were not placed, hopefully none.
+                return
+            else:
+&gt;               raise FillError(f"No more spots to place {len(unplaced_items)} items. Remaining locations are invalid.\n"
+                                f"Unplaced items:\n"
+                                f"{', '.join(str(item) for item in unplaced_items)}\n"
+                                f"Unfilled locations:\n"
+                                f"{', '.join(str(location) for location in locations)}\n"
+                                f"Already placed {len(placements)}:\n"
+                                f"{', '.join(str(place) for place in placements)}", multiworld=multiworld)
+E               Fill.FillError: No more spots to place 6 items. Remaining locations are invalid.
+E               Unplaced items:
+E               Animdude Cartridge (Player 1), Progressive Bear Change (Player 1), Progressive Superfan (Player 1), Mangle Cartridge (Player 1), Progressive Early Investment (Player 1), Progressive Felix's Loan (Player 1)
+E               Unfilled locations:
+E               Salvage LolzHax, Salvage Lolbit, Salvage Ballora, Hi-Score on Circus Sorter, Salvage Circus Baby
+E               Already placed 34:
+E               Salvage Withered Foxy, Purchase AP Item #13, Salvage Withered Chica, Purchase AP Item #34, Purchase AP Item #32, Purchase AP Item #14, Salvage Nightmare Fredbear, Salvage Twisted Wolf, Purchase AP Item #31, Purchase AP Item #4, Salvage Lefty, Purchase AP Item #37, Salvage Plushtrap, Salvage Molten Freddy, Purchase AP Item #26, Purchase AP Item #39, Purchase AP Item #38, Purchase AP Item #23, Salvage Sparky, Purchase AP Item #17, Salvage Withered Freddy, Purchase AP Item #22, Salvage Mangle, Salvage Nightmare BB, Purchase AP Item #19, Purchase AP Item #41, Purchase AP Item #42, Purchase AP Item #11, Purchase AP Item #30, Salvage Toy Freddy, Salvage Mr. Hippo, Salvage Nightmarionne, Salvage Funtime Foxy, Salvage Funtime Freddy
+E               All Placements:
+E               [(Salvage Withered Freddy, Progressive Fuzzy Dice), (Salvage Withered Bonnie, Nightmare Fredbear), (Salvage Withered Chica, Progressive Mini Multiplier), (Salvage Withered Foxy, Progressive Overcharge), (Salvage Golden Freddy, RWQFSFASXC), (Salvage Endoskeleton, Circus Baby), (Salvage Springtrap, Gift Box), (Purchase AP Item #1, Plushtrap), (Purchase AP Item #2, Gift Box), (Purchase AP Item #3, Lolbit), (Purchase AP Item #4, Progressive Overcharge), (Purchase AP Item #5, Withered Foxy), (Purchase AP Item #6, Nightmarionne), (Purchase AP Item #7, Nightmare BB), (Purchase AP Item #8, Golden Freddy), (Purchase AP Item #9, Toy Freddy), (Purchase AP Item #10, Animdude), (Purchase AP Item #11, Progressive Overstock), (Purchase AP Item #42, Progressive Cam Radar), (Pickup Item in Parts and Services, Gift Box), (Hi-Score on Chomping with Chica, Funtime Foxy), (Salvage Toy Freddy, Spawnkiller), (Salvage Toy Bonnie, Ballora), (Salvage Toy Chica, Candy), (Salvage Mangle, Progressive Early Investment), (Salvage JJ, Parts &amp; Services Key), (Salvage RWQFSFASXC, Progressive Backdoor Trading), (Salvage Lefty, Progressive Early Investment), (Purchase AP Item #12, Withered Chica), (Purchase AP Item #13, Progressive Headstart), (Purchase AP Item #14, Progressive Overstock), (Purchase AP Item #15, Springtrap), (Purchase AP Item #16, LolzHax), (Purchase AP Item #17, Progressive Mask Upgrade), (Purchase AP Item #18, Funtime Freddy), (Purchase AP Item #19, Progressive Employee Discount), (Purchase AP Item #20, Popgoes), (Purchase AP Item #21, Chipper), (Complete BB's Quiz, Scrap Baby), (Hi-Score on Puppet Patrol, Gift Box), (Salvage The Phantoms, Mr. Hippo), (Salvage Helpy, Progressive Backdoor Trading), (Salvage Shadow Freddy, Dreadbear), (Salvage Mr. Hippo, Cupcake Cartridge), (Salvage Music Man, Mangle), (Salvage Malhare, Endoskeleton), (Salvage Scrap Baby, Rodney), (Purchase AP Item #22, Progressive Retina Burner), (Purchase AP Item #23, Progressive Felix's Loan), (Purchase AP Item #24, Sparky), (Purchase AP Item #25, Withered Bonnie), (Purchase AP Item #26, Progressive Power AC), (Purchase AP Item #27, Shadow Freddy), (Purchase AP Item #28, Hatchet), (Purchase AP Item #29, Malhare), (Purchase AP Item #30, Progressive Superfan), (Purchase AP Item #31, Progressive Mini Multiplier), (Hi-Score on Hare's Pairs, Coffee), (Salvage Plushtrap, Progressive Headstart), (Salvage Nightmare Fredbear, Progressive Mini Multiplier), (Salvage Nightmare BB, Progressive Retina Burner), (Salvage Nightmarionne, Progressive Bear Change), (Salvage Dreadbear, Helpy), (Salvage Twisted Wolf, Progressive Employee Discount), (Salvage Molten Freddy, Progressive Headstart), (Purchase AP Item #32, Progressive Overcharge), (Purchase AP Item #33, Gift Box), (Purchase AP Item #34, Progressive Early Investment), (Purchase AP Item #35, Twisted Wolf), (Purchase AP Item #36, Lefty), (Purchase AP Item #37, Progressive Mask Upgrade), (Purchase AP Item #38, Progressive Cam Radar), (Purchase AP Item #39, Progressive Fuzzy Dice), (Purchase AP Item #40, Music Man), (Purchase AP Item #41, Progressive Felix's Loan), (Hi-Score on Pirate Plunder, Toy Chica), (Complete Slacker Ending, Victory), (Salvage Funtime Freddy, $25), (Salvage Funtime Foxy, $25), (Salvage Coffee, The Phantoms), (Salvage Animdude, Withered Freddy), (Salvage Chipper, Molten Freddy), (Salvage Sparky, Progressive Power AC), (Salvage Candy, Progressive Backdoor Trading), (Salvage Popgoes, JJ), (Salvage Rodney, Toy Bonnie)]
+
+Fill.py:1079: FillError</failure></testcase><testcase classname="test.general.test_implemented.TestImplemented" name="test_no_failed_world_loads" time="0.000" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_no_items_or_locations_or_regions_submitted_in_init" time="0.001" /><testcase classname="test.general.test_implemented.TestImplemented" name="test_prefill_items" time="0.005"><failure message="AssertionError: False is not true : Locations were not reachable with all state before prefill: [Salvage Circus Baby, Salvage Funtime Freddy, Salvage Funtime Foxy, Salvage Ballora, Salvage Lolbit, Salvage LolzHax, Hi-Score on Circus Sorter]. Seed: 37763808081461358062">self = &lt;test.general.test_implemented.TestImplemented testMethod=test_prefill_items&gt;
+
+    def test_prefill_items(self):
+        """Test that every world can reach every location from allstate before pre_fill."""
+        for gamename, world_type in AutoWorldRegister.testable_worlds.items():
+            if gamename not in ("Archipelago", "Final Fantasy", "Test Game"):
+                with self.subTest(gamename):
+                    multiworld = setup_solo_multiworld(world_type, ("generate_early", "create_regions", "create_items",
+                                                                    "set_rules", "connect_entrances", "generate_basic"))
+                    allstate = multiworld.get_all_state()
+                    locations = multiworld.get_locations()
+                    reachable = multiworld.get_reachable_locations(allstate)
+                    unreachable = [location for location in locations if location not in reachable]
+    
+&gt;                   self.assertTrue(not unreachable,
+                                    f"Locations were not reachable with all state before prefill: "
+                                    f"{unreachable}. Seed: {multiworld.seed}")
+E                   AssertionError: False is not true : Locations were not reachable with all state before prefill: [Salvage Circus Baby, Salvage Funtime Freddy, Salvage Funtime Foxy, Salvage Ballora, Salvage Lolbit, Salvage LolzHax, Hi-Score on Circus Sorter]. Seed: 37763808081461358062
+
+test/general/test_implemented.py:73: AssertionError</failure></testcase><testcase classname="test.general.test_implemented.TestImplemented" name="test_slot_data" time="0.035"><failure message="Fill.FillError: No more spots to place 6 items. Remaining locations are invalid.&#10;Unplaced items:&#10;Progressive Cam Radar (Player 1), Progressive Felix's Loan (Player 1), Progressive Cam Radar (Player 1), Progressive Headstart (Player 1), Progressive Mask Upgrade (Player 1), Spawnkiller (Player 1)&#10;Unfilled locations:&#10;Salvage Circus Baby, Salvage Lolbit, Salvage Funtime Foxy, Salvage LolzHax, Salvage Funtime Freddy&#10;Already placed 34:&#10;[+3 more lines; full report in element text]">self = &lt;test.general.test_implemented.TestImplemented testMethod=test_slot_data&gt;
+
+    def test_slot_data(self):
+        """Tests that if a world creates slot data, it's json serializable."""
+        # has an await for generate_output which isn't being called
+        excluded_games = ("Ocarina of Time",)
+        worlds_to_test = {game: world
+                          for game, world in AutoWorldRegister.testable_worlds.items() if game not in excluded_games}
+        for game_name, world_type in worlds_to_test.items():
+            multiworld = setup_solo_multiworld(world_type)
+            with self.subTest(game=game_name, seed=multiworld.seed):
+&gt;               distribute_items_restrictive(multiworld)
+
+test/general/test_implemented.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Fill.py:1376: in distribute_items_restrictive
+    remaining_fill(multiworld, defaultlocations, restitempool,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f68d88ee710&gt;
+locations = [Salvage Circus Baby, Salvage Lolbit, Salvage Funtime Foxy, Salvage LolzHax, Salvage Funtime Freddy]
+itempool = [], name = 'Remaining', move_unplaceable_to_start_inventory = False
+check_location_can_fill = False
+
+    def remaining_fill(multiworld: MultiWorld,
+                       locations: list[Location],
+                       itempool: list[Item],
+                       name: str = "Remaining",
+                       move_unplaceable_to_start_inventory: bool = False,
+                       check_location_can_fill: bool = False) -&gt; None:
+        unplaced_items: list[Item] = []
+        placements: list[Location] = []
+        swapped_items: Counter[tuple[int, str]] = Counter()
+        total = min(len(itempool), len(locations))
+        placed = 0
+    
+        # Optimisation: Decide whether to do full location.can_fill check (respect excluded), or only check the item rule
+        if check_location_can_fill:
+            state = CollectionState(multiworld)
+    
+            def location_can_fill_item(location_to_fill: Location, item_to_fill: Item) -&gt; bool:
+                return location_to_fill.can_fill(state, item_to_fill, check_access=False)
+        else:
+            def location_can_fill_item(location_to_fill: Location, item_to_fill: Item) -&gt; bool:
+                return location_to_fill.item_rule(item_to_fill)
+    
+        while locations and itempool:
+            item_to_place = itempool.pop()
+            spot_to_fill: Location | None = None
+    
+            # going through locations in the same order as the provided `locations` argument
+            for i, location in enumerate(locations):
+                if location_can_fill_item(location, item_to_place):
+                    # popping by index is faster than removing by content,
+                    spot_to_fill = locations.pop(i)
+                    # skipping a scan for the element
+                    break
+    
+            else:
+                # we filled all reachable spots.
+                # try swapping this item with previously placed items
+    
+                for (i, location) in enumerate(placements):
+                    placed_item = location.item
+                    # Unplaceable items can sometimes be swapped infinitely. Limit the
+                    # number of times we will swap an individual item to prevent this
+    
+                    if swapped_items[placed_item.player,
+                                     placed_item.name] &gt; 1:
+                        continue
+    
+                    location.item = None
+                    placed_item.location = None
+                    if location_can_fill_item(location, item_to_place):
+                        # Add this item to the existing placement, and
+                        # add the old item to the back of the queue
+                        spot_to_fill = placements.pop(i)
+    
+                        swapped_items[placed_item.player,
+                                      placed_item.name] += 1
+    
+                        itempool.append(placed_item)
+    
+                        break
+    
+                    # Item can't be placed here, restore original item
+                    location.item = placed_item
+                    placed_item.location = location
+    
+                if spot_to_fill is None:
+                    # Can't place this item, move on to the next
+                    unplaced_items.append(item_to_place)
+                    continue
+    
+            multiworld.push_item(spot_to_fill, item_to_place, False)
+            placements.append(spot_to_fill)
+            placed += 1
+            if not placed % 1000:
+                _log_fill_progress(name, placed, total)
+    
+        if total &gt; 1000:
+            _log_fill_progress(name, placed, total)
+    
+        if unplaced_items and locations:
+            # There are leftover unplaceable items and locations that won't accept them
+            if move_unplaceable_to_start_inventory:
+                last_batch: list[Item] = []
+                for item in unplaced_items:
+                    logging.debug(f"Moved {item} to start_inventory to prevent fill failure.")
+                    multiworld.push_precollected(item)
+                    last_batch.append(multiworld.worlds[item.player].create_filler())
+                remaining_fill(multiworld, locations, last_batch, name + " Start Inventory Retry")
+                itempool.extend(last_batch)
+                # remaining_fill removes the items from the batch when they're placed.
+                # This will only add to the pool the new fillers that were not placed, hopefully none.
+                return
+            else:
+&gt;               raise FillError(f"No more spots to place {len(unplaced_items)} items. Remaining locations are invalid.\n"
+                                f"Unplaced items:\n"
+                                f"{', '.join(str(item) for item in unplaced_items)}\n"
+                                f"Unfilled locations:\n"
+                                f"{', '.join(str(location) for location in locations)}\n"
+                                f"Already placed {len(placements)}:\n"
+                                f"{', '.join(str(place) for place in placements)}", multiworld=multiworld)
+E               Fill.FillError: No more spots to place 6 items. Remaining locations are invalid.
+E               Unplaced items:
+E               Progressive Cam Radar (Player 1), Progressive Felix's Loan (Player 1), Progressive Cam Radar (Player 1), Progressive Headstart (Player 1), Progressive Mask Upgrade (Player 1), Spawnkiller (Player 1)
+E               Unfilled locations:
+E               Salvage Circus Baby, Salvage Lolbit, Salvage Funtime Foxy, Salvage LolzHax, Salvage Funtime Freddy
+E               Already placed 34:
+E               Purchase AP Item #38, Salvage Coffee, Purchase AP Item #30, Purchase AP Item #28, Purchase AP Item #36, Purchase AP Item #21, Purchase AP Item #2, Purchase AP Item #33, Salvage JJ, Purchase AP Item #42, Hi-Score on Chomping with Chica, Purchase AP Item #32, Salvage Nightmarionne, Purchase AP Item #31, Salvage Withered Chica, Purchase AP Item #34, Complete BB's Quiz, Purchase AP Item #15, Purchase AP Item #41, Purchase AP Item #14, Purchase AP Item #26, Salvage Endoskeleton, Purchase AP Item #29, Salvage Malhare, Hi-Score on Hare's Pairs, Purchase AP Item #27, Purchase AP Item #17, Purchase AP Item #25, Purchase AP Item #1, Salvage Sparky, Pickup Item in Parts and Services, Purchase AP Item #24, Salvage Ballora, Hi-Score on Circus Sorter
+E               All Placements:
+E               [(Salvage Withered Freddy, Endoskeleton), (Salvage Withered Bonnie, Lefty), (Salvage Withered Chica, Progressive Mini Multiplier), (Salvage Withered Foxy, The Phantoms), (Salvage Golden Freddy, Progressive Backdoor Trading), (Salvage Endoskeleton, Progressive Fuzzy Dice), (Salvage Springtrap, Nightmare Fredbear), (Purchase AP Item #1, Mangle Cartridge), (Purchase AP Item #2, Progressive Early Investment), (Purchase AP Item #3, Toy Freddy), (Purchase AP Item #4, Golden Freddy), (Purchase AP Item #5, Gift Box), (Purchase AP Item #6, Nightmarionne), (Purchase AP Item #7, Chipper), (Purchase AP Item #8, Gift Box), (Purchase AP Item #9, Molten Freddy), (Purchase AP Item #10, Withered Bonnie), (Purchase AP Item #11, Progressive Backdoor Trading), (Purchase AP Item #42, Progressive Retina Burner), (Pickup Item in Parts and Services, Cupcake Cartridge), (Hi-Score on Chomping with Chica, Progressive Overcharge), (Salvage Toy Freddy, Withered Chica), (Salvage Toy Bonnie, Malhare), (Salvage Toy Chica, Withered Freddy), (Salvage Mangle, Gift Box), (Salvage JJ, Progressive Bear Change), (Salvage RWQFSFASXC, Plushtrap), (Salvage Lefty, Gift Box), (Purchase AP Item #12, Rodney), (Purchase AP Item #13, RWQFSFASXC), (Purchase AP Item #14, Progressive Power AC), (Purchase AP Item #15, Progressive Overstock), (Purchase AP Item #16, Mr. Hippo), (Purchase AP Item #17, Progressive Headstart), (Purchase AP Item #18, Withered Foxy), (Purchase AP Item #19, Toy Bonnie), (Purchase AP Item #20, LolzHax), (Purchase AP Item #21, Progressive Early Investment), (Complete BB's Quiz, Progressive Felix's Loan), (Hi-Score on Puppet Patrol, Ballora), (Salvage The Phantoms, Funtime Foxy), (Salvage Helpy, Gift Box), (Salvage Shadow Freddy, Twisted Wolf), (Salvage Mr. Hippo, Parts &amp; Services Key), (Salvage Music Man, Toy Chica), (Salvage Malhare, Progressive Bear Change), (Salvage Scrap Baby, Progressive Backdoor Trading), (Purchase AP Item #22, Lolbit), (Purchase AP Item #23, Shadow Freddy), (Purchase AP Item #24, Animdude Cartridge), (Purchase AP Item #25, Progressive Retina Burner), (Purchase AP Item #26, Progressive Overstock), (Purchase AP Item #27, Progressive Superfan), (Purchase AP Item #28, Progressive Mini Multiplier), (Purchase AP Item #29, Progressive Power AC), (Purchase AP Item #30, Progressive Early Investment), (Purchase AP Item #31, Progressive Mini Multiplier), (Hi-Score on Hare's Pairs, Progressive Felix's Loan), (Salvage Plushtrap, Scrap Baby), (Salvage Nightmare Fredbear, Dreadbear), (Salvage Nightmare BB, Springtrap), (Salvage Nightmarionne, Progressive Employee Discount), (Salvage Dreadbear, Coffee), (Salvage Twisted Wolf, Hatchet), (Salvage Molten Freddy, Music Man), (Purchase AP Item #32, Progressive Superfan), (Purchase AP Item #33, Progressive Headstart), (Purchase AP Item #34, Progressive Fuzzy Dice), (Purchase AP Item #35, Funtime Freddy), (Purchase AP Item #36, Progressive Employee Discount), (Purchase AP Item #37, Animdude), (Purchase AP Item #38, Progressive Overcharge), (Purchase AP Item #39, Helpy), (Purchase AP Item #40, JJ), (Purchase AP Item #41, Progressive Overcharge), (Hi-Score on Pirate Plunder, Popgoes), (Complete Slacker Ending, Victory), (Salvage Ballora, $25), (Hi-Score on Circus Sorter, $25), (Salvage Coffee, Progressive Early Investment), (Salvage Animdude, Circus Baby), (Salvage Chipper, Candy), (Salvage Sparky, Progressive Mask Upgrade), (Salvage Candy, Sparky), (Salvage Popgoes, Mangle), (Salvage Rodney, Nightmare BB)]
+
+Fill.py:1079: FillError</failure></testcase><testcase classname="test.general.test_implemented.TestImplemented" name="test_stage_methods" time="0.000" /><testcase classname="test.general.test_items.TestBase" name="test_create_item" time="0.022" /><testcase classname="test.general.test_items.TestBase" name="test_item_count_equal_locations" time="0.005"><failure message="AssertionError: 91 != 90 : Five Nights at Frickbear's 3 Item count MUST match the number of locations">self = &lt;test.general.test_items.TestBase testMethod=test_item_count_equal_locations&gt;
+
+    def test_item_count_equal_locations(self):
+        """Test that by the pre_fill step under default settings, each game submits items == locations"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+&gt;               self.assertEqual(
+                    len(multiworld.itempool),
+                    len(multiworld.get_unfilled_locations()),
+                    f"{game_name} Item count MUST match the number of locations",
+                )
+E               AssertionError: 91 != 90 : Five Nights at Frickbear's 3 Item count MUST match the number of locations
+
+test/general/test_items.py:80: AssertionError</failure></testcase><testcase classname="test.general.test_items.TestBase" name="test_item_links" time="0.082"><failure message="Fill.FillError: No more spots to place 12 items. Remaining locations are invalid.&#10;Unplaced items:&#10;[+7 more lines; full report in element text]">self = &lt;test.general.test_items.TestBase testMethod=test_item_links&gt;
+
+    def test_item_links(self) -&gt; None:
+        """
+        Tests item link creation by creating a multiworld of 2 worlds for every game and linking their items together.
+        """
+        def setup_link_multiworld(world: Type[World], link_replace: bool) -&gt; None:
+            multiworld = MultiWorld(2)
+            multiworld.game = {1: world.game, 2: world.game}
+            multiworld.player_name = {1: "Linker 1", 2: "Linker 2"}
+            multiworld.set_seed()
+            item_link_group = [{
+                "name": "ItemLinkTest",
+                "item_pool": ["Everything"],
+                "link_replacement": link_replace,
+                "replacement_item": None,
+            }]
+            args = Namespace()
+            for name, option in world.options_dataclass.type_hints.items():
+                setattr(args, name, {1: option.from_any(option.default), 2: option.from_any(option.default)})
+            setattr(args, "item_links",
+                    {1: ItemLinks.from_any(item_link_group), 2: ItemLinks.from_any(item_link_group)})
+            multiworld.set_options(args)
+            multiworld.set_item_links()
+            # groups get added to state during its constructor so this has to be after item links are set
+            multiworld.state = CollectionState(multiworld)
+            gen_steps = ("generate_early", "create_regions", "create_items", "set_rules", "connect_entrances", "generate_basic")
+            for step in gen_steps:
+                call_all(multiworld, step)
+            # link the items together and attempt to fill
+            multiworld.link_items()
+            multiworld._all_state = None
+            call_all(multiworld, "pre_fill")
+            distribute_items_restrictive(multiworld)
+            call_all(multiworld, "post_fill")
+            call_all(multiworld, "finalize_multiworld")
+            self.assertTrue(multiworld.can_beat_game(CollectionState(multiworld)), f"seed = {multiworld.seed}")
+    
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest("Can generate with link replacement", game=game_name):
+&gt;               setup_link_multiworld(world_type, True)
+
+test/general/test_items.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test/general/test_items.py:126: in setup_link_multiworld
+    distribute_items_restrictive(multiworld)
+Fill.py:1376: in distribute_items_restrictive
+    remaining_fill(multiworld, defaultlocations, restitempool,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f68d88eec10&gt;
+locations = [Salvage Lolbit (Linker 2), Salvage Circus Baby (Linker 1), Hi-Score on Circus Sorter (Linker 1), Salvage Lolbit (Linker 1), Salvage LolzHax (Linker 2), Salvage Funtime Freddy (Linker 2), ...]
+itempool = [], name = 'Remaining', move_unplaceable_to_start_inventory = False
+check_location_can_fill = False
+
+    def remaining_fill(multiworld: MultiWorld,
+                       locations: list[Location],
+                       itempool: list[Item],
+                       name: str = "Remaining",
+                       move_unplaceable_to_start_inventory: bool = False,
+                       check_location_can_fill: bool = False) -&gt; None:
+        unplaced_items: list[Item] = []
+        placements: list[Location] = []
+        swapped_items: Counter[tuple[int, str]] = Counter()
+        total = min(len(itempool), len(locations))
+        placed = 0
+    
+        # Optimisation: Decide whether to do full location.can_fill check (respect excluded), or only check the item rule
+        if check_location_can_fill:
+            state = CollectionState(multiworld)
+    
+            def location_can_fill_item(location_to_fill: Location, item_to_fill: Item) -&gt; bool:
+                return location_to_fill.can_fill(state, item_to_fill, check_access=False)
+        else:
+            def location_can_fill_item(location_to_fill: Location, item_to_fill: Item) -&gt; bool:
+                return location_to_fill.item_rule(item_to_fill)
+    
+        while locations and itempool:
+            item_to_place = itempool.pop()
+            spot_to_fill: Location | None = None
+    
+            # going through locations in the same order as the provided `locations` argument
+            for i, location in enumerate(locations):
+                if location_can_fill_item(location, item_to_place):
+                    # popping by index is faster than removing by content,
+                    spot_to_fill = locations.pop(i)
+                    # skipping a scan for the element
+                    break
+    
+            else:
+                # we filled all reachable spots.
+                # try swapping this item with previously placed items
+    
+                for (i, location) in enumerate(placements):
+                    placed_item = location.item
+                    # Unplaceable items can sometimes be swapped infinitely. Limit the
+                    # number of times we will swap an individual item to prevent this
+    
+                    if swapped_items[placed_item.player,
+                                     placed_item.name] &gt; 1:
+                        continue
+    
+                    location.item = None
+                    placed_item.location = None
+                    if location_can_fill_item(location, item_to_place):
+                        # Add this item to the existing placement, and
+                        # add the old item to the back of the queue
+                        spot_to_fill = placements.pop(i)
+    
+                        swapped_items[placed_item.player,
+                                      placed_item.name] += 1
+    
+                        itempool.append(placed_item)
+    
+                        break
+    
+                    # Item can't be placed here, restore original item
+                    location.item = placed_item
+                    placed_item.location = location
+    
+                if spot_to_fill is None:
+                    # Can't place this item, move on to the next
+                    unplaced_items.append(item_to_place)
+                    continue
+    
+            multiworld.push_item(spot_to_fill, item_to_place, False)
+            placements.append(spot_to_fill)
+            placed += 1
+            if not placed % 1000:
+                _log_fill_progress(name, placed, total)
+    
+        if total &gt; 1000:
+            _log_fill_progress(name, placed, total)
+    
+        if unplaced_items and locations:
+            # There are leftover unplaceable items and locations that won't accept them
+            if move_unplaceable_to_start_inventory:
+                last_batch: list[Item] = []
+                for item in unplaced_items:
+                    logging.debug(f"Moved {item} to start_inventory to prevent fill failure.")
+                    multiworld.push_precollected(item)
+                    last_batch.append(multiworld.worlds[item.player].create_filler())
+                remaining_fill(multiworld, locations, last_batch, name + " Start Inventory Retry")
+                itempool.extend(last_batch)
+                # remaining_fill removes the items from the batch when they're placed.
+                # This will only add to the pool the new fillers that were not placed, hopefully none.
+                return
+            else:
+&gt;               raise FillError(f"No more spots to place {len(unplaced_items)} items. Remaining locations are invalid.\n"
+                                f"Unplaced items:\n"
+                                f"{', '.join(str(item) for item in unplaced_items)}\n"
+                                f"Unfilled locations:\n"
+                                f"{', '.join(str(location) for location in locations)}\n"
+                                f"Already placed {len(placements)}:\n"
+                                f"{', '.join(str(place) for place in placements)}", multiworld=multiworld)
+E               Fill.FillError: No more spots to place 12 items. Remaining locations are invalid.
+E               Unplaced items:
+E               Animdude Cartridge (Player 3), Progressive Cam Radar (Player 3), Progressive Employee Discount (Player 3), Progressive Bear Change (Player 3), Progressive Mini Multiplier (Player 3), Animdude Cartridge (Player 3), Cupcake Cartridge (Player 3), Progressive Early Investment (Player 3), Progressive Superfan (Player 3), Animdude Cartridge (Player 3), Progressive Overstock (Player 3), Progressive Fuzzy Dice (Player 3)
+E               Unfilled locations:
+E               Salvage Lolbit (Linker 2), Salvage Circus Baby (Linker 1), Hi-Score on Circus Sorter (Linker 1), Salvage Lolbit (Linker 1), Salvage LolzHax (Linker 2), Salvage Funtime Freddy (Linker 2), Salvage Circus Baby (Linker 2), Hi-Score on Circus Sorter (Linker 2), Salvage Ballora (Linker 1), Salvage Ballora (Linker 2)
+E               Already placed 52:
+E               Salvage Chipper (Linker 2), Purchase AP Item #16 (Linker 1), Salvage Nightmare BB (Linker 1), Purchase AP Item #29 (Linker 2), Purchase AP Item #21 (Linker 2), Purchase AP Item #3 (Linker 2), Purchase AP Item #2 (Linker 2), Salvage Springtrap (Linker 1), Pickup Item in Parts and Services (Linker 2), Purchase AP Item #17 (Linker 2), Purchase AP Item #7 (Linker 2), Salvage Animdude (Linker 2), Salvage Endoskeleton (Linker 2), Purchase AP Item #20 (Linker 2), Purchase AP Item #11 (Linker 2), Purchase AP Item #21 (Linker 1), Salvage Plushtrap (Linker 2), Purchase AP Item #28 (Linker 2), Purchase AP Item #27 (Linker 2), Salvage Shadow Freddy (Linker 1), Purchase AP Item #34 (Linker 1), Purchase AP Item #32 (Linker 1), Salvage Golden Freddy (Linker 1), Purchase AP Item #39 (Linker 2), Purchase AP Item #40 (Linker 2), Salvage Scrap Baby (Linker 2), Salvage Withered Chica (Linker 2), Salvage Music Man (Linker 1), Purchase AP Item #14 (Linker 2), Purchase AP Item #6 (Linker 2), Salvage Nightmare Fredbear (Linker 1), Salvage Nightmarionne (Linker 1), Purchase AP Item #3 (Linker 1), Purchase AP Item #23 (Linker 1), Purchase AP Item #7 (Linker 1), Salvage Rodney (Linker 1), Salvage Toy Chica (Linker 2), Purchase AP Item #12 (Linker 1), Purchase AP Item #13 (Linker 2), Purchase AP Item #19 (Linker 2), Hi-Score on Chomping with Chica (Linker 2), Purchase AP Item #38 (Linker 2), Hi-Score on Pirate Plunder (Linker 2), Salvage Toy Freddy (Linker 1), Purchase AP Item #29 (Linker 1), Purchase AP Item #35 (Linker 2), Purchase AP Item #17 (Linker 1), Purchase AP Item #4 (Linker 1), Salvage Funtime Freddy (Linker 1), Salvage Funtime Foxy (Linker 1), Salvage Funtime Foxy (Linker 2), Salvage LolzHax (Linker 1)
+E               All Placements:
+E               [(Salvage Withered Freddy (Linker 1), Molten Freddy (ItemLinkTest)), (Salvage Withered Bonnie (Linker 1), Dreadbear (ItemLinkTest)), (Salvage Withered Chica (Linker 1), Parts &amp; Services Key (ItemLinkTest)), (Salvage Withered Foxy (Linker 1), Mangle (ItemLinkTest)), (Salvage Golden Freddy (Linker 1), Progressive Mini Multiplier (ItemLinkTest)), (Salvage Endoskeleton (Linker 1), Progressive Backdoor Trading (ItemLinkTest)), (Salvage Springtrap (Linker 1), Progressive Felix's Loan (ItemLinkTest)), (Purchase AP Item #1 (Linker 1), Gift Box (ItemLinkTest)), (Purchase AP Item #2 (Linker 1), Parts &amp; Services Key (ItemLinkTest)), (Purchase AP Item #3 (Linker 1), Progressive Early Investment (ItemLinkTest)), (Purchase AP Item #4 (Linker 1), Progressive Overstock (ItemLinkTest)), (Purchase AP Item #5 (Linker 1), Malhare (ItemLinkTest)), (Purchase AP Item #6 (Linker 1), Toy Chica (ItemLinkTest)), (Purchase AP Item #7 (Linker 1), Progressive Fuzzy Dice (ItemLinkTest)), (Purchase AP Item #8 (Linker 1), Victory (ItemLinkTest)), (Purchase AP Item #9 (Linker 1), Golden Freddy (ItemLinkTest)), (Purchase AP Item #10 (Linker 1), RWQFSFASXC (ItemLinkTest)), (Purchase AP Item #11 (Linker 1), Twisted Wolf (ItemLinkTest)), (Purchase AP Item #42 (Linker 1), Toy Bonnie (ItemLinkTest)), (Pickup Item in Parts and Services (Linker 1), Mr. Hippo (ItemLinkTest)), (Hi-Score on Chomping with Chica (Linker 1), Withered Freddy (ItemLinkTest)), (Salvage Toy Freddy (Linker 1), Progressive Mask Upgrade (ItemLinkTest)), (Salvage Toy Bonnie (Linker 1), Helpy (ItemLinkTest)), (Salvage Toy Chica (Linker 1), Mr. Hippo (ItemLinkTest)), (Salvage Mangle (Linker 1), Chipper (ItemLinkTest)), (Salvage JJ (Linker 1), Ballora (ItemLinkTest)), (Salvage RWQFSFASXC (Linker 1), Hatchet (ItemLinkTest)), (Salvage Lefty (Linker 1), Molten Freddy (ItemLinkTest)), (Purchase AP Item #12 (Linker 1), Progressive Felix's Loan (ItemLinkTest)), (Purchase AP Item #13 (Linker 1), Ballora (ItemLinkTest)), (Purchase AP Item #14 (Linker 1), Animdude (ItemLinkTest)), (Purchase AP Item #15 (Linker 1), Shadow Freddy (ItemLinkTest)), (Purchase AP Item #16 (Linker 1), Progressive Superfan (ItemLinkTest)), (Purchase AP Item #17 (Linker 1), Mangle Cartridge (ItemLinkTest)), (Purchase AP Item #18 (Linker 1), Nightmarionne (ItemLinkTest)), (Purchase AP Item #19 (Linker 1), Toy Chica (ItemLinkTest)), (Purchase AP Item #20 (Linker 1), Toy Chica (ItemLinkTest)), (Purchase AP Item #21 (Linker 1), Progressive Bear Change (ItemLinkTest)), (Complete BB's Quiz (Linker 1), Nightmare BB (ItemLinkTest)), (Hi-Score on Puppet Patrol (Linker 1), Withered Foxy (ItemLinkTest)), (Salvage The Phantoms (Linker 1), Lefty (ItemLinkTest)), (Salvage Helpy (Linker 1), Nightmarionne (ItemLinkTest)), (Salvage Shadow Freddy (Linker 1), Progressive Bear Change (ItemLinkTest)), (Salvage Mr. Hippo (Linker 1), LolzHax (ItemLinkTest)), (Salvage Music Man (Linker 1), Progressive Superfan (ItemLinkTest)), (Salvage Malhare (Linker 1), Endoskeleton (ItemLinkTest)), (Salvage Scrap Baby (Linker 1), Lefty (ItemLinkTest)), (Purchase AP Item #22 (Linker 1), LolzHax (ItemLinkTest)), (Purchase AP Item #23 (Linker 1), Progressive Retina Burner (ItemLinkTest)), (Purchase AP Item #24 (Linker 1), Animdude (ItemLinkTest)), (Purchase AP Item #25 (Linker 1), Lolbit (ItemLinkTest)), (Purchase AP Item #26 (Linker 1), Funtime Foxy (ItemLinkTest)), (Purchase AP Item #27 (Linker 1), Helpy (ItemLinkTest)), (Purchase AP Item #28 (Linker 1), Mangle (ItemLinkTest)), (Purchase AP Item #29 (Linker 1), Progressive Felix's Loan (ItemLinkTest)), (Purchase AP Item #30 (Linker 1), Nightmare BB (ItemLinkTest)), (Purchase AP Item #31 (Linker 1), Ballora (ItemLinkTest)), (Hi-Score on Hare's Pairs (Linker 1), Mr. Hippo (ItemLinkTest)), (Salvage Plushtrap (Linker 1), Gift Box (ItemLinkTest)), (Salvage Nightmare Fredbear (Linker 1), Progressive Superfan (ItemLinkTest)), (Salvage Nightmare BB (Linker 1), Progressive Superfan (ItemLinkTest)), (Salvage Nightmarionne (Linker 1), Progressive Cam Radar (ItemLinkTest)), (Salvage Dreadbear (Linker 1), Springtrap (ItemLinkTest)), (Salvage Twisted Wolf (Linker 1), Talbert's Files (ItemLinkTest)), (Salvage Molten Freddy (Linker 1), Rodney (ItemLinkTest)), (Purchase AP Item #32 (Linker 1), Progressive Bear Change (ItemLinkTest)), (Purchase AP Item #33 (Linker 1), Funtime Freddy (ItemLinkTest)), (Purchase AP Item #34 (Linker 1), Progressive Fuzzy Dice (ItemLinkTest)), (Purchase AP Item #35 (Linker 1), RWQFSFASXC (ItemLinkTest)), (Purchase AP Item #36 (Linker 1), Withered Freddy (ItemLinkTest)), (Purchase AP Item #37 (Linker 1), Plushtrap (ItemLinkTest)), (Purchase AP Item #38 (Linker 1), JJ (ItemLinkTest)), (Purchase AP Item #39 (Linker 1), Toy Freddy (ItemLinkTest)), (Purchase AP Item #40 (Linker 1), LolzHax (ItemLinkTest)), (Purchase AP Item #41 (Linker 1), Animdude (ItemLinkTest)), (Hi-Score on Pirate Plunder (Linker 1), Gift Box (ItemLinkTest)), (Complete Slacker Ending (Linker 1), Victory (Linker 1)), (Salvage Funtime Freddy (Linker 1), Random Bonus Animatronic (ItemLinkTest)), (Salvage Funtime Foxy (Linker 1), $25 (ItemLinkTest)), (Salvage LolzHax (Linker 1), $25 (ItemLinkTest)), (Salvage Coffee (Linker 1), Parts &amp; Services Key (ItemLinkTest)), (Salvage Animdude (Linker 1), Golden Freddy (ItemLinkTest)), (Salvage Chipper (Linker 1), Toy Freddy (ItemLinkTest)), (Salvage Sparky (Linker 1), Music Man (ItemLinkTest)), (Salvage Candy (Linker 1), Candy (ItemLinkTest)), (Salvage Popgoes (Linker 1), Scrap Baby (ItemLinkTest)), (Salvage Rodney (Linker 1), Progressive Overcharge (ItemLinkTest)), (Salvage Withered Freddy (Linker 2), Funtime Foxy (ItemLinkTest)), (Salvage Withered Bonnie (Linker 2), Nightmarionne (ItemLinkTest)), (Salvage Withered Chica (Linker 2), Progressive Cam Radar (ItemLinkTest)), (Salvage Withered Foxy (Linker 2), JJ (ItemLinkTest)), (Salvage Golden Freddy (Linker 2), Animdude (ItemLinkTest)), (Salvage Endoskeleton (Linker 2), Progressive Power AC (ItemLinkTest)), (Salvage Springtrap (Linker 2), Progressive Backdoor Trading (ItemLinkTest)), (Purchase AP Item #1 (Linker 2), Funtime Freddy (ItemLinkTest)), (Purchase AP Item #2 (Linker 2), Progressive Early Investment (ItemLinkTest)), (Purchase AP Item #3 (Linker 2), Progressive Overcharge (ItemLinkTest)), (Purchase AP Item #4 (Linker 2), Progressive Backdoor Trading (ItemLinkTest)), (Purchase AP Item #5 (Linker 2), Malhare (ItemLinkTest)), (Purchase AP Item #6 (Linker 2), Spawnkiller (ItemLinkTest)), (Purchase AP Item #7 (Linker 2), Progressive Bear Change (ItemLinkTest)), (Purchase AP Item #8 (Linker 2), Parts &amp; Services Key (ItemLinkTest)), (Purchase AP Item #9 (Linker 2), Hatchet (ItemLinkTest)), (Purchase AP Item #10 (Linker 2), Twisted Wolf (ItemLinkTest)), (Purchase AP Item #11 (Linker 2), Progressive Headstart (ItemLinkTest)), (Purchase AP Item #42 (Linker 2), Circus Baby (ItemLinkTest)), (Pickup Item in Parts and Services (Linker 2), Progressive Overcharge (ItemLinkTest)), (Hi-Score on Chomping with Chica (Linker 2), Progressive Mask Upgrade (ItemLinkTest)), (Salvage Toy Freddy (Linker 2), Lefty (ItemLinkTest)), (Salvage Toy Bonnie (Linker 2), RWQFSFASXC (ItemLinkTest)), (Salvage Toy Chica (Linker 2), Progressive Employee Discount (ItemLinkTest)), (Salvage Mangle (Linker 2), Gift Box (ItemLinkTest)), (Salvage JJ (Linker 2), Funtime Freddy (ItemLinkTest)), (Salvage RWQFSFASXC (Linker 2), Rodney (ItemLinkTest)), (Salvage Lefty (Linker 2), The Phantoms (ItemLinkTest)), (Purchase AP Item #12 (Linker 2), Withered Freddy (ItemLinkTest)), (Purchase AP Item #13 (Linker 2), Progressive Mini Multiplier (ItemLinkTest)), (Purchase AP Item #14 (Linker 2), Progressive Headstart (ItemLinkTest)), (Purchase AP Item #15 (Linker 2), Nightmare Fredbear (ItemLinkTest)), (Purchase AP Item #16 (Linker 2), Candy (ItemLinkTest)), (Purchase AP Item #17 (Linker 2), Progressive Cam Radar (ItemLinkTest)), (Purchase AP Item #18 (Linker 2), Nightmarionne (ItemLinkTest)), (Purchase AP Item #19 (Linker 2), Spawnkiller (ItemLinkTest)), (Purchase AP Item #20 (Linker 2), Spawnkiller (ItemLinkTest)), (Purchase AP Item #21 (Linker 2), Progressive Superfan (ItemLinkTest)), (Complete BB's Quiz (Linker 2), Helpy (ItemLinkTest)), (Hi-Score on Puppet Patrol (Linker 2), Coffee (ItemLinkTest)), (Salvage The Phantoms (Linker 2), Withered Chica (ItemLinkTest)), (Salvage Helpy (Linker 2), Sparky (ItemLinkTest)), (Salvage Shadow Freddy (Linker 2), Mangle (ItemLinkTest)), (Salvage Mr. Hippo (Linker 2), Withered Freddy (ItemLinkTest)), (Salvage Music Man (Linker 2), Twisted Wolf (ItemLinkTest)), (Salvage Malhare (Linker 2), Withered Foxy (ItemLinkTest)), (Salvage Scrap Baby (Linker 2), Progressive Overcharge (ItemLinkTest)), (Purchase AP Item #22 (Linker 2), LolzHax (ItemLinkTest)), (Purchase AP Item #23 (Linker 2), Toy Freddy (ItemLinkTest)), (Purchase AP Item #24 (Linker 2), Progressive Backdoor Trading (ItemLinkTest)), (Purchase AP Item #25 (Linker 2), Popgoes (ItemLinkTest)), (Purchase AP Item #26 (Linker 2), Popgoes (ItemLinkTest)), (Purchase AP Item #27 (Linker 2), Progressive Power AC (ItemLinkTest)), (Purchase AP Item #28 (Linker 2), Progressive Superfan (ItemLinkTest)), (Purchase AP Item #29 (Linker 2), Progressive Cam Radar (ItemLinkTest)), (Purchase AP Item #30 (Linker 2), Springtrap (ItemLinkTest)), (Purchase AP Item #31 (Linker 2), Candy (ItemLinkTest)), (Hi-Score on Hare's Pairs (Linker 2), Toy Bonnie (ItemLinkTest)), (Salvage Plushtrap (Linker 2), Progressive Mask Upgrade (ItemLinkTest)), (Salvage Nightmare Fredbear (Linker 2), Malhare (ItemLinkTest)), (Salvage Nightmare BB (Linker 2), Shadow Freddy (ItemLinkTest)), (Salvage Nightmarionne (Linker 2), Lolbit (ItemLinkTest)), (Salvage Dreadbear (Linker 2), Sparky (ItemLinkTest)), (Salvage Twisted Wolf (Linker 2), Withered Chica (ItemLinkTest)), (Salvage Molten Freddy (Linker 2), Rodney (ItemLinkTest)), (Purchase AP Item #32 (Linker 2), Withered Bonnie (ItemLinkTest)), (Purchase AP Item #33 (Linker 2), Gift Box (ItemLinkTest)), (Purchase AP Item #34 (Linker 2), Withered Foxy (ItemLinkTest)), (Purchase AP Item #35 (Linker 2), Progressive Power AC (ItemLinkTest)), (Purchase AP Item #36 (Linker 2), Candy (ItemLinkTest)), (Purchase AP Item #37 (Linker 2), Rodney (ItemLinkTest)), (Purchase AP Item #38 (Linker 2), Progressive Retina Burner (ItemLinkTest)), (Purchase AP Item #39 (Linker 2), Progressive Headstart (ItemLinkTest)), (Purchase AP Item #40 (Linker 2), Progressive Employee Discount (ItemLinkTest)), (Purchase AP Item #41 (Linker 2), Dreadbear (ItemLinkTest)), (Hi-Score on Pirate Plunder (Linker 2), Progressive Early Investment (ItemLinkTest)), (Complete Slacker Ending (Linker 2), Victory (Linker 2)), (Salvage Funtime Foxy (Linker 2), $25 (ItemLinkTest)), (Salvage Coffee (Linker 2), Chipper (ItemLinkTest)), (Salvage Animdude (Linker 2), Progressive Bear Change (ItemLinkTest)), (Salvage Chipper (Linker 2), Progressive Bear Change (ItemLinkTest)), (Salvage Sparky (Linker 2), Lolbit (ItemLinkTest)), (Salvage Candy (Linker 2), Gift Box (ItemLinkTest)), (Salvage Popgoes (Linker 2), Shadow Freddy (ItemLinkTest)), (Salvage Rodney (Linker 2), Withered Foxy (ItemLinkTest)), (Item Link: Progressive Overcharge -&gt; Linker 1 3 (ItemLinkTest), Progressive Overcharge (Linker 1)), (Item Link: Progressive Overcharge -&gt; Linker 1 2 (ItemLinkTest), Progressive Overcharge (Linker 1)), (Item Link: Progressive Overcharge -&gt; Linker 1 1 (ItemLinkTest), Progressive Overcharge (Linker 1)), (Item Link: Progressive Mini Multiplier -&gt; Linker 1 3 (ItemLinkTest), Progressive Mini Multiplier (Linker 1)), (Item Link: Progressive Mini Multiplier -&gt; Linker 1 2 (ItemLinkTest), Progressive Mini Multiplier (Linker 1)), (Item Link: Progressive Mini Multiplier -&gt; Linker 1 1 (ItemLinkTest), Progressive Mini Multiplier (Linker 1)), (Item Link: Progressive Employee Discount -&gt; Linker 1 2 (ItemLinkTest), Progressive Employee Discount (Linker 1)), (Item Link: Progressive Employee Discount -&gt; Linker 1 1 (ItemLinkTest), Progressive Employee Discount (Linker 1)), (Item Link: Progressive Cam Radar -&gt; Linker 1 2 (ItemLinkTest), Progressive Cam Radar (Linker 1)), (Item Link: Progressive Cam Radar -&gt; Linker 1 1 (ItemLinkTest), Progressive Cam Radar (Linker 1)), (Item Link: Progressive Superfan -&gt; Linker 1 2 (ItemLinkTest), Progressive Superfan (Linker 1)), (Item Link: Progressive Superfan -&gt; Linker 1 1 (ItemLinkTest), Progressive Superfan (Linker 1)), (Item Link: Progressive Headstart -&gt; Linker 1 3 (ItemLinkTest), Progressive Headstart (Linker 1)), (Item Link: Progressive Headstart -&gt; Linker 1 2 (ItemLinkTest), Progressive Headstart (Linker 1)), (Item Link: Progressive Headstart -&gt; Linker 1 1 (ItemLinkTest), Progressive Headstart (Linker 1)), (Item Link: Progressive Overstock -&gt; Linker 1 2 (ItemLinkTest), Progressive Overstock (Linker 1)), (Item Link: Progressive Overstock -&gt; Linker 1 1 (ItemLinkTest), Progressive Overstock (Linker 1)), (Item Link: Progressive Early Investment -&gt; Linker 1 4 (ItemLinkTest), Progressive Early Investment (Linker 1)), (Item Link: Progressive Early Investment -&gt; Linker 1 3 (ItemLinkTest), Progressive Early Investment (Linker 1)), (Item Link: Progressive Early Investment -&gt; Linker 1 2 (ItemLinkTest), Progressive Early Investment (Linker 1)), (Item Link: Progressive Early Investment -&gt; Linker 1 1 (ItemLinkTest), Progressive Early Investment (Linker 1)), (Item Link: Progressive Felix's Loan -&gt; Linker 1 3 (ItemLinkTest), Progressive Felix's Loan (Linker 1)), (Item Link: Progressive Felix's Loan -&gt; Linker 1 2 (ItemLinkTest), Progressive Felix's Loan (Linker 1)), (Item Link: Progressive Felix's Loan -&gt; Linker 1 1 (ItemLinkTest), Progressive Felix's Loan (Linker 1)), (Item Link: Progressive Fuzzy Dice -&gt; Linker 1 2 (ItemLinkTest), Progressive Fuzzy Dice (Linker 1)), (Item Link: Progressive Fuzzy Dice -&gt; Linker 1 1 (ItemLinkTest), Progressive Fuzzy Dice (Linker 1)), (Item Link: Progressive Power AC -&gt; Linker 1 2 (ItemLinkTest), Progressive Power AC (Linker 1)), (Item Link: Progressive Power AC -&gt; Linker 1 1 (ItemLinkTest), Progressive Power AC (Linker 1)), (Item Link: Progressive Bear Change -&gt; Linker 1 2 (ItemLinkTest), Progressive Bear Change (Linker 1)), (Item Link: Progressive Bear Change -&gt; Linker 1 1 (ItemLinkTest), Progressive Bear Change (Linker 1)), (Item Link: Progressive Mask Upgrade -&gt; Linker 1 2 (ItemLinkTest), Progressive Mask Upgrade (Linker 1)), (Item Link: Progressive Mask Upgrade -&gt; Linker 1 1 (ItemLinkTest), Progressive Mask Upgrade (Linker 1)), (Item Link: Progressive Retina Burner -&gt; Linker 1 2 (ItemLinkTest), Progressive Retina Burner (Linker 1)), (Item Link: Progressive Retina Burner -&gt; Linker 1 1 (ItemLinkTest), Progressive Retina Burner (Linker 1)), (Item Link: Mangle Cartridge -&gt; Linker 1 1 (ItemLinkTest), Mangle Cartridge (Linker 1)), (Item Link: Cupcake Cartridge -&gt; Linker 1 1 (ItemLinkTest), Cupcake Cartridge (Linker 1)), (Item Link: Animdude Cartridge -&gt; Linker 1 1 (ItemLinkTest), Animdude Cartridge (Linker 1)), (Item Link: Spawnkiller -&gt; Linker 1 1 (ItemLinkTest), Spawnkiller (Linker 1)), (Item Link: $25 -&gt; Linker 1 2 (ItemLinkTest), $25 (Linker 1)), (Item Link: $25 -&gt; Linker 1 1 (ItemLinkTest), $25 (Linker 1)), (Item Link: Progressive Overcharge -&gt; Linker 2 3 (ItemLinkTest), Progressive Overcharge (Linker 2)), (Item Link: Progressive Overcharge -&gt; Linker 2 2 (ItemLinkTest), Progressive Overcharge (Linker 2)), (Item Link: Progressive Overcharge -&gt; Linker 2 1 (ItemLinkTest), Progressive Overcharge (Linker 2)), (Item Link: Progressive Mini Multiplier -&gt; Linker 2 3 (ItemLinkTest), Progressive Mini Multiplier (Linker 2)), (Item Link: Progressive Mini Multiplier -&gt; Linker 2 2 (ItemLinkTest), Progressive Mini Multiplier (Linker 2)), (Item Link: Progressive Mini Multiplier -&gt; Linker 2 1 (ItemLinkTest), Progressive Mini Multiplier (Linker 2)), (Item Link: Progressive Employee Discount -&gt; Linker 2 2 (ItemLinkTest), Progressive Employee Discount (Linker 2)), (Item Link: Progressive Employee Discount -&gt; Linker 2 1 (ItemLinkTest), Progressive Employee Discount (Linker 2)), (Item Link: Progressive Cam Radar -&gt; Linker 2 2 (ItemLinkTest), Progressive Cam Radar (Linker 2)), (Item Link: Progressive Cam Radar -&gt; Linker 2 1 (ItemLinkTest), Progressive Cam Radar (Linker 2)), (Item Link: Progressive Superfan -&gt; Linker 2 2 (ItemLinkTest), Progressive Superfan (Linker 2)), (Item Link: Progressive Superfan -&gt; Linker 2 1 (ItemLinkTest), Progressive Superfan (Linker 2)), (Item Link: Progressive Headstart -&gt; Linker 2 3 (ItemLinkTest), Progressive Headstart (Linker 2)), (Item Link: Progressive Headstart -&gt; Linker 2 2 (ItemLinkTest), Progressive Headstart (Linker 2)), (Item Link: Progressive Headstart -&gt; Linker 2 1 (ItemLinkTest), Progressive Headstart (Linker 2)), (Item Link: Progressive Overstock -&gt; Linker 2 2 (ItemLinkTest), Progressive Overstock (Linker 2)), (Item Link: Progressive Overstock -&gt; Linker 2 1 (ItemLinkTest), Progressive Overstock (Linker 2)), (Item Link: Progressive Early Investment -&gt; Linker 2 4 (ItemLinkTest), Progressive Early Investment (Linker 2)), (Item Link: Progressive Early Investment -&gt; Linker 2 3 (ItemLinkTest), Progressive Early Investment (Linker 2)), (Item Link: Progressive Early Investment -&gt; Linker 2 2 (ItemLinkTest), Progressive Early Investment (Linker 2)), (Item Link: Progressive Early Investment -&gt; Linker 2 1 (ItemLinkTest), Progressive Early Investment (Linker 2)), (Item Link: Progressive Felix's Loan -&gt; Linker 2 3 (ItemLinkTest), Progressive Felix's Loan (Linker 2)), (Item Link: Progressive Felix's Loan -&gt; Linker 2 2 (ItemLinkTest), Progressive Felix's Loan (Linker 2)), (Item Link: Progressive Felix's Loan -&gt; Linker 2 1 (ItemLinkTest), Progressive Felix's Loan (Linker 2)), (Item Link: Progressive Fuzzy Dice -&gt; Linker 2 2 (ItemLinkTest), Progressive Fuzzy Dice (Linker 2)), (Item Link: Progressive Fuzzy Dice -&gt; Linker 2 1 (ItemLinkTest), Progressive Fuzzy Dice (Linker 2)), (Item Link: Progressive Power AC -&gt; Linker 2 2 (ItemLinkTest), Progressive Power AC (Linker 2)), (Item Link: Progressive Power AC -&gt; Linker 2 1 (ItemLinkTest), Progressive Power AC (Linker 2)), (Item Link: Progressive Bear Change -&gt; Linker 2 2 (ItemLinkTest), Progressive Bear Change (Linker 2)), (Item Link: Progressive Bear Change -&gt; Linker 2 1 (ItemLinkTest), Progressive Bear Change (Linker 2)), (Item Link: Progressive Mask Upgrade -&gt; Linker 2 2 (ItemLinkTest), Progressive Mask Upgrade (Linker 2)), (Item Link: Progressive Mask Upgrade -&gt; Linker 2 1 (ItemLinkTest), Progressive Mask Upgrade (Linker 2)), (Item Link: Progressive Retina Burner -&gt; Linker 2 2 (ItemLinkTest), Progressive Retina Burner (Linker 2)), (Item Link: Progressive Retina Burner -&gt; Linker 2 1 (ItemLinkTest), Progressive Retina Burner (Linker 2)), (Item Link: Mangle Cartridge -&gt; Linker 2 1 (ItemLinkTest), Mangle Cartridge (Linker 2)), (Item Link: Cupcake Cartridge -&gt; Linker 2 1 (ItemLinkTest), Cupcake Cartridge (Linker 2)), (Item Link: Animdude Cartridge -&gt; Linker 2 1 (ItemLinkTest), Animdude Cartridge (Linker 2)), (Item Link: Spawnkiller -&gt; Linker 2 1 (ItemLinkTest), Spawnkiller (Linker 2)), (Item Link: $25 -&gt; Linker 2 2 (ItemLinkTest), $25 (Linker 2)), (Item Link: $25 -&gt; Linker 2 1 (ItemLinkTest), $25 (Linker 2)), (Item Link: Withered Freddy -&gt; Linker 1 1 (ItemLinkTest), Withered Freddy (Linker 1)), (Item Link: Withered Bonnie -&gt; Linker 1 1 (ItemLinkTest), Withered Bonnie (Linker 1)), (Item Link: Withered Chica -&gt; Linker 1 1 (ItemLinkTest), Withered Chica (Linker 1)), (Item Link: Withered Foxy -&gt; Linker 1 1 (ItemLinkTest), Withered Foxy (Linker 1)), (Item Link: Golden Freddy -&gt; Linker 1 1 (ItemLinkTest), Golden Freddy (Linker 1)), (Item Link: Endoskeleton -&gt; Linker 1 1 (ItemLinkTest), Endoskeleton (Linker 1)), (Item Link: Springtrap -&gt; Linker 1 1 (ItemLinkTest), Springtrap (Linker 1)), (Item Link: Toy Freddy -&gt; Linker 1 1 (ItemLinkTest), Toy Freddy (Linker 1)), (Item Link: Toy Bonnie -&gt; Linker 1 1 (ItemLinkTest), Toy Bonnie (Linker 1)), (Item Link: Toy Chica -&gt; Linker 1 1 (ItemLinkTest), Toy Chica (Linker 1)), (Item Link: Mangle -&gt; Linker 1 1 (ItemLinkTest), Mangle (Linker 1)), (Item Link: JJ -&gt; Linker 1 1 (ItemLinkTest), JJ (Linker 1)), (Item Link: RWQFSFASXC -&gt; Linker 1 1 (ItemLinkTest), RWQFSFASXC (Linker 1)), (Item Link: Lefty -&gt; Linker 1 1 (ItemLinkTest), Lefty (Linker 1)), (Item Link: The Phantoms -&gt; Linker 1 1 (ItemLinkTest), The Phantoms (Linker 1)), (Item Link: Helpy -&gt; Linker 1 1 (ItemLinkTest), Helpy (Linker 1)), (Item Link: Shadow Freddy -&gt; Linker 1 1 (ItemLinkTest), Shadow Freddy (Linker 1)), (Item Link: Mr. Hippo -&gt; Linker 1 1 (ItemLinkTest), Mr. Hippo (Linker 1)), (Item Link: Music Man -&gt; Linker 1 1 (ItemLinkTest), Music Man (Linker 1)), (Item Link: Malhare -&gt; Linker 1 1 (ItemLinkTest), Malhare (Linker 1)), (Item Link: Scrap Baby -&gt; Linker 1 1 (ItemLinkTest), Scrap Baby (Linker 1)), (Item Link: Plushtrap -&gt; Linker 1 1 (ItemLinkTest), Plushtrap (Linker 1)), (Item Link: Nightmare Fredbear -&gt; Linker 1 1 (ItemLinkTest), Nightmare Fredbear (Linker 1)), (Item Link: Nightmare BB -&gt; Linker 1 1 (ItemLinkTest), Nightmare BB (Linker 1)), (Item Link: Nightmarionne -&gt; Linker 1 1 (ItemLinkTest), Nightmarionne (Linker 1)), (Item Link: Dreadbear -&gt; Linker 1 1 (ItemLinkTest), Dreadbear (Linker 1)), (Item Link: Twisted Wolf -&gt; Linker 1 1 (ItemLinkTest), Twisted Wolf (Linker 1)), (Item Link: Molten Freddy -&gt; Linker 1 1 (ItemLinkTest), Molten Freddy (Linker 1)), (Item Link: Circus Baby -&gt; Linker 1 1 (ItemLinkTest), Circus Baby (Linker 1)), (Item Link: Funtime Freddy -&gt; Linker 1 1 (ItemLinkTest), Funtime Freddy (Linker 1)), (Item Link: Funtime Foxy -&gt; Linker 1 1 (ItemLinkTest), Funtime Foxy (Linker 1)), (Item Link: Ballora -&gt; Linker 1 1 (ItemLinkTest), Ballora (Linker 1)), (Item Link: Lolbit -&gt; Linker 1 1 (ItemLinkTest), Lolbit (Linker 1)), (Item Link: LolzHax -&gt; Linker 1 1 (ItemLinkTest), LolzHax (Linker 1)), (Item Link: Coffee -&gt; Linker 1 1 (ItemLinkTest), Coffee (Linker 1)), (Item Link: Chipper -&gt; Linker 1 1 (ItemLinkTest), Chipper (Linker 1)), (Item Link: Animdude -&gt; Linker 1 1 (ItemLinkTest), Animdude (Linker 1)), (Item Link: Sparky -&gt; Linker 1 1 (ItemLinkTest), Sparky (Linker 1)), (Item Link: Candy -&gt; Linker 1 1 (ItemLinkTest), Candy (Linker 1)), (Item Link: Popgoes -&gt; Linker 1 1 (ItemLinkTest), Popgoes (Linker 1)), (Item Link: Rodney -&gt; Linker 1 1 (ItemLinkTest), Rodney (Linker 1)), (Item Link: Progressive Backdoor Trading -&gt; Linker 1 3 (ItemLinkTest), Progressive Backdoor Trading (Linker 1)), (Item Link: Progressive Backdoor Trading -&gt; Linker 1 2 (ItemLinkTest), Progressive Backdoor Trading (Linker 1)), (Item Link: Progressive Backdoor Trading -&gt; Linker 1 1 (ItemLinkTest), Progressive Backdoor Trading (Linker 1)), (Item Link: Hatchet -&gt; Linker 1 1 (ItemLinkTest), Hatchet (Linker 1)), (Item Link: Parts &amp; Services Key -&gt; Linker 1 1 (ItemLinkTest), Parts &amp; Services Key (Linker 1)), (Item Link: Gift Box -&gt; Linker 1 5 (ItemLinkTest), Gift Box (Linker 1)), (Item Link: Gift Box -&gt; Linker 1 4 (ItemLinkTest), Gift Box (Linker 1)), (Item Link: Gift Box -&gt; Linker 1 3 (ItemLinkTest), Gift Box (Linker 1)), (Item Link: Gift Box -&gt; Linker 1 2 (ItemLinkTest), Gift Box (Linker 1)), (Item Link: Gift Box -&gt; Linker 1 1 (ItemLinkTest), Gift Box (Linker 1)), (Item Link: Withered Freddy -&gt; Linker 2 1 (ItemLinkTest), Withered Freddy (Linker 2)), (Item Link: Withered Bonnie -&gt; Linker 2 1 (ItemLinkTest), Withered Bonnie (Linker 2)), (Item Link: Withered Chica -&gt; Linker 2 1 (ItemLinkTest), Withered Chica (Linker 2)), (Item Link: Withered Foxy -&gt; Linker 2 1 (ItemLinkTest), Withered Foxy (Linker 2)), (Item Link: Golden Freddy -&gt; Linker 2 1 (ItemLinkTest), Golden Freddy (Linker 2)), (Item Link: Endoskeleton -&gt; Linker 2 1 (ItemLinkTest), Endoskeleton (Linker 2)), (Item Link: Springtrap -&gt; Linker 2 1 (ItemLinkTest), Springtrap (Linker 2)), (Item Link: Toy Freddy -&gt; Linker 2 1 (ItemLinkTest), Toy Freddy (Linker 2)), (Item Link: Toy Bonnie -&gt; Linker 2 1 (ItemLinkTest), Toy Bonnie (Linker 2)), (Item Link: Toy Chica -&gt; Linker 2 1 (ItemLinkTest), Toy Chica (Linker 2)), (Item Link: Mangle -&gt; Linker 2 1 (ItemLinkTest), Mangle (Linker 2)), (Item Link: JJ -&gt; Linker 2 1 (ItemLinkTest), JJ (Linker 2)), (Item Link: RWQFSFASXC -&gt; Linker 2 1 (ItemLinkTest), RWQFSFASXC (Linker 2)), (Item Link: Lefty -&gt; Linker 2 1 (ItemLinkTest), Lefty (Linker 2)), (Item Link: The Phantoms -&gt; Linker 2 1 (ItemLinkTest), The Phantoms (Linker 2)), (Item Link: Helpy -&gt; Linker 2 1 (ItemLinkTest), Helpy (Linker 2)), (Item Link: Shadow Freddy -&gt; Linker 2 1 (ItemLinkTest), Shadow Freddy (Linker 2)), (Item Link: Mr. Hippo -&gt; Linker 2 1 (ItemLinkTest), Mr. Hippo (Linker 2)), (Item Link: Music Man -&gt; Linker 2 1 (ItemLinkTest), Music Man (Linker 2)), (Item Link: Malhare -&gt; Linker 2 1 (ItemLinkTest), Malhare (Linker 2)), (Item Link: Scrap Baby -&gt; Linker 2 1 (ItemLinkTest), Scrap Baby (Linker 2)), (Item Link: Plushtrap -&gt; Linker 2 1 (ItemLinkTest), Plushtrap (Linker 2)), (Item Link: Nightmare Fredbear -&gt; Linker 2 1 (ItemLinkTest), Nightmare Fredbear (Linker 2)), (Item Link: Nightmare BB -&gt; Linker 2 1 (ItemLinkTest), Nightmare BB (Linker 2)), (Item Link: Nightmarionne -&gt; Linker 2 1 (ItemLinkTest), Nightmarionne (Linker 2)), (Item Link: Dreadbear -&gt; Linker 2 1 (ItemLinkTest), Dreadbear (Linker 2)), (Item Link: Twisted Wolf -&gt; Linker 2 1 (ItemLinkTest), Twisted Wolf (Linker 2)), (Item Link: Molten Freddy -&gt; Linker 2 1 (ItemLinkTest), Molten Freddy (Linker 2)), (Item Link: Circus Baby -&gt; Linker 2 1 (ItemLinkTest), Circus Baby (Linker 2)), (Item Link: Funtime Freddy -&gt; Linker 2 1 (ItemLinkTest), Funtime Freddy (Linker 2)), (Item Link: Funtime Foxy -&gt; Linker 2 1 (ItemLinkTest), Funtime Foxy (Linker 2)), (Item Link: Ballora -&gt; Linker 2 1 (ItemLinkTest), Ballora (Linker 2)), (Item Link: Lolbit -&gt; Linker 2 1 (ItemLinkTest), Lolbit (Linker 2)), (Item Link: LolzHax -&gt; Linker 2 1 (ItemLinkTest), LolzHax (Linker 2)), (Item Link: Coffee -&gt; Linker 2 1 (ItemLinkTest), Coffee (Linker 2)), (Item Link: Chipper -&gt; Linker 2 1 (ItemLinkTest), Chipper (Linker 2)), (Item Link: Animdude -&gt; Linker 2 1 (ItemLinkTest), Animdude (Linker 2)), (Item Link: Sparky -&gt; Linker 2 1 (ItemLinkTest), Sparky (Linker 2)), (Item Link: Candy -&gt; Linker 2 1 (ItemLinkTest), Candy (Linker 2)), (Item Link: Popgoes -&gt; Linker 2 1 (ItemLinkTest), Popgoes (Linker 2)), (Item Link: Rodney -&gt; Linker 2 1 (ItemLinkTest), Rodney (Linker 2)), (Item Link: Progressive Backdoor Trading -&gt; Linker 2 3 (ItemLinkTest), Progressive Backdoor Trading (Linker 2)), (Item Link: Progressive Backdoor Trading -&gt; Linker 2 2 (ItemLinkTest), Progressive Backdoor Trading (Linker 2)), (Item Link: Progressive Backdoor Trading -&gt; Linker 2 1 (ItemLinkTest), Progressive Backdoor Trading (Linker 2)), (Item Link: Hatchet -&gt; Linker 2 1 (ItemLinkTest), Hatchet (Linker 2)), (Item Link: Parts &amp; Services Key -&gt; Linker 2 1 (ItemLinkTest), Parts &amp; Services Key (Linker 2)), (Item Link: Gift Box -&gt; Linker 2 5 (ItemLinkTest), Gift Box (Linker 2)), (Item Link: Gift Box -&gt; Linker 2 4 (ItemLinkTest), Gift Box (Linker 2)), (Item Link: Gift Box -&gt; Linker 2 3 (ItemLinkTest), Gift Box (Linker 2)), (Item Link: Gift Box -&gt; Linker 2 2 (ItemLinkTest), Gift Box (Linker 2)), (Item Link: Gift Box -&gt; Linker 2 1 (ItemLinkTest), Gift Box (Linker 2))]
+
+Fill.py:1079: FillError</failure></testcase><testcase classname="test.general.test_items.TestBase" name="test_item_name_group_conflict" time="0.001" /><testcase classname="test.general.test_items.TestBase" name="test_item_name_group_has_valid_item" time="0.001" /><testcase classname="test.general.test_items.TestBase" name="test_itempool_not_modified" time="0.001" /><testcase classname="test.general.test_items.TestBase" name="test_items_in_datapackage" time="0.003" /><testcase classname="test.general.test_items.TestBase" name="test_locality_not_modified" time="0.002" /><testcase classname="test.general.test_locations.TestBase" name="test_create_duplicate_locations" time="0.001" /><testcase classname="test.general.test_locations.TestBase" name="test_location_creation_steps" time="0.001" /><testcase classname="test.general.test_locations.TestBase" name="test_location_group" time="0.001" /><testcase classname="test.general.test_locations.TestBase" name="test_locations_in_datapackage" time="0.001" /><testcase classname="test.general.test_memory.TestWorldMemory" name="test_leak" time="0.057" /><testcase classname="test.general.test_names.TestNames" name="test_item_names_format" time="0.001" /><testcase classname="test.general.test_names.TestNames" name="test_location_name_format" time="0.000" /><testcase classname="test.general.test_options.TestOptions" name="test_duplicate_options" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_item_links_name_groups" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_item_links_resolve" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_option_defaults" time="0.002" /><testcase classname="test.general.test_options.TestOptions" name="test_option_set_keys_random" time="0.001" /><testcase classname="test.general.test_options.TestOptions" name="test_options_are_not_set_by_world" time="0.004"><failure message="AssertionError: True is not false : Unexpected assignment to Frickbears3World.options!">self = &lt;test.general.test_options.TestOptions testMethod=test_options_are_not_set_by_world&gt;
+
+    def test_options_are_not_set_by_world(self):
+        """Test that options attribute is not already set"""
+        for gamename, world_type in AutoWorldRegister.testable_worlds.items():
+            with self.subTest(game=gamename):
+&gt;               self.assertFalse(hasattr(world_type, "options"),
+                                 f"Unexpected assignment to {world_type.__name__}.options!")
+E               AssertionError: True is not false : Unexpected assignment to Frickbears3World.options!
+
+test/general/test_options.py:51: AssertionError</failure></testcase><testcase classname="test.general.test_options.TestOptions" name="test_options_have_doc_string" time="0.002" /><testcase classname="test.general.test_options.TestOptions" name="test_pickle_dumps_default" time="0.002" /><testcase classname="test.general.test_options.TestOptions" name="test_pickle_dumps_plando" time="0.001" /><testcase classname="test.general.test_packages.TestPackages" name="test_packages_have_init" time="0.044" /><testcase classname="test.general.test_patches.TestPatches" name="test_patch_name_matches_game" time="0.001" /><testcase classname="test.general.test_reachability.TestBase" name="test_default_all_state_can_reach_everything" time="0.024"><failure message="AssertionError: False is not true : Salvage Circus Baby unreachable">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+                state = multiworld.get_all_state()
+                for location in multiworld.get_locations():
+                    with self.subTest("Location should be reached", location=location.name):
+&gt;                       self.assertTrue(location.can_reach(state), f"{location.name} unreachable")
+E                       AssertionError: False is not true : Salvage Circus Baby unreachable
+
+test/general/test_reachability.py:56: AssertionError</failure><failure message="AssertionError: False is not true : Salvage Funtime Freddy unreachable">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+                state = multiworld.get_all_state()
+                for location in multiworld.get_locations():
+                    with self.subTest("Location should be reached", location=location.name):
+&gt;                       self.assertTrue(location.can_reach(state), f"{location.name} unreachable")
+E                       AssertionError: False is not true : Salvage Funtime Freddy unreachable
+
+test/general/test_reachability.py:56: AssertionError</failure><failure message="AssertionError: False is not true : Salvage Funtime Foxy unreachable">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+                state = multiworld.get_all_state()
+                for location in multiworld.get_locations():
+                    with self.subTest("Location should be reached", location=location.name):
+&gt;                       self.assertTrue(location.can_reach(state), f"{location.name} unreachable")
+E                       AssertionError: False is not true : Salvage Funtime Foxy unreachable
+
+test/general/test_reachability.py:56: AssertionError</failure><failure message="AssertionError: False is not true : Salvage Ballora unreachable">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+                state = multiworld.get_all_state()
+                for location in multiworld.get_locations():
+                    with self.subTest("Location should be reached", location=location.name):
+&gt;                       self.assertTrue(location.can_reach(state), f"{location.name} unreachable")
+E                       AssertionError: False is not true : Salvage Ballora unreachable
+
+test/general/test_reachability.py:56: AssertionError</failure><failure message="AssertionError: False is not true : Salvage Lolbit unreachable">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+                state = multiworld.get_all_state()
+                for location in multiworld.get_locations():
+                    with self.subTest("Location should be reached", location=location.name):
+&gt;                       self.assertTrue(location.can_reach(state), f"{location.name} unreachable")
+E                       AssertionError: False is not true : Salvage Lolbit unreachable
+
+test/general/test_reachability.py:56: AssertionError</failure><failure message="AssertionError: False is not true : Salvage LolzHax unreachable">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+                state = multiworld.get_all_state()
+                for location in multiworld.get_locations():
+                    with self.subTest("Location should be reached", location=location.name):
+&gt;                       self.assertTrue(location.can_reach(state), f"{location.name} unreachable")
+E                       AssertionError: False is not true : Salvage LolzHax unreachable
+
+test/general/test_reachability.py:56: AssertionError</failure><failure message="AssertionError: False is not true : Hi-Score on Circus Sorter unreachable">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+                state = multiworld.get_all_state()
+                for location in multiworld.get_locations():
+                    with self.subTest("Location should be reached", location=location.name):
+&gt;                       self.assertTrue(location.can_reach(state), f"{location.name} unreachable")
+E                       AssertionError: False is not true : Hi-Score on Circus Sorter unreachable
+
+test/general/test_reachability.py:56: AssertionError</failure><failure message="AssertionError: False is not true">self = &lt;test.general.test_reachability.TestBase testMethod=test_default_all_state_can_reach_everything&gt;
+
+    def test_default_all_state_can_reach_everything(self):
+        """Ensure all state can reach everything and complete the game with the defined options"""
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            unreachable_regions = self.default_settings_unreachable_regions.get(game_name, set())
+            with self.subTest("Game", game=game_name):
+                multiworld = setup_solo_multiworld(world_type)
+                state = multiworld.get_all_state()
+                for location in multiworld.get_locations():
+                    with self.subTest("Location should be reached", location=location.name):
+                        self.assertTrue(location.can_reach(state), f"{location.name} unreachable")
+    
+                for region in multiworld.get_regions():
+                    if region.name in unreachable_regions:
+                        with self.subTest("Region should be unreachable", region=region.name):
+                            self.assertFalse(region.can_reach(state))
+                    else:
+                        with self.subTest("Region should be reached", region=region.name):
+&gt;                           self.assertTrue(region.can_reach(state))
+E                           AssertionError: False is not true
+
+test/general/test_reachability.py:64: AssertionError</failure></testcase><testcase classname="test.general.test_reachability.TestBase" name="test_default_empty_state_can_reach_something" time="0.001" /><testcase classname="test.general.test_requirements.TestBase" name="test_requirements_file_ends_on_newline" time="0.002" /><testcase classname="test.general.test_settings.TestSettings" name="test_settings_can_update" time="0.007" /><testcase classname="test.general.test_state.TestBase" name="test_all_state_is_available" time="0.002" /><testcase classname="test.general.test_world_manifest.TestWorldManifest{game=&quot;Five Nights at Frickbear's 3&quot;}" name="test_game" time="0.001"><failure message="AssertionError: &quot;Five Night's at Frickbears 3&quot; != &quot;Five Nights at Frickbear's 3&quot;&#10;- Five Night's at Frickbears 3&#10;?           -&#10;+ Five Nights at Frickbear's 3&#10;?                         +&#10; : archipelago.json manifest for Five Nights at Frickbear's 3 specifies wrong game 'Five Night's at Frickbears 3'">self = &lt;test.general.test_world_manifest.TestWorldManifest{game="Five Nights at Frickbear's 3"} testMethod=test_game&gt;
+
+    def test_game(self) -&gt; None:
+        """Test that 'game' will be correctly defined when generating APWorld manifest from source."""
+        self.assertIn(
+            "game",
+            self.manifest,
+            f"archipelago.json manifest exists for {self.game} but does not contain 'game'",
+        )
+&gt;       self.assertEqual(
+            self.manifest["game"],
+            self.game,
+            f"archipelago.json manifest for {self.game} specifies wrong game '{self.manifest['game']}'",
+        )
+E       AssertionError: "Five Night's at Frickbears 3" != "Five Nights at Frickbear's 3"
+E       - Five Night's at Frickbears 3
+E       ?           -
+E       + Five Nights at Frickbear's 3
+E       ?                         +
+E        : archipelago.json manifest for Five Nights at Frickbear's 3 specifies wrong game 'Five Night's at Frickbears 3'
+
+test/general/test_world_manifest.py:66: AssertionError</failure></testcase><testcase classname="test.general.test_world_manifest.TestWorldManifest{game=&quot;Five Nights at Frickbear's 3&quot;}" name="test_world_version" time="0.000" /><testcase classname="test.multiworld.test_multiworlds.TestTwoPlayerMulti{game=&quot;Five Nights at Frickbear's 3&quot;}" name="test_two_player_single_game_fills" time="0.043"><failure message="Fill.FillError: No more spots to place 12 items. Remaining locations are invalid.&#10;Unplaced items:&#10;[+7 more lines; full report in element text]">self = &lt;test.multiworld.test_multiworlds.TestTwoPlayerMulti{game="Five Nights at Frickbear's 3"} testMethod=test_two_player_single_game_fills&gt;
+
+    def test_two_player_single_game_fills(self) -&gt; None:
+        """Tests that a multiworld of two players for each registered game world can generate."""
+        world_type = AutoWorldRegister.testable_worlds[self.game]
+        self.multiworld = setup_multiworld([world_type, world_type], ())
+        for world in self.multiworld.worlds.values():
+            world.options.accessibility.value = Accessibility.option_full
+        self.assertSteps(gen_steps)
+        with self.subTest("filling multiworld", games=world_type.game, seed=self.multiworld.seed):
+&gt;           distribute_items_restrictive(self.multiworld)
+
+test/multiworld/test_multiworlds.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+Fill.py:1376: in distribute_items_restrictive
+    remaining_fill(multiworld, defaultlocations, restitempool,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+multiworld = &lt;BaseClasses.MultiWorld object at 0x7f68e1059bd0&gt;
+locations = [Salvage Ballora (Tester2), Salvage Funtime Freddy (Tester2), Salvage Lolbit (Tester2), Salvage Circus Baby (Tester1), Salvage Lolbit (Tester1), Salvage Funtime Freddy (Tester1), ...]
+itempool = [], name = 'Remaining', move_unplaceable_to_start_inventory = False
+check_location_can_fill = False
+
+    def remaining_fill(multiworld: MultiWorld,
+                       locations: list[Location],
+                       itempool: list[Item],
+                       name: str = "Remaining",
+                       move_unplaceable_to_start_inventory: bool = False,
+                       check_location_can_fill: bool = False) -&gt; None:
+        unplaced_items: list[Item] = []
+        placements: list[Location] = []
+        swapped_items: Counter[tuple[int, str]] = Counter()
+        total = min(len(itempool), len(locations))
+        placed = 0
+    
+        # Optimisation: Decide whether to do full location.can_fill check (respect excluded), or only check the item rule
+        if check_location_can_fill:
+            state = CollectionState(multiworld)
+    
+            def location_can_fill_item(location_to_fill: Location, item_to_fill: Item) -&gt; bool:
+                return location_to_fill.can_fill(state, item_to_fill, check_access=False)
+        else:
+            def location_can_fill_item(location_to_fill: Location, item_to_fill: Item) -&gt; bool:
+                return location_to_fill.item_rule(item_to_fill)
+    
+        while locations and itempool:
+            item_to_place = itempool.pop()
+            spot_to_fill: Location | None = None
+    
+            # going through locations in the same order as the provided `locations` argument
+            for i, location in enumerate(locations):
+                if location_can_fill_item(location, item_to_place):
+                    # popping by index is faster than removing by content,
+                    spot_to_fill = locations.pop(i)
+                    # skipping a scan for the element
+                    break
+    
+            else:
+                # we filled all reachable spots.
+                # try swapping this item with previously placed items
+    
+                for (i, location) in enumerate(placements):
+                    placed_item = location.item
+                    # Unplaceable items can sometimes be swapped infinitely. Limit the
+                    # number of times we will swap an individual item to prevent this
+    
+                    if swapped_items[placed_item.player,
+                                     placed_item.name] &gt; 1:
+                        continue
+    
+                    location.item = None
+                    placed_item.location = None
+                    if location_can_fill_item(location, item_to_place):
+                        # Add this item to the existing placement, and
+                        # add the old item to the back of the queue
+                        spot_to_fill = placements.pop(i)
+    
+                        swapped_items[placed_item.player,
+                                      placed_item.name] += 1
+    
+                        itempool.append(placed_item)
+    
+                        break
+    
+                    # Item can't be placed here, restore original item
+                    location.item = placed_item
+                    placed_item.location = location
+    
+                if spot_to_fill is None:
+                    # Can't place this item, move on to the next
+                    unplaced_items.append(item_to_place)
+                    continue
+    
+            multiworld.push_item(spot_to_fill, item_to_place, False)
+            placements.append(spot_to_fill)
+            placed += 1
+            if not placed % 1000:
+                _log_fill_progress(name, placed, total)
+    
+        if total &gt; 1000:
+            _log_fill_progress(name, placed, total)
+    
+        if unplaced_items and locations:
+            # There are leftover unplaceable items and locations that won't accept them
+            if move_unplaceable_to_start_inventory:
+                last_batch: list[Item] = []
+                for item in unplaced_items:
+                    logging.debug(f"Moved {item} to start_inventory to prevent fill failure.")
+                    multiworld.push_precollected(item)
+                    last_batch.append(multiworld.worlds[item.player].create_filler())
+                remaining_fill(multiworld, locations, last_batch, name + " Start Inventory Retry")
+                itempool.extend(last_batch)
+                # remaining_fill removes the items from the batch when they're placed.
+                # This will only add to the pool the new fillers that were not placed, hopefully none.
+                return
+            else:
+&gt;               raise FillError(f"No more spots to place {len(unplaced_items)} items. Remaining locations are invalid.\n"
+                                f"Unplaced items:\n"
+                                f"{', '.join(str(item) for item in unplaced_items)}\n"
+                                f"Unfilled locations:\n"
+                                f"{', '.join(str(location) for location in locations)}\n"
+                                f"Already placed {len(placements)}:\n"
+                                f"{', '.join(str(place) for place in placements)}", multiworld=multiworld)
+E               Fill.FillError: No more spots to place 12 items. Remaining locations are invalid.
+E               Unplaced items:
+E               Cupcake Cartridge (Player 2), Animdude Cartridge (Player 2), Progressive Mini Multiplier (Player 1), Progressive Early Investment (Player 2), Progressive Mini Multiplier (Player 1), Progressive Felix's Loan (Player 2), Progressive Early Investment (Player 1), Progressive Overstock (Player 1), Progressive Headstart (Player 2), Progressive Fuzzy Dice (Player 2), Animdude Cartridge (Player 1), Progressive Power AC (Player 1)
+E               Unfilled locations:
+E               Salvage Ballora (Tester2), Salvage Funtime Freddy (Tester2), Salvage Lolbit (Tester2), Salvage Circus Baby (Tester1), Salvage Lolbit (Tester1), Salvage Funtime Freddy (Tester1), Salvage Ballora (Tester1), Salvage Circus Baby (Tester2), Salvage Funtime Foxy (Tester1), Hi-Score on Circus Sorter (Tester2)
+E               Already placed 68:
+E               Purchase AP Item #18 (Tester1), Salvage Mangle (Tester2), Salvage Withered Bonnie (Tester2), Purchase AP Item #8 (Tester2), Complete BB's Quiz (Tester1), Salvage Chipper (Tester2), Purchase AP Item #22 (Tester1), Salvage Toy Bonnie (Tester1), Purchase AP Item #4 (Tester1), Purchase AP Item #26 (Tester1), Purchase AP Item #25 (Tester2), Complete BB's Quiz (Tester2), Purchase AP Item #39 (Tester2), Purchase AP Item #11 (Tester1), Salvage Music Man (Tester2), Salvage Nightmare BB (Tester1), Salvage Shadow Freddy (Tester1), Salvage Toy Bonnie (Tester2), Salvage Sparky (Tester2), Purchase AP Item #31 (Tester2), Salvage RWQFSFASXC (Tester2), Salvage Springtrap (Tester2), Salvage Withered Chica (Tester1), Purchase AP Item #38 (Tester2), Purchase AP Item #23 (Tester1), Purchase AP Item #5 (Tester1), Salvage Candy (Tester1), Purchase AP Item #19 (Tester2), Salvage Nightmare Fredbear (Tester1), Salvage Nightmare BB (Tester2), Salvage Endoskeleton (Tester2), Purchase AP Item #25 (Tester1), Purchase AP Item #26 (Tester2), Salvage Twisted Wolf (Tester1), Purchase AP Item #22 (Tester2), Salvage Candy (Tester2), Hi-Score on Pirate Plunder (Tester1), Salvage Helpy (Tester2), Salvage Molten Freddy (Tester1), Hi-Score on Hare's Pairs (Tester2), Purchase AP Item #31 (Tester1), Purchase AP Item #17 (Tester2), Salvage Popgoes (Tester2), Purchase AP Item #10 (Tester1), Hi-Score on Hare's Pairs (Tester1), Purchase AP Item #33 (Tester1), Salvage Popgoes (Tester1), Salvage Rodney (Tester1), Salvage Dreadbear (Tester1), Purchase AP Item #9 (Tester2), Salvage Plushtrap (Tester2), Salvage Golden Freddy (Tester1), Salvage Toy Freddy (Tester1), Salvage Nightmarionne (Tester1), Purchase AP Item #42 (Tester2), Purchase AP Item #16 (Tester1), Salvage Scrap Baby (Tester1), Purchase AP Item #14 (Tester1), Salvage Lefty (Tester2), Purchase AP Item #20 (Tester1), Purchase AP Item #18 (Tester2), Salvage RWQFSFASXC (Tester1), Salvage Scrap Baby (Tester2), Purchase AP Item #3 (Tester1), Salvage LolzHax (Tester1), Salvage LolzHax (Tester2), Salvage Funtime Foxy (Tester2), Hi-Score on Circus Sorter (Tester1)
+E               All Placements:
+E               [(Salvage Withered Freddy (Tester1), Parts &amp; Services Key (Tester1)), (Salvage Withered Bonnie (Tester1), Withered Bonnie (Tester2)), (Salvage Withered Chica (Tester1), Progressive Retina Burner (Tester1)), (Salvage Withered Foxy (Tester1), Toy Freddy (Tester2)), (Salvage Golden Freddy (Tester1), Progressive Fuzzy Dice (Tester1)), (Salvage Endoskeleton (Tester1), Sparky (Tester2)), (Salvage Springtrap (Tester1), Malhare (Tester2)), (Purchase AP Item #1 (Tester1), Circus Baby (Tester2)), (Purchase AP Item #2 (Tester1), Progressive Backdoor Trading (Tester2)), (Purchase AP Item #3 (Tester1), Progressive Mini Multiplier (Tester1)), (Purchase AP Item #4 (Tester1), Progressive Cam Radar (Tester2)), (Purchase AP Item #5 (Tester1), Progressive Power AC (Tester2)), (Purchase AP Item #6 (Tester1), Molten Freddy (Tester2)), (Purchase AP Item #7 (Tester1), Nightmare BB (Tester1)), (Purchase AP Item #8 (Tester1), Gift Box (Tester1)), (Purchase AP Item #9 (Tester1), Progressive Backdoor Trading (Tester1)), (Purchase AP Item #10 (Tester1), Progressive Superfan (Tester1)), (Purchase AP Item #11 (Tester1), Progressive Felix's Loan (Tester2)), (Purchase AP Item #42 (Tester1), Withered Freddy (Tester2)), (Pickup Item in Parts and Services (Tester1), Ballora (Tester2)), (Hi-Score on Chomping with Chica (Tester1), Gift Box (Tester2)), (Salvage Toy Freddy (Tester1), Progressive Headstart (Tester2)), (Salvage Toy Bonnie (Tester1), Progressive Superfan (Tester1)), (Salvage Toy Chica (Tester1), Gift Box (Tester2)), (Salvage Mangle (Tester1), Withered Chica (Tester1)), (Salvage JJ (Tester1), Gift Box (Tester1)), (Salvage RWQFSFASXC (Tester1), Cupcake Cartridge (Tester1)), (Salvage Lefty (Tester1), Springtrap (Tester1)), (Purchase AP Item #12 (Tester1), Withered Foxy (Tester1)), (Purchase AP Item #13 (Tester1), Popgoes (Tester2)), (Purchase AP Item #14 (Tester1), Progressive Fuzzy Dice (Tester2)), (Purchase AP Item #15 (Tester1), Sparky (Tester1)), (Purchase AP Item #16 (Tester1), Progressive Overstock (Tester1)), (Purchase AP Item #17 (Tester1), Toy Bonnie (Tester1)), (Purchase AP Item #18 (Tester1), Progressive Headstart (Tester1)), (Purchase AP Item #19 (Tester1), Nightmare Fredbear (Tester2)), (Purchase AP Item #20 (Tester1), Progressive Power AC (Tester1)), (Purchase AP Item #21 (Tester1), Withered Freddy (Tester1)), (Complete BB's Quiz (Tester1), Progressive Overcharge (Tester1)), (Hi-Score on Puppet Patrol (Tester1), Nightmarionne (Tester1)), (Salvage The Phantoms (Tester1), Chipper (Tester2)), (Salvage Helpy (Tester1), Animdude (Tester1)), (Salvage Shadow Freddy (Tester1), Progressive Mask Upgrade (Tester2)), (Salvage Mr. Hippo (Tester1), Lefty (Tester1)), (Salvage Music Man (Tester1), Progressive Backdoor Trading (Tester2)), (Salvage Malhare (Tester1), Funtime Freddy (Tester1)), (Salvage Scrap Baby (Tester1), Spawnkiller (Tester1)), (Purchase AP Item #22 (Tester1), Progressive Early Investment (Tester2)), (Purchase AP Item #23 (Tester1), Progressive Early Investment (Tester1)), (Purchase AP Item #24 (Tester1), Circus Baby (Tester1)), (Purchase AP Item #25 (Tester1), Progressive Employee Discount (Tester1)), (Purchase AP Item #26 (Tester1), Progressive Employee Discount (Tester1)), (Purchase AP Item #27 (Tester1), Progressive Backdoor Trading (Tester1)), (Purchase AP Item #28 (Tester1), JJ (Tester2)), (Purchase AP Item #29 (Tester1), Withered Foxy (Tester2)), (Purchase AP Item #30 (Tester1), Withered Bonnie (Tester1)), (Purchase AP Item #31 (Tester1), Progressive Mask Upgrade (Tester1)), (Hi-Score on Hare's Pairs (Tester1), Progressive Bear Change (Tester2)), (Salvage Plushtrap (Tester1), Springtrap (Tester2)), (Salvage Nightmare Fredbear (Tester1), Progressive Retina Burner (Tester2)), (Salvage Nightmare BB (Tester1), Progressive Headstart (Tester1)), (Salvage Nightmarionne (Tester1), Progressive Early Investment (Tester1)), (Salvage Dreadbear (Tester1), Progressive Overcharge (Tester1)), (Salvage Twisted Wolf (Tester1), Progressive Overstock (Tester2)), (Salvage Molten Freddy (Tester1), Progressive Superfan (Tester2)), (Purchase AP Item #32 (Tester1), Nightmare BB (Tester2)), (Purchase AP Item #33 (Tester1), Progressive Overcharge (Tester1)), (Purchase AP Item #34 (Tester1), JJ (Tester1)), (Purchase AP Item #35 (Tester1), The Phantoms (Tester2)), (Purchase AP Item #36 (Tester1), Toy Bonnie (Tester2)), (Purchase AP Item #37 (Tester1), Scrap Baby (Tester1)), (Purchase AP Item #38 (Tester1), Nightmarionne (Tester2)), (Purchase AP Item #39 (Tester1), Candy (Tester2)), (Purchase AP Item #40 (Tester1), Twisted Wolf (Tester2)), (Purchase AP Item #41 (Tester1), Music Man (Tester2)), (Hi-Score on Pirate Plunder (Tester1), Progressive Headstart (Tester1)), (Complete Slacker Ending (Tester1), Victory (Tester1)), (Salvage LolzHax (Tester1), $25 (Tester1)), (Hi-Score on Circus Sorter (Tester1), $25 (Tester1)), (Salvage Coffee (Tester1), Dreadbear (Tester2)), (Salvage Animdude (Tester1), Shadow Freddy (Tester2)), (Salvage Chipper (Tester1), RWQFSFASXC (Tester1)), (Salvage Sparky (Tester1), Gift Box (Tester2)), (Salvage Candy (Tester1), Progressive Retina Burner (Tester1)), (Salvage Popgoes (Tester1), Progressive Early Investment (Tester2)), (Salvage Rodney (Tester1), Progressive Overstock (Tester2)), (Salvage Withered Freddy (Tester2), Lolbit (Tester1)), (Salvage Withered Bonnie (Tester2), Progressive Felix's Loan (Tester1)), (Salvage Withered Chica (Tester2), Dreadbear (Tester1)), (Salvage Withered Foxy (Tester2), Progressive Backdoor Trading (Tester2)), (Salvage Golden Freddy (Tester2), Funtime Foxy (Tester2)), (Salvage Endoskeleton (Tester2), Progressive Cam Radar (Tester1)), (Salvage Springtrap (Tester2), Progressive Bear Change (Tester1)), (Purchase AP Item #1 (Tester2), Funtime Freddy (Tester2)), (Purchase AP Item #2 (Tester2), Helpy (Tester1)), (Purchase AP Item #3 (Tester2), Music Man (Tester1)), (Purchase AP Item #4 (Tester2), Endoskeleton (Tester1)), (Purchase AP Item #5 (Tester2), Helpy (Tester2)), (Purchase AP Item #6 (Tester2), Candy (Tester1)), (Purchase AP Item #7 (Tester2), Hatchet (Tester1)), (Purchase AP Item #8 (Tester2), Progressive Mini Multiplier (Tester2)), (Purchase AP Item #9 (Tester2), Progressive Headstart (Tester2)), (Purchase AP Item #10 (Tester2), Gift Box (Tester1)), (Purchase AP Item #11 (Tester2), Endoskeleton (Tester2)), (Purchase AP Item #42 (Tester2), Progressive Retina Burner (Tester2)), (Pickup Item in Parts and Services (Tester2), Rodney (Tester1)), (Hi-Score on Chomping with Chica (Tester2), Progressive Backdoor Trading (Tester1)), (Salvage Toy Freddy (Tester2), Gift Box (Tester1)), (Salvage Toy Bonnie (Tester2), Progressive Mini Multiplier (Tester2)), (Salvage Toy Chica (Tester2), Lefty (Tester2)), (Salvage Mangle (Tester2), Progressive Overcharge (Tester2)), (Salvage JJ (Tester2), Golden Freddy (Tester2)), (Salvage RWQFSFASXC (Tester2), Progressive Overcharge (Tester2)), (Salvage Lefty (Tester2), Mangle Cartridge (Tester1)), (Purchase AP Item #12 (Tester2), Plushtrap (Tester2)), (Purchase AP Item #13 (Tester2), Toy Chica (Tester1)), (Purchase AP Item #14 (Tester2), Plushtrap (Tester1)), (Purchase AP Item #15 (Tester2), Rodney (Tester2)), (Purchase AP Item #16 (Tester2), Mr. Hippo (Tester1)), (Purchase AP Item #17 (Tester2), Progressive Bear Change (Tester2)), (Purchase AP Item #18 (Tester2), Spawnkiller (Tester2)), (Purchase AP Item #19 (Tester2), Progressive Superfan (Tester2)), (Purchase AP Item #20 (Tester2), Hatchet (Tester2)), (Purchase AP Item #21 (Tester2), Malhare (Tester1)), (Complete BB's Quiz (Tester2), Progressive Mini Multiplier (Tester2)), (Hi-Score on Puppet Patrol (Tester2), Toy Chica (Tester2)), (Salvage The Phantoms (Tester2), Scrap Baby (Tester2)), (Salvage Helpy (Tester2), Progressive Felix's Loan (Tester1)), (Salvage Shadow Freddy (Tester2), Shadow Freddy (Tester1)), (Salvage Mr. Hippo (Tester2), Coffee (Tester1)), (Salvage Music Man (Tester2), Progressive Overcharge (Tester2)), (Salvage Malhare (Tester2), Mr. Hippo (Tester2)), (Salvage Scrap Baby (Tester2), Mangle Cartridge (Tester2)), (Purchase AP Item #22 (Tester2), Progressive Employee Discount (Tester2)), (Purchase AP Item #23 (Tester2), Funtime Foxy (Tester1)), (Purchase AP Item #24 (Tester2), LolzHax (Tester1)), (Purchase AP Item #25 (Tester2), Progressive Felix's Loan (Tester1)), (Purchase AP Item #26 (Tester2), Progressive Early Investment (Tester2)), (Purchase AP Item #27 (Tester2), Molten Freddy (Tester1)), (Purchase AP Item #28 (Tester2), Gift Box (Tester1)), (Purchase AP Item #29 (Tester2), Withered Chica (Tester2)), (Purchase AP Item #30 (Tester2), Coffee (Tester2)), (Purchase AP Item #31 (Tester2), Progressive Employee Discount (Tester2)), (Hi-Score on Hare's Pairs (Tester2), Progressive Cam Radar (Tester1)), (Salvage Plushtrap (Tester2), Progressive Felix's Loan (Tester2)), (Salvage Nightmare Fredbear (Tester2), Gift Box (Tester2)), (Salvage Nightmare BB (Tester2), Progressive Bear Change (Tester1)), (Salvage Nightmarionne (Tester2), Gift Box (Tester2)), (Salvage Dreadbear (Tester2), Toy Freddy (Tester1)), (Salvage Twisted Wolf (Tester2), Mangle (Tester1)), (Salvage Molten Freddy (Tester2), RWQFSFASXC (Tester2)), (Purchase AP Item #32 (Tester2), The Phantoms (Tester1)), (Purchase AP Item #33 (Tester2), LolzHax (Tester2)), (Purchase AP Item #34 (Tester2), Golden Freddy (Tester1)), (Purchase AP Item #35 (Tester2), Parts &amp; Services Key (Tester2)), (Purchase AP Item #36 (Tester2), Chipper (Tester1)), (Purchase AP Item #37 (Tester2), Ballora (Tester1)), (Purchase AP Item #38 (Tester2), Progressive Fuzzy Dice (Tester1)), (Purchase AP Item #39 (Tester2), Progressive Cam Radar (Tester2)), (Purchase AP Item #40 (Tester2), Twisted Wolf (Tester1)), (Purchase AP Item #41 (Tester2), Popgoes (Tester1)), (Hi-Score on Pirate Plunder (Tester2), Lolbit (Tester2)), (Complete Slacker Ending (Tester2), Victory (Tester2)), (Salvage Funtime Foxy (Tester2), $25 (Tester2)), (Salvage LolzHax (Tester2), $25 (Tester2)), (Salvage Coffee (Tester2), Mangle (Tester2)), (Salvage Animdude (Tester2), Animdude (Tester2)), (Salvage Chipper (Tester2), Progressive Early Investment (Tester1)), (Salvage Sparky (Tester2), Progressive Mask Upgrade (Tester1)), (Salvage Candy (Tester2), Progressive Power AC (Tester2)), (Salvage Popgoes (Tester2), Progressive Mask Upgrade (Tester2)), (Salvage Rodney (Tester2), Nightmare Fredbear (Tester1))]
+
+Fill.py:1079: FillError</failure></testcase><testcase classname="test.webhost.test_descriptions.TestWebDescriptions" name="test_item_descriptions_have_valid_names" time="0.001" /><testcase classname="test.webhost.test_descriptions.TestWebDescriptions" name="test_location_descriptions_have_valid_names" time="0.000" /><testcase classname="test.webhost.test_docs.TestDocs" name="test_has_game_info" time="0.004"><failure message="AssertionError: False is not true : Five Nights at Frickbear's 3 missing game info file for &quot;en&quot; language.">self = &lt;test.webhost.test_docs.TestDocs testMethod=test_has_game_info&gt;
+
+    def test_has_game_info(self):
+        for game_name, world_type in AutoWorldRegister.testable_worlds.items():
+            if not world_type.hidden:
+                safe_name = secure_filename(game_name)
+                target_path = Utils.local_path("WebHostLib", "static", "generated", "docs", safe_name)
+                for game_info_lang in world_type.web.game_info_languages:
+                    with self.subTest(game_name):
+&gt;                       self.assertTrue(
+                            os.path.isfile(Utils.local_path(target_path, f'{game_info_lang}_{safe_name}.md')),
+                            f'{game_name} missing game info file for "{game_info_lang}" language.'
+                        )
+E                       AssertionError: False is not true : Five Nights at Frickbear's 3 missing game info file for "en" language.
+
+test/webhost/test_docs.py:40: AssertionError</failure></testcase><testcase classname="test.webhost.test_docs.TestDocs" name="test_has_tutorial" time="0.000" /><testcase classname="test.webhost.test_file_generation.TestFileGeneration" name="test_options" time="0.051" /><testcase classname="test.webhost.test_option_presets.TestOptionPresets" name="test_option_preset_values_are_explicitly_defined" time="0.001" /><testcase classname="test.webhost.test_option_presets.TestOptionPresets" name="test_option_presets_have_valid_options" time="0.000" /></testsuite></testsuites>

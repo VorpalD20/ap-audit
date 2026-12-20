@@ -216,6 +216,8 @@
   "test.general.test_reachability.TestBase.test_default_all_state_can_reach_everything": 10,
   "test.general.test_reachability.TestBase.test_default_empty_state_can_reach_something": -1,
   "test.general.test_state.TestBase.test_all_state_is_available": -1,
+  "test.general.test_world_manifest.TestWorldManifest{game=\"Five Nights at Frickbear's 3\"}.test_game": -1,
+  "test.multiworld.test_multiworlds.TestTwoPlayerMulti{game=\"Five Nights at Frickbear's 3\"}.test_two_player_single_game_fills": -1,
   "test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Borderlands The Pre-Sequel'}.test_two_player_single_game_fills": -1,
   "test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Manual_RiftoftheNecrodancer_Axxroy'}.test_two_player_single_game_fills": -1,
   "test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Room Splitter'}.test_two_player_single_game_fills": -1,

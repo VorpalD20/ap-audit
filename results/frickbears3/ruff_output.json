@@ -1,0 +1,56 @@
+[
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 11,
+      "row": 108
+    },
+    "filename": "/Archipelago/worlds/frickbears3/Frickbears3Client.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 108
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 108,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 31,
+      "row": 262
+    },
+    "filename": "/Archipelago/worlds/frickbears3/Frickbears3Client.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "ctx.syncing",
+          "end_location": {
+            "column": 31,
+            "row": 262
+          },
+          "location": {
+            "column": 12,
+            "row": 262
+          }
+        }
+      ],
+      "message": "Replace with `ctx.syncing`"
+    },
+    "location": {
+      "column": 12,
+      "row": 262
+    },
+    "message": "Avoid equality comparisons to `True`; use `ctx.syncing:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 262,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  }
+]

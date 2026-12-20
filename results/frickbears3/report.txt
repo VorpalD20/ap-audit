@@ -1,0 +1,16 @@
+Final score: 73
+
+test.general.test_reachability.TestBase.test_default_all_state_can_reach_everything: 10
+FillError: 5
+bare-except: 1
+true-false-comparison: 1
+test.general.test_ids.TestIDs.test_postgen_datapackage: 1
+test.general.test_implemented.TestImplemented.test_explicit_indirect_conditions_spheres: 1
+test.general.test_implemented.TestImplemented.test_prefill_items: 1
+test.general.test_implemented.TestImplemented.test_slot_data: 1
+test.general.test_items.TestBase.test_item_count_equal_locations: 1
+test.general.test_items.TestBase.test_item_links: 1
+test.general.test_options.TestOptions.test_options_are_not_set_by_world: 1
+test.general.test_world_manifest.TestWorldManifest{game="Five Nights at Frickbear's 3"}.test_game: 1
+test.multiworld.test_multiworlds.TestTwoPlayerMulti{game="Five Nights at Frickbear's 3"}.test_two_player_single_game_fills: 1
+test.webhost.test_docs.TestDocs.test_has_game_info: 1

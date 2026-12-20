@@ -1,0 +1,16 @@
+[
+  {
+    "code": "E722",
+    "name": "bare-except",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "E712",
+    "name": "true-false-comparison",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]

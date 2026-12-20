@@ -1,0 +1,12 @@
+{
+    "game": "Five Night's at Frickbears 3",
+    "stub": "frickbears3",
+    "manifest": {
+        "game": "Five Night's at Frickbears 3",
+        "authors": [
+            "HenToPen"
+        ],
+        "world_version": "1.0.1",
+        "minimum_ap_version": "0.6.7"
+    }
+}
