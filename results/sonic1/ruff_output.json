@@ -1,0 +1,21 @@
+[
+  {
+    "cell": null,
+    "code": "B018",
+    "end_location": {
+      "column": 19,
+      "row": 68
+    },
+    "filename": "/Archipelago/worlds/sonic1/generate_maps.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 68
+    },
+    "message": "Found useless expression. Either assign it to a variable or remove it.",
+    "name": "useless-expression",
+    "noqa_row": 68,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/useless-expression"
+  }
+]

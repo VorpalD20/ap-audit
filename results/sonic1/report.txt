@@ -1,0 +1,9 @@
+Final score: 75
+
+test.general.test_options.TestOptions.test_pickle_dumps_default: 10
+<class 'TimeoutError'>: 10
+useless-expression: 1
+worlds.sonic1.test.test_keys.TestKeys.test_key_gating: 1
+worlds.sonic1.test.test_keys.TestKeysWeirdly.test_key_gating: 1
+worlds.sonic1.test.test_things.TestFailure.test_fill: 1
+archipelago.json is missing: 1

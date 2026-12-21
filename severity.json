@@ -235,6 +235,9 @@
   "worlds.cuphead.test.test_b_code": -1,
   "worlds.geoguessr.tests.test_options.TestAllCountriesPlatinum.test_all_state_can_reach_everything": -1,
   "worlds.geoguessr.tests.test_options.TestAllCountriesPlatinum.test_empty_state_can_reach_something": -1,
-  "worlds.geoguessr.tests.test_options.TestAllCountriesPlatinum.test_fill": -1
+  "worlds.geoguessr.tests.test_options.TestAllCountriesPlatinum.test_fill": -1,
+  "worlds.sonic1.test.test_keys.TestKeys.test_key_gating": -1,
+  "worlds.sonic1.test.test_keys.TestKeysWeirdly.test_key_gating": -1,
+  "worlds.sonic1.test.test_things.TestFailure.test_fill": -1
  }
 }

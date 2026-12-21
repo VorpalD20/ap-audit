@@ -1,0 +1,9 @@
+[
+  {
+    "code": "B018",
+    "name": "useless-expression",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]
