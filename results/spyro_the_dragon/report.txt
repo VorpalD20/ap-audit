@@ -1,0 +1,8 @@
+Final score: 91
+
+none-comparison: 3
+true-false-comparison: 2
+test.general.test_packages.TestPackages.test_packages_have_init: 1
+test.general.test_world_manifest.TestWorldManifest{game='Spyro the Dragon (DuckStation)'}.test_game: 1
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
+FillError: 1

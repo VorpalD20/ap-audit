@@ -1,0 +1,12 @@
+{
+    "game": "Spyro the Dragon",
+    "stub": "spyro_the_dragon",
+    "manifest": {
+        "game": "Spyro the Dragon",
+        "minimum_ap_version": "0.6.7",
+        "world_version": "0.4.2",
+        "authors": [
+            "Jennifer"
+        ]
+    }
+}

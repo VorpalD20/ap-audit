@@ -1,0 +1,177 @@
+[
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 53,
+      "row": 1350
+    },
+    "filename": "/Archipelago/worlds/spyro_the_dragon/client/CommonClient.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "ctx.slot_data[\"portal_locks\"]",
+          "end_location": {
+            "column": 53,
+            "row": 1350
+          },
+          "location": {
+            "column": 16,
+            "row": 1350
+          }
+        }
+      ],
+      "message": "Replace with `ctx.slot_data[\"portal_locks\"]`"
+    },
+    "location": {
+      "column": 16,
+      "row": 1350
+    },
+    "message": "Avoid equality comparisons to `True`; use `ctx.slot_data[\"portal_locks\"]:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 1350,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 70,
+      "row": 1504
+    },
+    "filename": "/Archipelago/worlds/spyro_the_dragon/client/CommonClient.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not gnastyDefeated",
+          "end_location": {
+            "column": 70,
+            "row": 1504
+          },
+          "location": {
+            "column": 47,
+            "row": 1504
+          }
+        }
+      ],
+      "message": "Replace with `not gnastyDefeated`"
+    },
+    "location": {
+      "column": 47,
+      "row": 1504
+    },
+    "message": "Avoid equality comparisons to `False`; use `not gnastyDefeated:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 1504,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 24,
+      "row": 66
+    },
+    "filename": "/Archipelago/worlds/spyro_the_dragon/client/c_funcs.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "hMapping is None",
+          "end_location": {
+            "column": 24,
+            "row": 66
+          },
+          "location": {
+            "column": 8,
+            "row": 66
+          }
+        }
+      ],
+      "message": "Replace with `cond is None`"
+    },
+    "location": {
+      "column": 20,
+      "row": 66
+    },
+    "message": "Comparison to `None` should be `cond is None`",
+    "name": "none-comparison",
+    "noqa_row": 66,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 34,
+      "row": 72
+    },
+    "filename": "/Archipelago/worlds/spyro_the_dragon/client/c_funcs.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "mapViewBaseAddress is None",
+          "end_location": {
+            "column": 34,
+            "row": 72
+          },
+          "location": {
+            "column": 8,
+            "row": 72
+          }
+        }
+      ],
+      "message": "Replace with `cond is None`"
+    },
+    "location": {
+      "column": 30,
+      "row": 72
+    },
+    "message": "Comparison to `None` should be `cond is None`",
+    "name": "none-comparison",
+    "noqa_row": 72,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 24,
+      "row": 78
+    },
+    "filename": "/Archipelago/worlds/spyro_the_dragon/client/c_funcs.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "hProcess is None",
+          "end_location": {
+            "column": 24,
+            "row": 78
+          },
+          "location": {
+            "column": 8,
+            "row": 78
+          }
+        }
+      ],
+      "message": "Replace with `cond is None`"
+    },
+    "location": {
+      "column": 20,
+      "row": 78
+    },
+    "message": "Comparison to `None` should be `cond is None`",
+    "name": "none-comparison",
+    "noqa_row": 78,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  }
+]
