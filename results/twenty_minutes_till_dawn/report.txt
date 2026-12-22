@@ -1,0 +1,5 @@
+Final score: 100
+
+unused-annotation: 0
+try-except-continue: 0
+try-except-pass: 0

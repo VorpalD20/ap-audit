@@ -1,0 +1,154 @@
+[
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 17,
+      "row": 119
+    },
+    "filename": "/Archipelago/worlds/twenty_minutes_till_dawn/client.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 118
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 118,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 59
+    },
+    "filename": "/Archipelago/worlds/twenty_minutes_till_dawn/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 59
+    },
+    "message": "Local variable `item` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 59,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 60
+    },
+    "filename": "/Archipelago/worlds/twenty_minutes_till_dawn/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 60
+    },
+    "message": "Local variable `data` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 60,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 13,
+      "row": 88
+    },
+    "filename": "/Archipelago/worlds/twenty_minutes_till_dawn/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 88
+    },
+    "message": "Local variable `location` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 88,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 89
+    },
+    "filename": "/Archipelago/worlds/twenty_minutes_till_dawn/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 89
+    },
+    "message": "Local variable `data` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 89,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 13,
+      "row": 95
+    },
+    "filename": "/Archipelago/worlds/twenty_minutes_till_dawn/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 95
+    },
+    "message": "Local variable `location` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 95,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 96
+    },
+    "filename": "/Archipelago/worlds/twenty_minutes_till_dawn/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 96
+    },
+    "message": "Local variable `data` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 96,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "S112",
+    "end_location": {
+      "column": 25,
+      "row": 252
+    },
+    "filename": "/Archipelago/worlds/twenty_minutes_till_dawn/world.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 251
+    },
+    "message": "`try`-`except`-`continue` detected, consider logging the exception",
+    "name": "try-except-continue",
+    "noqa_row": 251,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-continue"
+  }
+]

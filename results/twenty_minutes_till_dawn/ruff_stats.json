@@ -1,0 +1,23 @@
+[
+  {
+    "code": "F842",
+    "name": "unused-annotation",
+    "count": 6,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "S112",
+    "name": "try-except-continue",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "S110",
+    "name": "try-except-pass",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]
