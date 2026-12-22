@@ -1,0 +1,6 @@
+Final score: 79
+
+undefined-local-with-import-star-usage: 10
+undefined-local-with-import-star: 10
+set-attr-with-constant: 1
+f-string-missing-placeholders: 0

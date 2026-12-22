@@ -1,0 +1,14 @@
+{
+    "game": "Rhythm Heaven Advance",
+    "stub": "rhythm_heaven_advance",
+    "manifest": {
+        "game": "Rhythm Heaven Advance",
+        "world_version": "1.1.0",
+        "minimum_ap_version": "0.6.7",
+        "authors": [
+            "lx5"
+        ],
+        "compatible_version": 7,
+        "version": 7
+    }
+}
