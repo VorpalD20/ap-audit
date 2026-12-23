@@ -1,0 +1,562 @@
+[
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 57,
+      "row": 233
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Items.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.level_collectible_locations",
+          "end_location": {
+            "column": 57,
+            "row": 233
+          },
+          "location": {
+            "column": 8,
+            "row": 233
+          }
+        }
+      ],
+      "message": "Replace with `world.options.level_collectible_locations`"
+    },
+    "location": {
+      "column": 8,
+      "row": 233
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.level_collectible_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 233,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 49,
+      "row": 238
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Items.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.sidequest_locations",
+          "end_location": {
+            "column": 49,
+            "row": 238
+          },
+          "location": {
+            "column": 8,
+            "row": 238
+          }
+        }
+      ],
+      "message": "Replace with `world.options.sidequest_locations`"
+    },
+    "location": {
+      "column": 8,
+      "row": 238
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.sidequest_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 238,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 56,
+      "row": 213
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Regions.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.individual_score_locations",
+          "end_location": {
+            "column": 56,
+            "row": 213
+          },
+          "location": {
+            "column": 8,
+            "row": 213
+          }
+        }
+      ],
+      "message": "Replace with `world.options.individual_score_locations`"
+    },
+    "location": {
+      "column": 8,
+      "row": 213
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.individual_score_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 213,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 51,
+      "row": 215
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Regions.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.total_score_locations",
+          "end_location": {
+            "column": 51,
+            "row": 215
+          },
+          "location": {
+            "column": 8,
+            "row": 215
+          }
+        }
+      ],
+      "message": "Replace with `world.options.total_score_locations`"
+    },
+    "location": {
+      "column": 8,
+      "row": 215
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.total_score_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 215,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 57,
+      "row": 217
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Regions.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.level_collectible_locations",
+          "end_location": {
+            "column": 57,
+            "row": 217
+          },
+          "location": {
+            "column": 8,
+            "row": 217
+          }
+        }
+      ],
+      "message": "Replace with `world.options.level_collectible_locations`"
+    },
+    "location": {
+      "column": 8,
+      "row": 217
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.level_collectible_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 217,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 49,
+      "row": 219
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Regions.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.sidequest_locations",
+          "end_location": {
+            "column": 49,
+            "row": 219
+          },
+          "location": {
+            "column": 8,
+            "row": 219
+          }
+        }
+      ],
+      "message": "Replace with `world.options.sidequest_locations`"
+    },
+    "location": {
+      "column": 8,
+      "row": 219
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.sidequest_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 219,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 65,
+      "row": 223
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Regions.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not world.options.intermission_world_unlocks",
+          "end_location": {
+            "column": 65,
+            "row": 223
+          },
+          "location": {
+            "column": 16,
+            "row": 223
+          }
+        }
+      ],
+      "message": "Replace with `not world.options.intermission_world_unlocks`"
+    },
+    "location": {
+      "column": 16,
+      "row": 223
+    },
+    "message": "Avoid equality comparisons to `False`; use `not world.options.intermission_world_unlocks:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 223,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 65,
+      "row": 22
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Rules.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not world.options.intermission_world_unlocks",
+          "end_location": {
+            "column": 65,
+            "row": 22
+          },
+          "location": {
+            "column": 16,
+            "row": 22
+          }
+        }
+      ],
+      "message": "Replace with `not world.options.intermission_world_unlocks`"
+    },
+    "location": {
+      "column": 16,
+      "row": 22
+    },
+    "message": "Avoid equality comparisons to `False`; use `not world.options.intermission_world_unlocks:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 22,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 57,
+      "row": 74
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Rules.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.level_collectible_locations",
+          "end_location": {
+            "column": 57,
+            "row": 74
+          },
+          "location": {
+            "column": 8,
+            "row": 74
+          }
+        }
+      ],
+      "message": "Replace with `world.options.level_collectible_locations`"
+    },
+    "location": {
+      "column": 8,
+      "row": 74
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.level_collectible_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 74,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 60,
+      "row": 77
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Rules.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.individual_score_locations",
+          "end_location": {
+            "column": 60,
+            "row": 77
+          },
+          "location": {
+            "column": 12,
+            "row": 77
+          }
+        }
+      ],
+      "message": "Replace with `world.options.individual_score_locations`"
+    },
+    "location": {
+      "column": 12,
+      "row": 77
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.individual_score_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 77,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 55,
+      "row": 80
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Rules.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.total_score_locations",
+          "end_location": {
+            "column": 55,
+            "row": 80
+          },
+          "location": {
+            "column": 12,
+            "row": 80
+          }
+        }
+      ],
+      "message": "Replace with `world.options.total_score_locations`"
+    },
+    "location": {
+      "column": 12,
+      "row": 80
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.total_score_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 80,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 60,
+      "row": 85
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Rules.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.individual_score_locations",
+          "end_location": {
+            "column": 60,
+            "row": 85
+          },
+          "location": {
+            "column": 12,
+            "row": 85
+          }
+        }
+      ],
+      "message": "Replace with `world.options.individual_score_locations`"
+    },
+    "location": {
+      "column": 12,
+      "row": 85
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.individual_score_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 85,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 55,
+      "row": 88
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Rules.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.total_score_locations",
+          "end_location": {
+            "column": 55,
+            "row": 88
+          },
+          "location": {
+            "column": 12,
+            "row": 88
+          }
+        }
+      ],
+      "message": "Replace with `world.options.total_score_locations`"
+    },
+    "location": {
+      "column": 12,
+      "row": 88
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.total_score_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 88,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 60,
+      "row": 95
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Rules.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.individual_score_locations",
+          "end_location": {
+            "column": 60,
+            "row": 95
+          },
+          "location": {
+            "column": 12,
+            "row": 95
+          }
+        }
+      ],
+      "message": "Replace with `world.options.individual_score_locations`"
+    },
+    "location": {
+      "column": 12,
+      "row": 95
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.individual_score_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 95,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 55,
+      "row": 98
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Rules.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.total_score_locations",
+          "end_location": {
+            "column": 55,
+            "row": 98
+          },
+          "location": {
+            "column": 12,
+            "row": 98
+          }
+        }
+      ],
+      "message": "Replace with `world.options.total_score_locations`"
+    },
+    "location": {
+      "column": 12,
+      "row": 98
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.total_score_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 98,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 49,
+      "row": 101
+    },
+    "filename": "/Archipelago/worlds/chrono_gear/Rules.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "world.options.sidequest_locations",
+          "end_location": {
+            "column": 49,
+            "row": 101
+          },
+          "location": {
+            "column": 8,
+            "row": 101
+          }
+        }
+      ],
+      "message": "Replace with `world.options.sidequest_locations`"
+    },
+    "location": {
+      "column": 8,
+      "row": 101
+    },
+    "message": "Avoid equality comparisons to `True`; use `world.options.sidequest_locations:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 101,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  }
+]

@@ -1,0 +1,12 @@
+{
+    "game": "Chrono Gear: Warden of Time",
+    "stub": "chrono_gear",
+    "manifest": {
+        "game": "Chrono Gear: Warden of Time",
+        "minimum_ap_version": "0.6.4",
+        "world_version": "1.0.1",
+        "authors": [
+            "Kalithar"
+        ]
+    }
+}

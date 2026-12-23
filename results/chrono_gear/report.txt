@@ -1,0 +1,7 @@
+Final score: 91
+
+true-false-comparison: 5
+test.general.test_items.ItemsTest{game='Chrono Gear'}.test_item_count_equal_locations: 1
+test.general.test_locations.TestBase.test_location_creation_steps: 1
+test.general.test_world_manifest.TestWorldManifest{game='Chrono Gear'}.test_game: 1
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
