@@ -120,6 +120,8 @@
   "[8-0] Too many random unlocked slots. Lock more slots, or reduce random_unlocked_slots": -1,
   "[9-0] Too many random unlocked slots. Lock more slots, or reduce random_unlocked_slots": -1,
   "argument of type 'NoneType' is not iterable": -1,
+  "compared against an int that could never be equal. Goal(Defeat Giganto) == 2": -1,
+  "compared against an int that could never be equal. Goal(Defeat Wyvern) == 2": -1,
   "hud_color must be original or a six-digit RGB color": -1,
   "list index out of range": -1
  },
@@ -223,6 +225,7 @@
   "test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Manual_RiftoftheNecrodancer_Axxroy'}.test_two_player_single_game_fills": -1,
   "test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Room Splitter'}.test_two_player_single_game_fills": -1,
   "test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='SBURBelago'}.test_two_player_single_game_fills": -1,
+  "test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Sonic Frontiers'}.test_two_player_single_game_fills": -1,
   "test.webhost.test_docs.TestDocs.test_has_game_info": 1,
   "test.webhost.test_docs.TestDocs.test_has_tutorial": -1,
   "test.webhost.test_file_generation.TestFileGeneration.test_options": -1,

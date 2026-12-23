@@ -1,0 +1,21 @@
+[
+  {
+    "cell": null,
+    "code": "F811",
+    "end_location": {
+      "column": 19,
+      "row": 78
+    },
+    "filename": "/Archipelago/worlds/sonic_frontiers/options.py",
+    "fix": null,
+    "location": {
+      "column": 7,
+      "row": 78
+    },
+    "message": "Redefinition of unused `TrapsEnabled` from line 62: `TrapsEnabled` redefined here",
+    "name": "redefined-while-unused",
+    "noqa_row": 78,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-while-unused"
+  }
+]
