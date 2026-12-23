@@ -1,3 +1,4 @@
+import argparse
 import datetime
 import json
 import os
@@ -19,7 +20,13 @@ class HistoryInfo:
     last_checked: datetime.datetime
     last_version: str
 
+parser = argparse.ArgumentParser()
+parser.add_argument("world", help="The ID of the world to audit", nargs="?")
+
 def choose_world():
+    args = parser.parse_args()
+    requested_world = args.world
+
     if os.path.exists("history.json"):
         with open("history.json", "r") as f:
             history = converter.structure(json.load(f), dict[str, HistoryInfo])
@@ -36,6 +43,13 @@ def choose_world():
         version = packaging.version.parse(world["metadata"].get("world_version", "0"))
         if world_id and (world_id not in worlds or version > packaging.version.parse(worlds[world_id]["metadata"].get("world_version", "0"))):
             worlds[world_id] = world
+
+    if requested_world:
+        if requested_world in worlds:
+            return worlds[requested_world], requested_world
+        else:
+            print(f"Requested world '{requested_world}' not found.")
+            return None, None
 
     def sort_key(item) -> datetime.datetime:
         return history.get(item[0], HistoryInfo(datetime.datetime.min, "0")).last_checked
