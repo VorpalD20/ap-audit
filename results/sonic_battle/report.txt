@@ -1,0 +1,14 @@
+Final score: 73
+
+FillError: 9
+multi-value-repeated-key-literal: 5
+possibly-undefined-name-with-star-import: 3
+star-import: 2
+true-false-comparison: 2
+bare-except: 1
+function-uses-loop-variable: 1
+useless-expression: 1
+test.general.test_items.ItemsTest{game='Sonic Battle'}.test_item_links: 1
+test.general.test_options.TestOptions.test_options_have_doc_string: 1
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
+f-string-missing-placeholders: 0

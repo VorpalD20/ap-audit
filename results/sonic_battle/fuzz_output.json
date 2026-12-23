@@ -1,0 +1,1 @@
+{"stats": {"total": 50, "success": 41, "failure": 9, "timeout": 0, "ignored": 0}, "errors": {"sonic_battle": {"FillError": [2, 5, 12, 13, 17, 23, 32, 37, 45]}}}

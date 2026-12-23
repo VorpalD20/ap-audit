@@ -1,0 +1,931 @@
+[
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 78,
+      "row": 70
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please use AP patched game for this client\"",
+          "end_location": {
+            "column": 78,
+            "row": 70
+          },
+          "location": {
+            "column": 33,
+            "row": 70
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 33,
+      "row": 70
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 70,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 72
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Client.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 72
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 72,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 84,
+      "row": 73
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"looking for AP patched Sonic Battle Bizhawk instance\"",
+          "end_location": {
+            "column": 84,
+            "row": 73
+          },
+          "location": {
+            "column": 29,
+            "row": 73
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 29,
+      "row": 73
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 73,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 42,
+      "row": 82
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Request Failed\"",
+          "end_location": {
+            "column": 42,
+            "row": 82
+          },
+          "location": {
+            "column": 25,
+            "row": 82
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 82
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 82,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 59,
+      "row": 324
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Client.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "goalclear",
+          "end_location": {
+            "column": 59,
+            "row": 324
+          },
+          "location": {
+            "column": 42,
+            "row": 324
+          }
+        }
+      ],
+      "message": "Replace with `goalclear`"
+    },
+    "location": {
+      "column": 42,
+      "row": 324
+    },
+    "message": "Avoid equality comparisons to `True`; use `goalclear:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 324,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 126
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 126
+    },
+    "message": "Dictionary key literal `0x25AD` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 126,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 133
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 133
+    },
+    "message": "Dictionary key literal `0x25AF` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 133,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 134
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 134
+    },
+    "message": "Dictionary key literal `0x25AC` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 134,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 149
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 149
+    },
+    "message": "Dictionary key literal `0x25AE` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 149,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 151
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 151
+    },
+    "message": "Dictionary key literal `0x25B1` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 151,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 153
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 153
+    },
+    "message": "Dictionary key literal `0x25AC` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 153,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 154
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 154
+    },
+    "message": "Dictionary key literal `0x25AE` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 154,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 165
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 165
+    },
+    "message": "Dictionary key literal `0x25AC` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 165,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 167
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 167
+    },
+    "message": "Dictionary key literal `0x25AD` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 167,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 169
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 169
+    },
+    "message": "Dictionary key literal `0x25AE` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 169,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 174
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 174
+    },
+    "message": "Dictionary key literal `0x25B0` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 174,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 177
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 177
+    },
+    "message": "Dictionary key literal `0x25B1` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 177,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 178
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 178
+    },
+    "message": "Dictionary key literal `0x25B1` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 178,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 179
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 179
+    },
+    "message": "Dictionary key literal `0x25B1` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 179,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 181
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 181
+    },
+    "message": "Dictionary key literal `0x25AE` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 181,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 182
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 182
+    },
+    "message": "Dictionary key literal `0x25AE` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 182,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 183
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 183
+    },
+    "message": "Dictionary key literal `0x25B0` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 183,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 184
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 184
+    },
+    "message": "Dictionary key literal `0x25AD` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 184,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 196
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 196
+    },
+    "message": "Dictionary key literal `0x25AD` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 196,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 198
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 198
+    },
+    "message": "Dictionary key literal `0x25AF` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 198,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 199
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 199
+    },
+    "message": "Dictionary key literal `0x25AF` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 199,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 201
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 201
+    },
+    "message": "Dictionary key literal `0x25B0` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 201,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 202
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 202
+    },
+    "message": "Dictionary key literal `0x25B0` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 202,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 204
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 204
+    },
+    "message": "Dictionary key literal `0x25AF` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 204,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 19,
+      "row": 205
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 205
+    },
+    "message": "Dictionary key literal `0X25B0` repeated (`0X25B0` hashes to the same value as `0x25B0`)",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 205,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 124,
+      "row": 3407
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Items.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "data.skill_allow",
+          "end_location": {
+            "column": 124,
+            "row": 3407
+          },
+          "location": {
+            "column": 100,
+            "row": 3407
+          }
+        }
+      ],
+      "message": "Replace with `data.skill_allow`"
+    },
+    "location": {
+      "column": 100,
+      "row": 3407
+    },
+    "message": "Avoid equality comparisons to `True`; use `data.skill_allow:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 3407,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "B018",
+    "end_location": {
+      "column": 20,
+      "row": 1485
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Locations.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 1485
+    },
+    "message": "Found useless expression. Either assign it to a variable or remove it.",
+    "name": "useless-expression",
+    "noqa_row": 1485,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/useless-expression"
+  },
+  {
+    "cell": null,
+    "code": "F403",
+    "end_location": {
+      "column": 24,
+      "row": 19
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Rom.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 19
+    },
+    "message": "`from .rom_data import *` used; unable to detect undefined names",
+    "name": "star-import",
+    "noqa_row": 19,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/star-import"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 39,
+      "row": 359
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Rom.py",
+    "fix": null,
+    "location": {
+      "column": 25,
+      "row": 359
+    },
+    "message": "`simple_patches` may be undefined, or defined from star imports",
+    "name": "possibly-undefined-name-with-star-import",
+    "noqa_row": 359,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/possibly-undefined-name-with-star-import"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 83,
+      "row": 139
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/Rules.py",
+    "fix": null,
+    "location": {
+      "column": 73,
+      "row": 139
+    },
+    "message": "Function definition does not bind loop variable `difficulty`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 139,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "F403",
+    "end_location": {
+      "column": 21,
+      "row": 9
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 9
+    },
+    "message": "`from .Rules import *` used; unable to detect undefined names",
+    "name": "star-import",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/star-import"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 40,
+      "row": 209
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 209
+    },
+    "message": "`get_region_rules` may be undefined, or defined from star imports",
+    "name": "possibly-undefined-name-with-star-import",
+    "noqa_row": 209,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/possibly-undefined-name-with-star-import"
+  },
+  {
+    "cell": null,
+    "code": "F405",
+    "end_location": {
+      "column": 44,
+      "row": 215
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 26,
+      "row": 215
+    },
+    "message": "`get_location_rules` may be undefined, or defined from star imports",
+    "name": "possibly-undefined-name-with-star-import",
+    "noqa_row": 215,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/possibly-undefined-name-with-star-import"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 21,
+      "row": 146
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/event_data.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 27,
+            "row": 146
+          },
+          "location": {
+            "column": 35,
+            "row": 144
+          }
+        }
+      ],
+      "message": "Remove repeated key literal `\"Tails - Office\"`"
+    },
+    "location": {
+      "column": 5,
+      "row": 146
+    },
+    "message": "Dictionary key literal `\"Tails - Office\"` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 146,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 20,
+      "row": 221
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/event_data.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 221
+    },
+    "message": "Dictionary key literal `\"Emerl - Altar\"` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 221,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 18,
+      "row": 44
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/palette_colors.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 44
+    },
+    "message": "Dictionary key literal `\"Gold\"` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 44,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F601",
+    "end_location": {
+      "column": 18,
+      "row": 47
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/palette_colors.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 47
+    },
+    "message": "Dictionary key literal `\"Pink\"` repeated",
+    "name": "multi-value-repeated-key-literal",
+    "noqa_row": 47,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-value-repeated-key-literal"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 25,
+      "row": 26
+    },
+    "filename": "/Archipelago/worlds/sonic_battle/tracker.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"@Sonic\"",
+          "end_location": {
+            "column": 25,
+            "row": 26
+          },
+          "location": {
+            "column": 16,
+            "row": 26
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 16,
+      "row": 26
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 26,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  }
+]

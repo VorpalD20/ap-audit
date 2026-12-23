@@ -1,0 +1,15 @@
+{
+    "game": "Sonic Battle",
+    "stub": "sonic_battle",
+    "manifest": {
+        "minimum_ap_version": "0.6.3",
+        "world_version": "0.1.7",
+        "authors": [
+            "Happyhappyism"
+        ],
+        "version": 7,
+        "compatible_version": 7,
+        "game": "Sonic Battle",
+        "tracker": "https://github.com/Happyhappyism/sonic_battle_poptracker/releases"
+    }
+}
