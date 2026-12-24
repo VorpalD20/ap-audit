@@ -1,0 +1,37 @@
+[
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 34,
+      "row": 338
+    },
+    "filename": "/Archipelago/worlds/rogue_legacy_2/items.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"or journal_checks.\"",
+          "end_location": {
+            "column": 34,
+            "row": 338
+          },
+          "location": {
+            "column": 13,
+            "row": 338
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 13,
+      "row": 338
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 338,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  }
+]

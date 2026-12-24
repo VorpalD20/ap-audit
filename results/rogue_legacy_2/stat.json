@@ -1,0 +1,11 @@
+{
+    "game": "Rogue Legacy 2",
+    "stub": "rogue_legacy_2",
+    "manifest": {
+        "game": "Rogue Legacy 2",
+        "minimum_ap_version": "0.5.0",
+        "world_version": "1.2.0",
+        "compatible_version": 7,
+        "version": 7
+    }
+}

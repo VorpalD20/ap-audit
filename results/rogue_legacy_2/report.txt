@@ -1,0 +1,6 @@
+Final score: 92
+
+FillError: 4
+test.webhost.test_docs.TestDocs.test_has_game_info: 2
+test.webhost.test_docs.TestDocs.test_has_tutorial: 2
+f-string-missing-placeholders: 0
