@@ -1,0 +1,878 @@
+[
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 17,
+      "row": 90
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 89
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 89,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 44,
+      "row": 120
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]Game Information[/b]\"",
+          "end_location": {
+            "column": 44,
+            "row": 120
+          },
+          "location": {
+            "column": 18,
+            "row": 120
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 18,
+      "row": 120
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 120,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 33,
+      "row": 165
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]Goal[/b]\\n\"",
+          "end_location": {
+            "column": 33,
+            "row": 165
+          },
+          "location": {
+            "column": 17,
+            "row": 165
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 17,
+      "row": 165
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 165,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 45,
+      "row": 166
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Retrieve the Runner Bags!\"",
+          "end_location": {
+            "column": 45,
+            "row": 166
+          },
+          "location": {
+            "column": 17,
+            "row": 166
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 17,
+      "row": 166
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 166,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 63,
+      "row": 207
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]Begin Playing a Time Trial Level...[/b]\"",
+          "end_location": {
+            "column": 63,
+            "row": 207
+          },
+          "location": {
+            "column": 18,
+            "row": 207
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 18,
+      "row": 207
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 207,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 68,
+      "row": 221
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]This level is not included in this seed.[/b]\"",
+          "end_location": {
+            "column": 68,
+            "row": 221
+          },
+          "location": {
+            "column": 18,
+            "row": 221
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 18,
+      "row": 221
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 221,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 46,
+      "row": 396
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"assets/Faith.png\"",
+          "end_location": {
+            "column": 46,
+            "row": 396
+          },
+          "location": {
+            "column": 27,
+            "row": 396
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 27,
+      "row": 396
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 396,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 25,
+      "row": 767
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 766
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 766,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 17,
+      "row": 772
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 771
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 771,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 118,
+      "row": 964
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]This level is included in this seed and is unlocked![/b]\"",
+          "end_location": {
+            "column": 118,
+            "row": 964
+          },
+          "location": {
+            "column": 56,
+            "row": 964
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 56,
+      "row": 964
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 964,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 132,
+      "row": 966
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]This level is included in this seed but has not been unlocked yet.[/b]\"",
+          "end_location": {
+            "column": 132,
+            "row": 966
+          },
+          "location": {
+            "column": 56,
+            "row": 966
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 56,
+      "row": 966
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 966,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 34,
+      "row": 1143
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]Levels[/b]\"",
+          "end_location": {
+            "column": 34,
+            "row": 1143
+          },
+          "location": {
+            "column": 18,
+            "row": 1143
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 18,
+      "row": 1143
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 1143,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 30,
+      "row": 1209
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 1209
+    },
+    "message": "Function definition does not bind loop variable `fill_rect`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1209,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 48,
+      "row": 1209
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 1209
+    },
+    "message": "Function definition does not bind loop variable `level_image`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1209,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 30,
+      "row": 1210
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 1210
+    },
+    "message": "Function definition does not bind loop variable `fill_rect`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1210,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 49,
+      "row": 1210
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 38,
+      "row": 1210
+    },
+    "message": "Function definition does not bind loop variable `level_image`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1210,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 27,
+      "row": 1211
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 1211
+    },
+    "message": "Function definition does not bind loop variable `border`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1211,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 53,
+      "row": 1211
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 42,
+      "row": 1211
+    },
+    "message": "Function definition does not bind loop variable `level_image`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1211,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 71,
+      "row": 1211
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 60,
+      "row": 1211
+    },
+    "message": "Function definition does not bind loop variable `level_image`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1211,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 34,
+      "row": 226
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/data/rule_data.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Advanced Logic\"",
+          "end_location": {
+            "column": 34,
+            "row": 226
+          },
+          "location": {
+            "column": 17,
+            "row": 226
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 17,
+      "row": 226
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 226,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 38,
+      "row": 234
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/data/rule_data.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Advanced Logic\"",
+          "end_location": {
+            "column": 38,
+            "row": 234
+          },
+          "location": {
+            "column": 21,
+            "row": 234
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 21,
+      "row": 234
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 234,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 42,
+      "row": 240
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/data/rule_data.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Advanced Logic\"",
+          "end_location": {
+            "column": 42,
+            "row": 240
+          },
+          "location": {
+            "column": 25,
+            "row": 240
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 240
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 240,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 57
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 57
+    },
+    "message": "Local variable `item` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 57,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 58
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 58
+    },
+    "message": "Local variable `data` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 58,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 13,
+      "row": 86
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 86
+    },
+    "message": "Local variable `location` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 86,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 87
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 87
+    },
+    "message": "Local variable `data` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 87,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 13,
+      "row": 93
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 93
+    },
+    "message": "Local variable `location` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 93,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 94
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 94
+    },
+    "message": "Local variable `data` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 94,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 1021
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/game_state_manager.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 1021
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 1021,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 1039
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/game_state_manager.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 1039
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 1039,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "S112",
+    "end_location": {
+      "column": 25,
+      "row": 1040
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/game_state_manager.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 1039
+    },
+    "message": "`try`-`except`-`continue` detected, consider logging the exception",
+    "name": "try-except-continue",
+    "noqa_row": 1039,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-continue"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 1087
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/game_state_manager.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 1087
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 1087,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "S112",
+    "end_location": {
+      "column": 25,
+      "row": 1088
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/game_state_manager.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 1087
+    },
+    "message": "`try`-`except`-`continue` detected, consider logging the exception",
+    "name": "try-except-continue",
+    "noqa_row": 1087,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-continue"
+  },
+  {
+    "cell": null,
+    "code": "S112",
+    "end_location": {
+      "column": 25,
+      "row": 266
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/world.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 265
+    },
+    "message": "`try`-`except`-`continue` detected, consider logging the exception",
+    "name": "try-except-continue",
+    "noqa_row": 265,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-continue"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 82,
+      "row": 590
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/world.py",
+    "fix": null,
+    "location": {
+      "column": 81,
+      "row": 590
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 590,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 84,
+      "row": 594
+    },
+    "filename": "/Archipelago/worlds/mirrors_edge/world.py",
+    "fix": null,
+    "location": {
+      "column": 83,
+      "row": 594
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 594,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  }
+]

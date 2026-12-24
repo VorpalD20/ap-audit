@@ -1,0 +1,9 @@
+Final score: 90
+
+function-uses-loop-variable: 5
+bare-except: 3
+ambiguous-variable-name: 2
+f-string-missing-placeholders: 0
+unused-annotation: 0
+try-except-continue: 0
+try-except-pass: 0
