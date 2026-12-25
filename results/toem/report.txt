@@ -1,0 +1,3 @@
+Final score: 100
+
+hardcoded-password-string: 0
