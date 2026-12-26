@@ -142,6 +142,7 @@
   "function-call-in-default-argument": -1,
   "function-uses-loop-variable": -1,
   "get-attr-with-constant": -1,
+  "getattr-with-constant": -1,
   "hardcoded-bind-all-interfaces": -1,
   "hardcoded-password-string": 0,
   "hardcoded-sql-expression": -1,

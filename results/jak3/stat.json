@@ -1,0 +1,9 @@
+{
+    "game": "Jak 3",
+    "stub": "jak3",
+    "manifest": {
+        "game": "Jak 3",
+        "compatible_version": 7,
+        "version": 7
+    }
+}

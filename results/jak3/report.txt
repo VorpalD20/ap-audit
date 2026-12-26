@@ -1,0 +1,5 @@
+Final score: 94
+
+subprocess-without-shell-equals-true: 5
+getattr-with-constant: 1
+f-string-missing-placeholders: 0

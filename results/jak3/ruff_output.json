@@ -1,0 +1,2897 @@
+[
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 77,
+      "row": 205
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Error reading game memory! (Did the game crash?)\\n\"",
+          "end_location": {
+            "column": 77,
+            "row": 205
+          },
+          "location": {
+            "column": 24,
+            "row": 205
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 205
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 205,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 85,
+      "row": 206
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please close all open windows and reopen the Jak 3 Client \"",
+          "end_location": {
+            "column": 85,
+            "row": 206
+          },
+          "location": {
+            "column": 24,
+            "row": 206
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 206
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 206,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 59,
+      "row": 207
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"from the Archipelago Launcher.\\n\"",
+          "end_location": {
+            "column": 59,
+            "row": 207
+          },
+          "location": {
+            "column": 24,
+            "row": 207
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 207
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 207,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 110,
+      "row": 208
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"If the game and compiler do not restart automatically, please follow these steps:\\n\"",
+          "end_location": {
+            "column": 110,
+            "row": 208
+          },
+          "location": {
+            "column": 24,
+            "row": 208
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 208
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 208,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 105,
+      "row": 209
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Run the OpenGOAL Launcher, click Jak 3 > Features > Mods > ArchipelaGOAL.\\n\"",
+          "end_location": {
+            "column": 105,
+            "row": 209
+          },
+          "location": {
+            "column": 24,
+            "row": 209
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 209
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 209,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 73,
+      "row": 210
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then click Advanced > Play in Debug Mode.\\n\"",
+          "end_location": {
+            "column": 73,
+            "row": 210
+          },
+          "location": {
+            "column": 24,
+            "row": 210
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 210
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 210,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 64,
+      "row": 211
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then click Advanced > Open REPL.\\n\"",
+          "end_location": {
+            "column": 64,
+            "row": 211
+          },
+          "location": {
+            "column": 24,
+            "row": 211
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 211
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 211,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 99,
+      "row": 212
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then close and reopen the Jak 3 Client from the Archipelago Launcher.\"",
+          "end_location": {
+            "column": 99,
+            "row": 212
+          },
+          "location": {
+            "column": 24,
+            "row": 212
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 212
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 212,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 73,
+      "row": 457
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Error reading game memory! (Did the game crash?)\\n\"",
+          "end_location": {
+            "column": 73,
+            "row": 457
+          },
+          "location": {
+            "column": 20,
+            "row": 457
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 457
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 457,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 81,
+      "row": 458
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please close all open windows and reopen the Jak 3 Client \"",
+          "end_location": {
+            "column": 81,
+            "row": 458
+          },
+          "location": {
+            "column": 20,
+            "row": 458
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 458
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 458,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 55,
+      "row": 459
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"from the Archipelago Launcher.\\n\"",
+          "end_location": {
+            "column": 55,
+            "row": 459
+          },
+          "location": {
+            "column": 20,
+            "row": 459
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 459
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 459,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 106,
+      "row": 460
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"If the game and compiler do not restart automatically, please follow these steps:\\n\"",
+          "end_location": {
+            "column": 106,
+            "row": 460
+          },
+          "location": {
+            "column": 20,
+            "row": 460
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 460
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 460,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 101,
+      "row": 461
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Run the OpenGOAL Launcher, click Jak 3 > Features > Mods > ArchipelaGOAL.\\n\"",
+          "end_location": {
+            "column": 101,
+            "row": 461
+          },
+          "location": {
+            "column": 20,
+            "row": 461
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 461
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 461,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 69,
+      "row": 462
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then click Advanced > Play in Debug Mode.\\n\"",
+          "end_location": {
+            "column": 69,
+            "row": 462
+          },
+          "location": {
+            "column": 20,
+            "row": 462
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 462
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 462,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 60,
+      "row": 463
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then click Advanced > Open REPL.\\n\"",
+          "end_location": {
+            "column": 60,
+            "row": 463
+          },
+          "location": {
+            "column": 20,
+            "row": 463
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 463
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 463,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 95,
+      "row": 464
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/memory_reader.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then close and reopen the Jak 3 Client from the Archipelago Launcher.\"",
+          "end_location": {
+            "column": 95,
+            "row": 464
+          },
+          "location": {
+            "column": 20,
+            "row": 464
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 464
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 464,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 77,
+      "row": 115
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Error reading game memory! (Did the game crash?)\\n\"",
+          "end_location": {
+            "column": 77,
+            "row": 115
+          },
+          "location": {
+            "column": 24,
+            "row": 115
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 115
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 115,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 85,
+      "row": 116
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please close all open windows and reopen the Jak 3 Client \"",
+          "end_location": {
+            "column": 85,
+            "row": 116
+          },
+          "location": {
+            "column": 24,
+            "row": 116
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 116
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 116,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 59,
+      "row": 117
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"from the Archipelago Launcher.\\n\"",
+          "end_location": {
+            "column": 59,
+            "row": 117
+          },
+          "location": {
+            "column": 24,
+            "row": 117
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 117
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 117,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 110,
+      "row": 118
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"If the game and compiler do not restart automatically, please follow these steps:\\n\"",
+          "end_location": {
+            "column": 110,
+            "row": 118
+          },
+          "location": {
+            "column": 24,
+            "row": 118
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 118
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 118,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 105,
+      "row": 119
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Run the OpenGOAL Launcher, click Jak 3 > Features > Mods > ArchipelaGOAL.\\n\"",
+          "end_location": {
+            "column": 105,
+            "row": 119
+          },
+          "location": {
+            "column": 24,
+            "row": 119
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 119
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 119,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 73,
+      "row": 120
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then click Advanced > Play in Debug Mode.\\n\"",
+          "end_location": {
+            "column": 73,
+            "row": 120
+          },
+          "location": {
+            "column": 24,
+            "row": 120
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 120
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 120,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 64,
+      "row": 121
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then click Advanced > Open REPL.\\n\"",
+          "end_location": {
+            "column": 64,
+            "row": 121
+          },
+          "location": {
+            "column": 24,
+            "row": 121
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 121
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 121,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 99,
+      "row": 122
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then close and reopen the Jak 3 Client from the Archipelago Launcher.\"",
+          "end_location": {
+            "column": 99,
+            "row": 122
+          },
+          "location": {
+            "column": 24,
+            "row": 122
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 122
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 122,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 86,
+      "row": 128
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Error sending data to compiler! (Did the compiler crash?)\\n\"",
+          "end_location": {
+            "column": 86,
+            "row": 128
+          },
+          "location": {
+            "column": 24,
+            "row": 128
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 128
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 128,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 85,
+      "row": 129
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please close all open windows and reopen the Jak 3 Client \"",
+          "end_location": {
+            "column": 85,
+            "row": 129
+          },
+          "location": {
+            "column": 24,
+            "row": 129
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 129
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 129,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 59,
+      "row": 130
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"from the Archipelago Launcher.\\n\"",
+          "end_location": {
+            "column": 59,
+            "row": 130
+          },
+          "location": {
+            "column": 24,
+            "row": 130
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 130
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 130,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 110,
+      "row": 131
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"If the game and compiler do not restart automatically, please follow these steps:\\n\"",
+          "end_location": {
+            "column": 110,
+            "row": 131
+          },
+          "location": {
+            "column": 24,
+            "row": 131
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 131
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 131,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 105,
+      "row": 132
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Run the OpenGOAL Launcher, click Jak 3 > Features > Mods > ArchipelaGOAL.\\n\"",
+          "end_location": {
+            "column": 105,
+            "row": 132
+          },
+          "location": {
+            "column": 24,
+            "row": 132
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 132
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 132,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 73,
+      "row": 133
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then click Advanced > Play in Debug Mode.\\n\"",
+          "end_location": {
+            "column": 73,
+            "row": 133
+          },
+          "location": {
+            "column": 24,
+            "row": 133
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 133
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 133,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 64,
+      "row": 134
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then click Advanced > Open REPL.\\n\"",
+          "end_location": {
+            "column": 64,
+            "row": 134
+          },
+          "location": {
+            "column": 24,
+            "row": 134
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 134
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 134,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 99,
+      "row": 135
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then close and reopen the Jak 3 Client from the Archipelago Launcher.\"",
+          "end_location": {
+            "column": 99,
+            "row": 135
+          },
+          "location": {
+            "column": 24,
+            "row": 135
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 135
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 135,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 63,
+      "row": 287
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Sending info to the in-game messenger!\"",
+          "end_location": {
+            "column": 63,
+            "row": 287
+          },
+          "location": {
+            "column": 22,
+            "row": 287
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 22,
+      "row": 287
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 287,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "B009",
+    "end_location": {
+      "column": 41,
+      "row": 318
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "item_obj.item",
+          "end_location": {
+            "column": 41,
+            "row": 318
+          },
+          "location": {
+            "column": 16,
+            "row": 318
+          }
+        }
+      ],
+      "message": "Replace `getattr` with attribute access"
+    },
+    "location": {
+      "column": 16,
+      "row": 318
+    },
+    "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+    "name": "getattr-with-constant",
+    "noqa_row": 318,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/getattr-with-constant"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 55,
+      "row": 357
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Received deathlink signal!\"",
+          "end_location": {
+            "column": 55,
+            "row": 357
+          },
+          "location": {
+            "column": 26,
+            "row": 357
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 26,
+      "row": 357
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 357,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 74,
+      "row": 359
+    },
+    "filename": "/Archipelago/worlds/jak3/agents/repl_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Unable to receive deathlink signal!\"",
+          "end_location": {
+            "column": 74,
+            "row": 359
+          },
+          "location": {
+            "column": 36,
+            "row": 359
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 36,
+      "row": 359
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 359,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 98,
+      "row": 401
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please verify that OpenGOAL and ArchipelaGOAL are installed properly. \"",
+          "end_location": {
+            "column": 98,
+            "row": 401
+          },
+          "location": {
+            "column": 25,
+            "row": 401
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 401
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 401,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 74,
+      "row": 402
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"If the problem persists, follow these steps:\\n\"",
+          "end_location": {
+            "column": 74,
+            "row": 402
+          },
+          "location": {
+            "column": 25,
+            "row": 402
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 402
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 402,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 106,
+      "row": 403
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Run the OpenGOAL Launcher, click Jak 3 > Features > Mods > ArchipelaGOAL.\\n\"",
+          "end_location": {
+            "column": 106,
+            "row": 403
+          },
+          "location": {
+            "column": 25,
+            "row": 403
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 403
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 403,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 77,
+      "row": 404
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Then click Advanced > Open Game Data Folder.\\n\"",
+          "end_location": {
+            "column": 77,
+            "row": 404
+          },
+          "location": {
+            "column": 25,
+            "row": 404
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 404
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 404,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 71,
+      "row": 405
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Go up one folder, then copy this path.\\n\"",
+          "end_location": {
+            "column": 71,
+            "row": 405
+          },
+          "location": {
+            "column": 25,
+            "row": 405
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 405
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 405,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 84,
+      "row": 406
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Run the Archipelago Launcher, click Open host.yaml.\\n\"",
+          "end_location": {
+            "column": 84,
+            "row": 406
+          },
+          "location": {
+            "column": 25,
+            "row": 406
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 406
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 406,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 95,
+      "row": 407
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Set the value of 'Jak3_options > root_directory' to this path.\\n\"",
+          "end_location": {
+            "column": 95,
+            "row": 407
+          },
+          "location": {
+            "column": 25,
+            "row": 407
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 407
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 407,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 90,
+      "row": 408
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Replace all backslashes in the path with forward slashes.\\n\"",
+          "end_location": {
+            "column": 90,
+            "row": 408
+          },
+          "location": {
+            "column": 25,
+            "row": 408
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 408
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 408,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 102,
+      "row": 409
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Set the value of 'Jak3_options > auto_detect_root_directory' to false, \"",
+          "end_location": {
+            "column": 102,
+            "row": 409
+          },
+          "location": {
+            "column": 25,
+            "row": 409
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 409
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 409,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 69,
+      "row": 410
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"then save and close the host.yaml file.\\n\"",
+          "end_location": {
+            "column": 69,
+            "row": 410
+          },
+          "location": {
+            "column": 25,
+            "row": 410
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 410
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 410,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 114,
+      "row": 411
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Close all launchers, games, clients, and console windows, then restart Archipelago.\"",
+          "end_location": {
+            "column": 114,
+            "row": 411
+          },
+          "location": {
+            "column": 25,
+            "row": 411
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 25,
+      "row": 411
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 411,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 114,
+      "row": 506
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"The ArchipelaGOAL root directory contains no path. (Are you missing forward slashes?)\\n\"",
+          "end_location": {
+            "column": 114,
+            "row": 506
+          },
+          "location": {
+            "column": 24,
+            "row": 506
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 506
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 506,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 62,
+      "row": 507
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please check your host.yaml file.\\n\"",
+          "end_location": {
+            "column": 62,
+            "row": 507
+          },
+          "location": {
+            "column": 24,
+            "row": 507
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 507
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 507,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 105,
+      "row": 508
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Verify the value of 'jak3_options > root_directory' is a valid existing path, \"",
+          "end_location": {
+            "column": 105,
+            "row": 508
+          },
+          "location": {
+            "column": 24,
+            "row": 508
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 508
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 508,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 87,
+      "row": 509
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"and all backslashes have been replaced with forward slashes.\"",
+          "end_location": {
+            "column": 87,
+            "row": 509
+          },
+          "location": {
+            "column": 24,
+            "row": 509
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 24,
+      "row": 509
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 509,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 113,
+      "row": 515
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"The ArchipelaGOAL root directory does not exist, unable to locate the Game and Compiler.\\n\"",
+          "end_location": {
+            "column": 113,
+            "row": 515
+          },
+          "location": {
+            "column": 20,
+            "row": 515
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 515
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 515,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 58,
+      "row": 516
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please check your host.yaml file.\\n\"",
+          "end_location": {
+            "column": 58,
+            "row": 516
+          },
+          "location": {
+            "column": 20,
+            "row": 516
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 516
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 516,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 113,
+      "row": 517
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"If the value of 'jak3_options > auto_detect_root_directory' is true, verify that OpenGOAL \"",
+          "end_location": {
+            "column": 113,
+            "row": 517
+          },
+          "location": {
+            "column": 20,
+            "row": 517
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 517
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 517,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 47,
+      "row": 518
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"is installed properly.\\n\"",
+          "end_location": {
+            "column": 47,
+            "row": 518
+          },
+          "location": {
+            "column": 20,
+            "row": 518
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 518
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 518,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 91,
+      "row": 519
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"If it is false, check the value of 'jak3_options > root_directory'. \"",
+          "end_location": {
+            "column": 91,
+            "row": 519
+          },
+          "location": {
+            "column": 20,
+            "row": 519
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 519
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 519,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 119,
+      "row": 520
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Verify it is a valid existing path, and all backslashes have been replaced with forward slashes.\"",
+          "end_location": {
+            "column": 119,
+            "row": 520
+          },
+          "location": {
+            "column": 20,
+            "row": 520
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 520
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 520,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 102,
+      "row": 527
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"The Game and Compiler could not be found in the ArchipelaGOAL root directory.\\n\"",
+          "end_location": {
+            "column": 102,
+            "row": 527
+          },
+          "location": {
+            "column": 20,
+            "row": 527
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 527
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 527,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 58,
+      "row": 528
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please check your host.yaml file.\\n\"",
+          "end_location": {
+            "column": 58,
+            "row": 528
+          },
+          "location": {
+            "column": 20,
+            "row": 528
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 528
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 528,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 113,
+      "row": 529
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"If the value of 'jak3_options > auto_detect_root_directory' is true, verify that OpenGOAL \"",
+          "end_location": {
+            "column": 113,
+            "row": 529
+          },
+          "location": {
+            "column": 20,
+            "row": 529
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 529
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 529,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 47,
+      "row": 530
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"is installed properly.\\n\"",
+          "end_location": {
+            "column": 47,
+            "row": 530
+          },
+          "location": {
+            "column": 20,
+            "row": 530
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 530
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 530,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 91,
+      "row": 531
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"If it is false, check the value of 'jak3_options > root_directory'. \"",
+          "end_location": {
+            "column": 91,
+            "row": 531
+          },
+          "location": {
+            "column": 20,
+            "row": 531
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 531
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 531,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 119,
+      "row": 532
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Verify it is a valid existing path, and all backslashes have been replaced with forward slashes.\"",
+          "end_location": {
+            "column": 119,
+            "row": 532
+          },
+          "location": {
+            "column": 20,
+            "row": 532
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 20,
+      "row": 532
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 532,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 50,
+      "row": 552
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 552
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 552,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 50,
+      "row": 558
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": null,
+    "location": {
+      "column": 34,
+      "row": 558
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 558,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 72,
+      "row": 586
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"The iso_data folder could not be found.\\n\"",
+          "end_location": {
+            "column": 72,
+            "row": 586
+          },
+          "location": {
+            "column": 28,
+            "row": 586
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 586
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 586,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 59,
+      "row": 587
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please follow these steps:\\n\"",
+          "end_location": {
+            "column": 59,
+            "row": 587
+          },
+          "location": {
+            "column": 28,
+            "row": 587
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 587
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 587,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 110,
+      "row": 588
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Run the OpenGOAL Launcher, click Jak 3 > Advanced > Open Game Data Folder.\\n\"",
+          "end_location": {
+            "column": 110,
+            "row": 588
+          },
+          "location": {
+            "column": 28,
+            "row": 588
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 588
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 588,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 80,
+      "row": 589
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Copy the iso_data folder from this location.\\n\"",
+          "end_location": {
+            "column": 80,
+            "row": 589
+          },
+          "location": {
+            "column": 28,
+            "row": 589
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 589
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 589,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 93,
+      "row": 590
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Click Jak 3 > Features > Mods > ArchipelaGOAL > Advanced > \"",
+          "end_location": {
+            "column": 93,
+            "row": 590
+          },
+          "location": {
+            "column": 28,
+            "row": 590
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 590
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 590,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 55,
+      "row": 591
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Open Game Data Folder.\\n\"",
+          "end_location": {
+            "column": 55,
+            "row": 591
+          },
+          "location": {
+            "column": 28,
+            "row": 591
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 591
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 591,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 79,
+      "row": 592
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Paste the iso_data folder in this location.\\n\"",
+          "end_location": {
+            "column": 79,
+            "row": 592
+          },
+          "location": {
+            "column": 28,
+            "row": 592
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 592
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 592,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 96,
+      "row": 593
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Click Advanced > Compile. When this is done, click Continue.\\n\"",
+          "end_location": {
+            "column": 96,
+            "row": 593
+          },
+          "location": {
+            "column": 28,
+            "row": 593
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 593
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 593,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 119,
+      "row": 594
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   Close all launchers, games, clients, and console windows, then restart Archipelago.\\n\"",
+          "end_location": {
+            "column": 119,
+            "row": 594
+          },
+          "location": {
+            "column": 28,
+            "row": 594
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 594
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 594,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 66,
+      "row": 595
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"(See Setup Guide for more details.)\"",
+          "end_location": {
+            "column": 66,
+            "row": 595
+          },
+          "location": {
+            "column": 28,
+            "row": 595
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 595
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 595,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 49,
+      "row": 603
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": null,
+    "location": {
+      "column": 33,
+      "row": 603
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 603,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 53,
+      "row": 616
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 616
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 616,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 104,
+      "row": 618
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Your Linux installation does not have a supported terminal application.\\n\"",
+          "end_location": {
+            "column": 104,
+            "row": 618
+          },
+          "location": {
+            "column": 28,
+            "row": 618
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 28,
+      "row": 618
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 618,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 67,
+      "row": 619
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"We support the following options:\\n\"",
+          "end_location": {
+            "column": 67,
+            "row": 619
+          },
+          "location": {
+            "column": 29,
+            "row": 619
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 29,
+      "row": 619
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 619,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 56,
+      "row": 620
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   x-terminal-emulator\\n\"",
+          "end_location": {
+            "column": 56,
+            "row": 620
+          },
+          "location": {
+            "column": 29,
+            "row": 620
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 29,
+      "row": 620
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 620,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 51,
+      "row": 621
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   gnome-terminal\\n\"",
+          "end_location": {
+            "column": 51,
+            "row": 621
+          },
+          "location": {
+            "column": 29,
+            "row": 621
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 29,
+      "row": 621
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 621,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 44,
+      "row": 622
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   konsole\\n\"",
+          "end_location": {
+            "column": 44,
+            "row": 622
+          },
+          "location": {
+            "column": 29,
+            "row": 622
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 29,
+      "row": 622
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 622,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 42,
+      "row": 623
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"   xterm\\n\"",
+          "end_location": {
+            "column": 42,
+            "row": 623
+          },
+          "location": {
+            "column": 29,
+            "row": 623
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 29,
+      "row": 623
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 623,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 74,
+      "row": 624
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Please install one of these and try again.\"",
+          "end_location": {
+            "column": 74,
+            "row": 624
+          },
+          "location": {
+            "column": 29,
+            "row": 624
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 29,
+      "row": 624
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 624,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 49,
+      "row": 630
+    },
+    "filename": "/Archipelago/worlds/jak3/client.py",
+    "fix": null,
+    "location": {
+      "column": 33,
+      "row": 630
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 630,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  }
+]
