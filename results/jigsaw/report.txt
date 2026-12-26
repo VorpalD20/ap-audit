@@ -1,0 +1,4 @@
+Final score: 99
+
+none-comparison: 1
+hardcoded-password-string: 0

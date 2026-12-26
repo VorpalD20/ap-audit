@@ -215,6 +215,10 @@
   "last_checked": "2026-11-04T04:31:13.238138",
   "last_version": "14.post4"
  },
+ "jigsaw": {
+  "last_checked": "2026-12-26T14:04:37.615167",
+  "last_version": "0.10.0"
+ },
  "katana_zero": {
   "last_checked": "2026-11-04T16:08:32.492894",
   "last_version": "0.1.0"
