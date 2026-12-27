@@ -1,0 +1,30 @@
+[
+  {
+    "code": "E711",
+    "name": "none-comparison",
+    "count": 5,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "B011",
+    "name": "assert-false",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "F811",
+    "name": "redefined-while-unused",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "E712",
+    "name": "true-false-comparison",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]

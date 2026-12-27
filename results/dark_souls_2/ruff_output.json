@@ -1,0 +1,266 @@
+[
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 41,
+      "row": 83
+    },
+    "filename": "/Archipelago/worlds/dark_souls_2/__init__.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "location_data.address is not None",
+          "end_location": {
+            "column": 41,
+            "row": 83
+          },
+          "location": {
+            "column": 12,
+            "row": 83
+          }
+        }
+      ],
+      "message": "Replace with `cond is not None`"
+    },
+    "location": {
+      "column": 37,
+      "row": 83
+    },
+    "message": "Comparison to `None` should be `cond is not None`",
+    "name": "none-comparison",
+    "noqa_row": 83,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 40,
+      "row": 232
+    },
+    "filename": "/Archipelago/worlds/dark_souls_2/__init__.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "location.address is not None",
+          "end_location": {
+            "column": 40,
+            "row": 232
+          },
+          "location": {
+            "column": 16,
+            "row": 232
+          }
+        }
+      ],
+      "message": "Replace with `cond is not None`"
+    },
+    "location": {
+      "column": 36,
+      "row": 232
+    },
+    "message": "Comparison to `None` should be `cond is not None`",
+    "name": "none-comparison",
+    "noqa_row": 232,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 57,
+      "row": 235
+    },
+    "filename": "/Archipelago/worlds/dark_souls_2/__init__.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not item.data.bundle",
+          "end_location": {
+            "column": 57,
+            "row": 235
+          },
+          "location": {
+            "column": 32,
+            "row": 235
+          }
+        }
+      ],
+      "message": "Replace with `not item.data.bundle`"
+    },
+    "location": {
+      "column": 32,
+      "row": 235
+    },
+    "message": "Avoid equality comparisons to `False`; use `not item.data.bundle:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 235,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 36,
+      "row": 54
+    },
+    "filename": "/Archipelago/worlds/dark_souls_2/locations.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "self.address is None",
+          "end_location": {
+            "column": 36,
+            "row": 54
+          },
+          "location": {
+            "column": 16,
+            "row": 54
+          }
+        }
+      ],
+      "message": "Replace with `cond is None`"
+    },
+    "location": {
+      "column": 32,
+      "row": 54
+    },
+    "message": "Comparison to `None` should be `cond is None`",
+    "name": "none-comparison",
+    "noqa_row": 54,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 31,
+      "row": 57
+    },
+    "filename": "/Archipelago/worlds/dark_souls_2/locations.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "self.ds2_id is None",
+          "end_location": {
+            "column": 31,
+            "row": 57
+          },
+          "location": {
+            "column": 12,
+            "row": 57
+          }
+        }
+      ],
+      "message": "Replace with `cond is None`"
+    },
+    "location": {
+      "column": 27,
+      "row": 57
+    },
+    "message": "Comparison to `None` should be `cond is None`",
+    "name": "none-comparison",
+    "noqa_row": 57,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  },
+  {
+    "cell": null,
+    "code": "F811",
+    "end_location": {
+      "column": 23,
+      "row": 144
+    },
+    "filename": "/Archipelago/worlds/dark_souls_2/options.py",
+    "fix": null,
+    "location": {
+      "column": 7,
+      "row": 144
+    },
+    "message": "Redefinition of unused `ExcludeLocations` from line 3: `ExcludeLocations` redefined here",
+    "name": "redefined-while-unused",
+    "noqa_row": 144,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/redefined-while-unused"
+  },
+  {
+    "cell": null,
+    "code": "B011",
+    "end_location": {
+      "column": 21,
+      "row": 39
+    },
+    "filename": "/Archipelago/worlds/dark_souls_2/rules.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "raise AssertionError(f\"RuleData rule is invalid type {type(self.rule)}\")",
+          "end_location": {
+            "column": 73,
+            "row": 39
+          },
+          "location": {
+            "column": 9,
+            "row": 39
+          }
+        }
+      ],
+      "message": "Replace `assert False`"
+    },
+    "location": {
+      "column": 16,
+      "row": 39
+    },
+    "message": "Do not `assert False` (`python -O` removes these calls), raise `AssertionError()`",
+    "name": "assert-false",
+    "noqa_row": 39,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/assert-false"
+  },
+  {
+    "cell": null,
+    "code": "E711",
+    "end_location": {
+      "column": 34,
+      "row": 22
+    },
+    "filename": "/Archipelago/worlds/dark_souls_2/utils/convert_locations.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "current_region is not None",
+          "end_location": {
+            "column": 34,
+            "row": 22
+          },
+          "location": {
+            "column": 12,
+            "row": 22
+          }
+        }
+      ],
+      "message": "Replace with `cond is not None`"
+    },
+    "location": {
+      "column": 30,
+      "row": 22
+    },
+    "message": "Comparison to `None` should be `cond is not None`",
+    "name": "none-comparison",
+    "noqa_row": 22,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/none-comparison"
+  }
+]

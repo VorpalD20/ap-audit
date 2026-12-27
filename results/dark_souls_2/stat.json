@@ -1,0 +1,13 @@
+{
+    "game": "Dark Souls II",
+    "stub": "dark_souls_2",
+    "manifest": {
+        "game": "Dark Souls II",
+        "minimum_ap_version": "0.6.4",
+        "authors": [
+            "WildBunnie"
+        ],
+        "compatible_version": 7,
+        "version": 7
+    }
+}

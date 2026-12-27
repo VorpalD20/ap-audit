@@ -1,0 +1,6 @@
+Final score: 92
+
+none-comparison: 5
+assert-false: 1
+redefined-while-unused: 1
+true-false-comparison: 1
