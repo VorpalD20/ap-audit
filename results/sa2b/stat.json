@@ -1,0 +1,15 @@
+{
+    "game": "Sonic Adventure 2 Battle",
+    "stub": "sa2b",
+    "manifest": {
+        "game": "Sonic Adventure 2 Battle",
+        "authors": [
+            "PoryGone",
+            "RaspberrySpaceJam"
+        ],
+        "minimum_ap_version": "0.6.3",
+        "world_version": "2.4.6",
+        "compatible_version": 7,
+        "version": 7
+    }
+}

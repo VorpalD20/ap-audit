@@ -1,0 +1,9 @@
+Final score: 90
+
+possibly-undefined-name-with-star-import: 5
+star-import: 2
+multi-value-repeated-key-literal: 1
+none-comparison: 1
+static-key-dict-comprehension: 1
+useless-semicolon: 0
+hardcoded-password-string: 0

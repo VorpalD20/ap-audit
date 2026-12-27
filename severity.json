@@ -169,6 +169,7 @@
   "star-import": -1,
   "start-process-with-no-shell": -1,
   "start-process-with-partial-path": -1,
+  "static-key-dict-comprehension": -1,
   "strip-with-multi-characters": -1,
   "subprocess-popen-with-shell-equals-true": -1,
   "subprocess-without-shell-equals-true": -1,
