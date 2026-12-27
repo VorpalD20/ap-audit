@@ -1,0 +1,16 @@
+{
+    "game": "YARGRockBand3",
+    "stub": "YARGGreenDayRockBand",
+    "manifest": {
+        "game": "YARGRockBand3",
+        "authors": [
+            "Energymaster22",
+            "thedrummonger",
+            "GirlWithoutAFairy"
+        ],
+        "minimum_ap_version": "0.6.7",
+        "world_version": "26.10.03",
+        "compatible_version": 7,
+        "version": 7
+    }
+}

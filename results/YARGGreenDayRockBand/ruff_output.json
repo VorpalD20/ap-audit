@@ -1,0 +1,855 @@
+[
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 22,
+      "row": 46
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/items.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not longnames",
+          "end_location": {
+            "column": 22,
+            "row": 46
+          },
+          "location": {
+            "column": 4,
+            "row": 46
+          }
+        }
+      ],
+      "message": "Replace with `not longnames`"
+    },
+    "location": {
+      "column": 4,
+      "row": 46
+    },
+    "message": "Avoid equality comparisons to `False`; use `not longnames:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 46,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 21,
+      "row": 51
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/items.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "longnames",
+          "end_location": {
+            "column": 21,
+            "row": 51
+          },
+          "location": {
+            "column": 4,
+            "row": 51
+          }
+        }
+      ],
+      "message": "Replace with `longnames`"
+    },
+    "location": {
+      "column": 4,
+      "row": 51
+    },
+    "message": "Avoid equality comparisons to `True`; use `longnames:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 51,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 63,
+      "row": 106
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 106
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 106,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 61,
+      "row": 109
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 109
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 109,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 60,
+      "row": 112
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 112
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 112,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 61,
+      "row": 115
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 115
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 115,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 62,
+      "row": 118
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 118
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 118,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 61,
+      "row": 121
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 121
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 121,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 63,
+      "row": 124
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 124
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 124,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 63,
+      "row": 127
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 127
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 127,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 67,
+      "row": 144
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 144
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 144,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 65,
+      "row": 147
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 147
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 147,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 64,
+      "row": 150
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 150
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 150,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 65,
+      "row": 153
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 153
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 153,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 66,
+      "row": 156
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 156
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 156,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 65,
+      "row": 159
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 159
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 159,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 67,
+      "row": 162
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 162
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 162,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 67,
+      "row": 165
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 165
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 165,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 43,
+      "row": 167
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not compatiblesong",
+          "end_location": {
+            "column": 43,
+            "row": 167
+          },
+          "location": {
+            "column": 20,
+            "row": 167
+          }
+        }
+      ],
+      "message": "Replace with `not compatiblesong`"
+    },
+    "location": {
+      "column": 20,
+      "row": 167
+    },
+    "message": "Avoid equality comparisons to `False`; use `not compatiblesong:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 167,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 48,
+      "row": 196
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not combosuccess",
+          "end_location": {
+            "column": 48,
+            "row": 196
+          },
+          "location": {
+            "column": 27,
+            "row": 196
+          }
+        }
+      ],
+      "message": "Replace with `not combosuccess`"
+    },
+    "location": {
+      "column": 27,
+      "row": 196
+    },
+    "message": "Avoid equality comparisons to `False`; use `not combosuccess:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 196,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 90,
+      "row": 208
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 208
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 208,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 88,
+      "row": 213
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 213
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 213,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 87,
+      "row": 218
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 218
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 218,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 88,
+      "row": 223
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 223
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 223,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 89,
+      "row": 228
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 228
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 228,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 88,
+      "row": 233
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 233
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 233,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 90,
+      "row": 238
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 238
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 238,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 90,
+      "row": 243
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 243
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 243,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 44,
+      "row": 255
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not combosuccess",
+          "end_location": {
+            "column": 44,
+            "row": 255
+          },
+          "location": {
+            "column": 23,
+            "row": 255
+          }
+        }
+      ],
+      "message": "Replace with `not combosuccess`"
+    },
+    "location": {
+      "column": 23,
+      "row": 255
+    },
+    "message": "Avoid equality comparisons to `False`; use `not combosuccess:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 255,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 67,
+      "row": 264
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 264
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 264,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 65,
+      "row": 268
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 268
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 268,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 64,
+      "row": 272
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 272
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 272,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 65,
+      "row": 276
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 276
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 276,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 66,
+      "row": 280
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 280
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 280,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 65,
+      "row": 284
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 284
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 284,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 67,
+      "row": 288
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 288
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 288,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E721",
+    "end_location": {
+      "column": 67,
+      "row": 292
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/world.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 292
+    },
+    "message": "Use `is` and `is not` for type comparisons, or `isinstance()` for isinstance checks",
+    "name": "type-comparison",
+    "noqa_row": 292,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/type-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 26,
+      "row": 46
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/yarghelpers.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not longnames",
+          "end_location": {
+            "column": 26,
+            "row": 46
+          },
+          "location": {
+            "column": 8,
+            "row": 46
+          }
+        }
+      ],
+      "message": "Replace with `not longnames`"
+    },
+    "location": {
+      "column": 8,
+      "row": 46
+    },
+    "message": "Avoid equality comparisons to `False`; use `not longnames:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 46,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 25,
+      "row": 49
+    },
+    "filename": "/Archipelago/worlds/YARGGreenDayRockBand/yarghelpers.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "longnames",
+          "end_location": {
+            "column": 25,
+            "row": 49
+          },
+          "location": {
+            "column": 8,
+            "row": 49
+          }
+        }
+      ],
+      "message": "Replace with `longnames`"
+    },
+    "location": {
+      "column": 8,
+      "row": 49
+    },
+    "message": "Avoid equality comparisons to `True`; use `longnames:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 49,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  }
+]
