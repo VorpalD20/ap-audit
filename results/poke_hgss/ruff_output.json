@@ -1,0 +1,151 @@
+[
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 19,
+      "row": 17
+    },
+    "filename": "/Archipelago/worlds/poke_hgss/__init__.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 17
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 17,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 18,
+      "row": 83
+    },
+    "filename": "/Archipelago/worlds/poke_hgss/apnds/lz.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 83
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 83,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 14,
+      "row": 215
+    },
+    "filename": "/Archipelago/worlds/poke_hgss/apnds/lz.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 215
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 215,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 18,
+      "row": 39
+    },
+    "filename": "/Archipelago/worlds/poke_hgss/apnds/narc.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 39
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 39,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 18,
+      "row": 997
+    },
+    "filename": "/Archipelago/worlds/poke_hgss/apnds/rom.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 997
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 997,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 68,
+      "row": 1213
+    },
+    "filename": "/Archipelago/worlds/poke_hgss/apnds/rom.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"fill_with has length greater than 1\"",
+          "end_location": {
+            "column": 68,
+            "row": 1213
+          },
+          "location": {
+            "column": 30,
+            "row": 1213
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 30,
+      "row": 1213
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 1213,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "S603",
+    "end_location": {
+      "column": 36,
+      "row": 98
+    },
+    "filename": "/Archipelago/worlds/poke_hgss/patch_gen.py",
+    "fix": null,
+    "location": {
+      "column": 22,
+      "row": 98
+    },
+    "message": "`subprocess` call: check for execution of untrusted input",
+    "name": "subprocess-without-shell-equals-true",
+    "noqa_row": 98,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-without-shell-equals-true"
+  }
+]

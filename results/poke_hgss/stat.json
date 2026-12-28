@@ -1,0 +1,13 @@
+{
+    "game": "Pokemon HGSS Singe",
+    "stub": "poke_hgss",
+    "manifest": {
+        "game": "Pokemon HGSS Singe",
+        "world_version": "0.12.0",
+        "authors": [
+            "Olivier"
+        ],
+        "minimum_ap_version": "0.6.7",
+        "compatible_version": 7
+    }
+}
