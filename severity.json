@@ -122,6 +122,7 @@
   "argument of type 'NoneType' is not iterable": -1,
   "compared against an int that could never be equal. Goal(Defeat Giganto) == 2": -1,
   "compared against an int that could never be equal. Goal(Defeat Wyvern) == 2": -1,
+  "empty range in randrange(0, 0)": -1,
   "hud_color must be original or a six-digit RGB color": -1,
   "list index out of range": -1
  },

@@ -1,0 +1,7 @@
+Final score: 47
+
+list index out of range: 39
+undefined-name: 10
+true-false-comparison: 2
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
+empty range in randrange(0, 0): 1

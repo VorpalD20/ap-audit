@@ -1,0 +1,16 @@
+[
+  {
+    "code": "E712",
+    "name": "true-false-comparison",
+    "count": 2,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "F821",
+    "name": "undefined-name",
+    "count": 2,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]

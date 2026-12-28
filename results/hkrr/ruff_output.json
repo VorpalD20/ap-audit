@@ -1,0 +1,110 @@
+[
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 158,
+      "row": 172
+    },
+    "filename": "/Archipelago/worlds/hkrr/HelloKittyClient.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "not ctx.currstagecoins",
+          "end_location": {
+            "column": 158,
+            "row": 172
+          },
+          "location": {
+            "column": 131,
+            "row": 172
+          }
+        }
+      ],
+      "message": "Replace with `not ctx.currstagecoins`"
+    },
+    "location": {
+      "column": 131,
+      "row": 172
+    },
+    "message": "Avoid equality comparisons to `False`; use `not ctx.currstagecoins:` for false checks",
+    "name": "true-false-comparison",
+    "noqa_row": 172,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "E712",
+    "end_location": {
+      "column": 62,
+      "row": 206
+    },
+    "filename": "/Archipelago/worlds/hkrr/HelloKittyClient.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "ctx.currstagecoins",
+          "end_location": {
+            "column": 62,
+            "row": 206
+          },
+          "location": {
+            "column": 36,
+            "row": 206
+          }
+        }
+      ],
+      "message": "Replace with `ctx.currstagecoins`"
+    },
+    "location": {
+      "column": 36,
+      "row": 206
+    },
+    "message": "Avoid equality comparisons to `True`; use `ctx.currstagecoins:` for truth checks",
+    "name": "true-false-comparison",
+    "noqa_row": 206,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/true-false-comparison"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 30,
+      "row": 60
+    },
+    "filename": "/Archipelago/worlds/hkrr/world.py",
+    "fix": null,
+    "location": {
+      "column": 22,
+      "row": 60
+    },
+    "message": "Undefined name `Optional`",
+    "name": "undefined-name",
+    "noqa_row": 60,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  },
+  {
+    "cell": null,
+    "code": "F821",
+    "end_location": {
+      "column": 37,
+      "row": 60
+    },
+    "filename": "/Archipelago/worlds/hkrr/world.py",
+    "fix": null,
+    "location": {
+      "column": 31,
+      "row": 60
+    },
+    "message": "Undefined name `Option`",
+    "name": "undefined-name",
+    "noqa_row": 60,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undefined-name"
+  }
+]
