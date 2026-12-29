@@ -1,0 +1,7 @@
+Final score: 44
+
+ruff_stats.json failed to load: 50
+test.webhost.test_docs.TestDocs.test_has_game_info: 2
+test.webhost.test_docs.TestDocs.test_has_tutorial: 2
+test.general.test_items.ItemsTest{game='Prisma Road'}.test_create_item: 1
+test.general.test_items.ItemsTest{game='Prisma Road'}.test_item_links: 1

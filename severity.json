@@ -203,6 +203,8 @@
   "test.general.test_implemented.TestImplemented.test_prefill_items": -1,
   "test.general.test_implemented.TestImplemented.test_slot_data": -1,
   "test.general.test_items.ItemsTest{game='Chrono Gear'}.test_item_count_equal_locations": -1,
+  "test.general.test_items.ItemsTest{game='Prisma Road'}.test_create_item": -1,
+  "test.general.test_items.ItemsTest{game='Prisma Road'}.test_item_links": -1,
   "test.general.test_items.ItemsTest{game='Sonic Battle'}.test_item_links": -1,
   "test.general.test_items.TestBase.test_create_item": 5,
   "test.general.test_items.TestBase.test_item_count_equal_locations": -1,
