@@ -1,0 +1,37 @@
+Final score: -13
+
+<class 'AttributeError'>: 50
+undefined-name: 15
+test.general.test_reachability.TestBase.test_default_all_state_can_reach_everything: 10
+possibly-undefined-name-with-star-import: 5
+star-import: 5
+raise-without-from-inside-except: 2
+assert-false: 1
+bare-except: 1
+jinja2-autoescape-false: 1
+multiple-imports-on-one-line: 1
+redefined-while-unused: 1
+suspicious-pickle-usage: 1
+test.general.test_entrances.TestBase.test_all_state_before_connect_entrances: 1
+test.general.test_entrances.TestBase.test_entrance_connection_steps: 1
+test.general.test_ids.TestIDs.test_postgen_datapackage: 1
+test.general.test_implemented.TestImplemented.test_explicit_indirect_conditions_spheres: 1
+test.general.test_implemented.TestImplemented.test_prefill_items: 1
+test.general.test_implemented.TestImplemented.test_slot_data: 1
+test.general.test_items.ItemsTest{game='UZDoom'}.test_create_item: 1
+test.general.test_items.ItemsTest{game='UZDoom'}.test_item_count_equal_locations: 1
+test.general.test_items.ItemsTest{game='UZDoom'}.test_item_links: 1
+test.general.test_items.ItemsTest{game='UZDoom'}.test_itempool_not_modified: 1
+test.general.test_items.ItemsTest{game='UZDoom'}.test_items_in_datapackage: 1
+test.general.test_items.ItemsTest{game='UZDoom'}.test_locality_not_modified: 1
+test.general.test_locations.TestBase.test_create_duplicate_locations: 1
+test.general.test_locations.TestBase.test_location_creation_steps: 1
+test.general.test_locations.TestBase.test_locations_in_datapackage: 1
+test.general.test_memory.TestWorldMemory.test_leak: 1
+test.general.test_packages.TestPackages.test_packages_have_init: 1
+test.general.test_reachability.TestBase.test_default_empty_state_can_reach_something: 1
+test.general.test_state.TestBase.test_all_state_is_available: 1
+test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='UZDoom'}.test_two_player_single_game_fills: 1
+f-string-missing-placeholders: 0
+hardcoded-password-string: 0
+try-except-pass: 0

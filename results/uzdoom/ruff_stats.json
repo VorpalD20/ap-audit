@@ -1,0 +1,93 @@
+[
+  {
+    "code": "F405",
+    "name": "possibly-undefined-name-with-star-import",
+    "count": 34,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "F403",
+    "name": "star-import",
+    "count": 8,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "F541",
+    "name": "f-string-missing-placeholders",
+    "count": 3,
+    "fixable": true,
+    "fixable_count": 3
+  },
+  {
+    "code": "F821",
+    "name": "undefined-name",
+    "count": 3,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "S105",
+    "name": "hardcoded-password-string",
+    "count": 2,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "B904",
+    "name": "raise-without-from-inside-except",
+    "count": 2,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "B011",
+    "name": "assert-false",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "E722",
+    "name": "bare-except",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "S701",
+    "name": "jinja2-autoescape-false",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "E401",
+    "name": "multiple-imports-on-one-line",
+    "count": 1,
+    "fixable": true,
+    "fixable_count": 1
+  },
+  {
+    "code": "F811",
+    "name": "redefined-while-unused",
+    "count": 1,
+    "fixable": true,
+    "fixable_count": 1
+  },
+  {
+    "code": "S301",
+    "name": "suspicious-pickle-usage",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  },
+  {
+    "code": "S110",
+    "name": "try-except-pass",
+    "count": 1,
+    "fixable": false,
+    "fixable_count": 0
+  }
+]
