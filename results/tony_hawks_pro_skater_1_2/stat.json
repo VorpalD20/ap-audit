@@ -1,0 +1,16 @@
+{
+    "game": "Tony Hawk's Pro Skater 1 + 2",
+    "stub": "tony_hawks_pro_skater_1_2",
+    "manifest": {
+        "authors": [
+            "SerpentAI"
+        ],
+        "compatible_version": 7,
+        "flags": [],
+        "game": "Tony Hawk's Pro Skater 1 + 2",
+        "idgb_id": 133887,
+        "minimum_ap_version": "0.6.7",
+        "version": 7,
+        "world_version": "1.2.0"
+    }
+}

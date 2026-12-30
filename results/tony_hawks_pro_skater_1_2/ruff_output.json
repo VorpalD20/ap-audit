@@ -1,0 +1,976 @@
+[
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 17,
+      "row": 92
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 91
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 91,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 44,
+      "row": 162
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]Game Information[/b]\"",
+          "end_location": {
+            "column": 44,
+            "row": 162
+          },
+          "location": {
+            "column": 18,
+            "row": 162
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 18,
+      "row": 162
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 162,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 33,
+      "row": 207
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]Goal[/b]\\n\"",
+          "end_location": {
+            "column": 33,
+            "row": 207
+          },
+          "location": {
+            "column": 17,
+            "row": 207
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 17,
+      "row": 207
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 207,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 46,
+      "row": 208
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"Retrieve the Secret Tapes!\"",
+          "end_location": {
+            "column": 46,
+            "row": 208
+          },
+          "location": {
+            "column": 17,
+            "row": 208
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 17,
+      "row": 208
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 208,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 72,
+      "row": 249
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]Begin Playing a Ranked & Free Skate Level...[/b]\"",
+          "end_location": {
+            "column": 72,
+            "row": 249
+          },
+          "location": {
+            "column": 18,
+            "row": 249
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 18,
+      "row": 249
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 249,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 68,
+      "row": 263
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]This level is not included in this seed.[/b]\"",
+          "end_location": {
+            "column": 68,
+            "row": 263
+          },
+          "location": {
+            "column": 18,
+            "row": 263
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 18,
+      "row": 263
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 263,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 25,
+      "row": 1221
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 17,
+      "row": 1220
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 1220,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "S110",
+    "end_location": {
+      "column": 17,
+      "row": 1226
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 1225
+    },
+    "message": "`try`-`except`-`pass` detected, consider logging the exception",
+    "name": "try-except-pass",
+    "noqa_row": 1225,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-pass"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 155,
+      "row": 1387
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]This level is included in this seed, is unlocked and the skater is available to play.[/b]\"",
+          "end_location": {
+            "column": 155,
+            "row": 1387
+          },
+          "location": {
+            "column": 60,
+            "row": 1387
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 60,
+      "row": 1387
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 1387,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 159,
+      "row": 1389
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]This level is included in this seed, is unlocked, but the skater is not available to play[/b]\"",
+          "end_location": {
+            "column": 159,
+            "row": 1389
+          },
+          "location": {
+            "column": 60,
+            "row": 1389
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 60,
+      "row": 1389
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 1389,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 132,
+      "row": 1391
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]This level is included in this seed but has not been unlocked yet.[/b]\"",
+          "end_location": {
+            "column": 132,
+            "row": 1391
+          },
+          "location": {
+            "column": 56,
+            "row": 1391
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 56,
+      "row": 1391
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 1391,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 102,
+      "row": 1501
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]This level is not included in this seed.[/b]\"",
+          "end_location": {
+            "column": 102,
+            "row": 1501
+          },
+          "location": {
+            "column": 52,
+            "row": 1501
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 52,
+      "row": 1501
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 1501,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 35,
+      "row": 1782
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]Skaters[/b]\"",
+          "end_location": {
+            "column": 35,
+            "row": 1782
+          },
+          "location": {
+            "column": 18,
+            "row": 1782
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 18,
+      "row": 1782
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 1782,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 34,
+      "row": 1874
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"[b]Levels[/b]\"",
+          "end_location": {
+            "column": 34,
+            "row": 1874
+          },
+          "location": {
+            "column": 18,
+            "row": 1874
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 18,
+      "row": 1874
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 1874,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 30,
+      "row": 1940
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 1940
+    },
+    "message": "Function definition does not bind loop variable `fill_rect`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1940,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 48,
+      "row": 1940
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 37,
+      "row": 1940
+    },
+    "message": "Function definition does not bind loop variable `level_image`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1940,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 30,
+      "row": 1941
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 1941
+    },
+    "message": "Function definition does not bind loop variable `fill_rect`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1941,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 49,
+      "row": 1941
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 38,
+      "row": 1941
+    },
+    "message": "Function definition does not bind loop variable `level_image`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1941,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 27,
+      "row": 1942
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 1942
+    },
+    "message": "Function definition does not bind loop variable `border`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1942,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 53,
+      "row": 1942
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 42,
+      "row": 1942
+    },
+    "message": "Function definition does not bind loop variable `level_image`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1942,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "B023",
+    "end_location": {
+      "column": 71,
+      "row": 1942
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/client_gui/client_gui_layouts.py",
+    "fix": null,
+    "location": {
+      "column": 60,
+      "row": 1942
+    },
+    "message": "Function definition does not bind loop variable `level_image`",
+    "name": "function-uses-loop-variable",
+    "noqa_row": 1942,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/function-uses-loop-variable"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 60
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 60
+    },
+    "message": "Local variable `item` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 60,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 61
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 61
+    },
+    "message": "Local variable `data` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 61,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 13,
+      "row": 89
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 89
+    },
+    "message": "Local variable `location` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 89,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 90
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 90
+    },
+    "message": "Local variable `data` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 90,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 13,
+      "row": 96
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 96
+    },
+    "message": "Local variable `location` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 96,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 9,
+      "row": 97
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/data_funcs.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 97
+    },
+    "message": "Local variable `data` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 97,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 50,
+      "row": 341
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/enums.py",
+    "fix": null,
+    "location": {
+      "column": 28,
+      "row": 341
+    },
+    "message": "Possible hardcoded password assigned to: \"SECRET_TAPE_LOCATION\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 341,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 62,
+      "row": 660
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/enums.py",
+    "fix": null,
+    "location": {
+      "column": 33,
+      "row": 660
+    },
+    "message": "Possible hardcoded password assigned to: \"DT_SECRET_TUNNEL_ENTRANCE\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 660,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 44,
+      "row": 892
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/enums.py",
+    "fix": null,
+    "location": {
+      "column": 24,
+      "row": 892
+    },
+    "message": "Possible hardcoded password assigned to: \"SC_HALL_PASS_GAP\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 892,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 60,
+      "row": 1005
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/enums.py",
+    "fix": null,
+    "location": {
+      "column": 32,
+      "row": 1005
+    },
+    "message": "Possible hardcoded password assigned to: \"SKS_RAIL_SECRET_AREA_KEY\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 1005,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 58,
+      "row": 1013
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/enums.py",
+    "fix": null,
+    "location": {
+      "column": 31,
+      "row": 1013
+    },
+    "message": "Possible hardcoded password assigned to: \"SKS_VAN_SECRET_AREA_KEY\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 1013,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "S105",
+    "end_location": {
+      "column": 40,
+      "row": 1109
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/enums.py",
+    "fix": null,
+    "location": {
+      "column": 22,
+      "row": 1109
+    },
+    "message": "Possible hardcoded password assigned to: \"WH_SECRET_ROOM\"",
+    "name": "hardcoded-password-string",
+    "noqa_row": 1109,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/hardcoded-password-string"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 15,
+      "row": 1266
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/game_state_manager.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 1266
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 1266,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 19,
+      "row": 1277
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/game_state_manager.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 1277
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 1277,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "S112",
+    "end_location": {
+      "column": 25,
+      "row": 1278
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/game_state_manager.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 1277
+    },
+    "message": "`try`-`except`-`continue` detected, consider logging the exception",
+    "name": "try-except-continue",
+    "noqa_row": 1277,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-continue"
+  },
+  {
+    "cell": null,
+    "code": "E722",
+    "end_location": {
+      "column": 27,
+      "row": 1384
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/game_state_manager.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 1384
+    },
+    "message": "Do not use bare `except`",
+    "name": "bare-except",
+    "noqa_row": 1384,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/bare-except"
+  },
+  {
+    "cell": null,
+    "code": "S112",
+    "end_location": {
+      "column": 33,
+      "row": 1385
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/game_state_manager.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 1384
+    },
+    "message": "`try`-`except`-`continue` detected, consider logging the exception",
+    "name": "try-except-continue",
+    "noqa_row": 1384,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-continue"
+  },
+  {
+    "cell": null,
+    "code": "S112",
+    "end_location": {
+      "column": 25,
+      "row": 427
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/world.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 426
+    },
+    "message": "`try`-`except`-`continue` detected, consider logging the exception",
+    "name": "try-except-continue",
+    "noqa_row": 426,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/try-except-continue"
+  },
+  {
+    "cell": null,
+    "code": "F842",
+    "end_location": {
+      "column": 29,
+      "row": 866
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/world.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 866
+    },
+    "message": "Local variable `starting_trick_types` is annotated but never used",
+    "name": "unused-annotation",
+    "noqa_row": 866,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-annotation"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 78,
+      "row": 923
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/world.py",
+    "fix": null,
+    "location": {
+      "column": 77,
+      "row": 923
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 923,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  },
+  {
+    "cell": null,
+    "code": "E741",
+    "end_location": {
+      "column": 80,
+      "row": 927
+    },
+    "filename": "/Archipelago/worlds/tony_hawks_pro_skater_1_2/world.py",
+    "fix": null,
+    "location": {
+      "column": 79,
+      "row": 927
+    },
+    "message": "Ambiguous variable name: `l`",
+    "name": "ambiguous-variable-name",
+    "noqa_row": 927,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/ambiguous-variable-name"
+  }
+]
