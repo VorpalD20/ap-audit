@@ -439,6 +439,10 @@
   "last_checked": "2026-11-26T09:12:39.430956",
   "last_version": "0.11.6"
  },
+ "slowrelease": {
+  "last_checked": "2026-12-31T07:44:05.089732",
+  "last_version": "0.4.1"
+ },
  "smash64": {
   "last_checked": "2026-11-13T07:39:28.102176",
   "last_version": "0.1.0.post5"
