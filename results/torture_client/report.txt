@@ -1,0 +1,6 @@
+Final score: 97
+
+test.general.test_implemented.TestImplemented.test_completion_condition: 1
+test.webhost.test_docs.TestDocs.test_has_game_info: 1
+test.webhost.test_docs.TestDocs.test_has_tutorial: 1
+f-string-missing-placeholders: 0

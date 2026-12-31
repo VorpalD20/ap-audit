@@ -1,0 +1,13 @@
+{
+    "game": "Torture Client",
+    "stub": "torture_client",
+    "manifest": {
+        "game": "Torture Client",
+        "world_version": "0.0.4",
+        "authors": [
+            "ElectroStarz"
+        ],
+        "compatible_version": 7,
+        "version": 7
+    }
+}

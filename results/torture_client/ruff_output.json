@@ -1,0 +1,37 @@
+[
+  {
+    "cell": null,
+    "code": "F541",
+    "end_location": {
+      "column": 59,
+      "row": 838
+    },
+    "filename": "/Archipelago/worlds/torture_client/torture_admin/admin_client.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "\"DataPackage not loaded.\"",
+          "end_location": {
+            "column": 59,
+            "row": 838
+          },
+          "location": {
+            "column": 33,
+            "row": 838
+          }
+        }
+      ],
+      "message": "Remove extraneous `f` prefix"
+    },
+    "location": {
+      "column": 33,
+      "row": 838
+    },
+    "message": "f-string without any placeholders",
+    "name": "f-string-missing-placeholders",
+    "noqa_row": 838,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/f-string-missing-placeholders"
+  }
+]
