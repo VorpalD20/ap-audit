@@ -1,0 +1,8 @@
+Final score: 65
+
+3: 19
+test.general.test_reachability.TestBase.test_default_all_state_can_reach_everything: 10
+FillError: 4
+test.general.test_implemented.TestImplemented.test_prefill_items: 1
+test.multiworld.test_multiworlds.TestTwoPlayerMulti{game='Phantom Blade Zero'}.test_two_player_single_game_fills: 1
+try-except-pass: 0

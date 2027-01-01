@@ -1,0 +1,9 @@
+{
+    "game": "Phantom Blade Zero",
+    "stub": "phantom_blade_zero",
+    "manifest": {
+        "game": "Phantom Blade Zero",
+        "world_version": "0.8.2",
+        "minimum_ap_version": "0.5.0"
+    }
+}
