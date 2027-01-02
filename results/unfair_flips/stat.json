@@ -1,0 +1,9 @@
+{
+    "game": "Unfair Flips",
+    "stub": "unfair_flips",
+    "manifest": {
+        "compatible_version": 7,
+        "version": 7,
+        "game": "Unfair Flips"
+    }
+}

@@ -1,0 +1,8 @@
+Final score: 86
+
+possibly-undefined-name-with-star-import: 5
+star-import: 5
+test.webhost.test_docs.TestDocs.test_has_game_info: 2
+test.webhost.test_docs.TestDocs.test_has_tutorial: 2
+f-string-missing-placeholders: 0
+unused-annotation: 0
